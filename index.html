@@ -64,6 +64,7 @@
                     <button onclick="showLabMenu()" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">🧪</span>
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c2">Шинжилгээ өгөх</span>
+                        <span class="block text-sm md:text-base text-blue-700 mt-2 font-bold">➔ Шинжилгээний төрөл сонгох</span>
                     </button>
 
                     <!-- Сэтгэц * Дох / БЗХӨ -->
@@ -72,10 +73,11 @@
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c3">Сэтгэц*Дох/Бзхө</span>
                     </button>
 
-                    <!-- Сүрьеэ диспансер -->
-                    <button onclick="showRoomMedia('🫁 Сүрьеэ диспансер', 'Сүрьеэгийн диспансерийн байршил ба чиглүүлэг', 'video_1.mp4', 'tb_image.jpg')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
+                    <!-- Сүрьеэ диспансер (ШИНЭЭР НЭМСЭН ТОВЧ) -->
+                    <button onclick="showRoomMedia('🫁 Сүрьеэ диспансер', 'Сүрьеэгийн диспансерийн байршил ба чиглүүлэг', 'tb_video.mp4', 'tb_image.jpg')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">🫁</span>
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c7">Сүрьеэ диспансер</span>
+                        <span class="block text-sm md:text-base text-blue-700 mt-2 font-bold">➔ Зураг, видео харах</span>
                     </button>
 
                     <!-- Касс / Төлбөр -->
@@ -150,12 +152,13 @@
     </div>
 
     <script>
+        // Өрөө тус бүрийн мэдээлэл болон видео/зургийн холбоос (video эсвэл img талбарт файл нэрээ бичиж болно)
         const roomsData = {
             1: [
                 { room: "1 тоот", title: "Төлбөр тооцоо (Цахим ажилтан)", video: "", img: "" },
                 { room: "Танхим", title: "Цахим үйлчилгээ (1-р давхрын хүлээлгийн танхим)", video: "", img: "" },
                 { room: "Кабинет", title: "Сэтгэц * Дох / БЗХӨ", video: "video_1.mp4", img: "" },
-                { room: "Диспансер", title: "Сүрьеэ диспансер", video: "video_1.mp4", img: "tb_image.jpg" },
+                { room: "Диспансер", title: "Сүрьеэ диспансер", video: "tb_video.mp4", img: "tb_image.jpg" },
                 { room: "101", title: "Нүд судлал", video: "", img: "" },
                 { room: "103", title: "Ходоодны дуран", video: "", img: "" },
                 { room: "104", title: "Боолт - 1", video: "", img: "" },
@@ -280,6 +283,7 @@
             document.getElementById('cardModal').classList.remove('hidden');
         }
 
+        // Зураг болон видеог зэрэг (эсвэл аль байгааг нь) харуулах функц
         function showRoomMedia(title, desc, videoUrl, imgUrl) {
             document.getElementById('modalTitle').innerText = title;
             let content = `<div class="mb-4">${desc}</div><div class="space-y-4">`;
@@ -362,6 +366,7 @@
 
         function closeModal() { 
             document.getElementById('cardModal').classList.add('hidden'); 
+            // Хаах үед видеог зогсоох
             const vid = document.querySelector('#cardModal video');
             if (vid) vid.pause();
         }
@@ -399,4 +404,3 @@
     </script>
 </body>
 </html>
-```[cite: 1]

@@ -575,6 +575,7 @@
 
         function renderBranchSelectorCards() {
             const container = document.getElementById('branch-cards-container');
+            if (!container) return;
             const visibleBranches = branchesList.filter(b => !b.hidden);
 
             if (visibleBranches.length === 0) {
@@ -1314,7 +1315,6 @@
 
             const { floor, idx, kind } = target;
             const branch = getBranchById(activeEditingBranchId);
-            const roomsObj = getRoomsForBranch(activeEditingBranchId);
             const cleanName = sanitizeFileName(file.name) || ((kind === 'img' ? 'img_' : 'vid_') + Date.now() + (kind === 'img' ? '.jpg' : '.mp4'));
 
             try {
@@ -1399,14 +1399,20 @@
 
         function buildSubBranchHtml(branch, cardsCfg) {
             const g = cardsCfg || getCardsForBranch(branch.id);
+            const safeCardsJson = JSON.stringify(g).replace(/</g, '\\u003c');
+            const sOpen = '\x3cscript>';
+            const sClose = '\x3c/script>';
+            const sTw = '\x3cscript src="https://cdn.tailwindcss.com">\x3c/script>';
+            const sQr = '\x3cscript src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">\x3c/script>';
+
             return `<!DOCTYPE html>
 <html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>БЗД ЭМТ - ${escapeHtml(branch.name)}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    ${sTw}
+    ${sQr}
 </head>
 <body class="bg-slate-100 font-sans min-h-screen flex flex-col text-gray-900">
     <header class="bg-blue-900 text-white shadow-xl sticky top-0 z-40 border-b-4 border-yellow-500">
@@ -1455,9 +1461,9 @@
             </div>
         </div>
     </div>
-    <script>
+    ${sOpen}
         let data = { 1: [], 2: [] };
-        let cardsCfg = ${JSON.stringify(g)};
+        let cardsCfg = ${safeCardsJson};
         let activeFloor = 1;
         function esc(s) {
             return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -1542,7 +1548,7 @@
             new QRCode(document.getElementById('qrCanvas'), { text: window.location.href, width: 200, height: 200 });
         }
         loadData();
-    </script>
+    ${sClose}
 </body>
 </html>`;
         }

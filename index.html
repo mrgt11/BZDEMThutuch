@@ -170,7 +170,7 @@
             <div class="flex justify-between items-center border-b pb-3 mb-4 shrink-0">
                 <div>
                     <h3 class="font-black text-xl sm:text-2xl text-blue-950">⚙️ Админ самбар</h3>
-                    <p class="text-xs sm:text-sm text-gray-500">Статистик, утас/компьютероос зураг бичлэг шууд оруулах болон GitHub синхрончлол</p>
+                    <p class="text-xs sm:text-sm text-gray-500">Статистик, утас/компьютероос зураг бичлэг шууд оруулах болон устгах</p>
                 </div>
                 <button onclick="closeAdminPanel()" class="text-2xl bg-gray-200 hover:bg-gray-300 w-10 h-10 rounded-full font-black">✕</button>
             </div>
@@ -724,17 +724,19 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1">Зураг (утас/ком-оос сонгох эсвэл нэр)</label>
-                            <div class="flex gap-1.5">
-                                <input type="text" id="adm-img-${floor}-${idx}" value="${r.img || ''}" placeholder="жишээ: 101.jpg" class="flex-1 p-2 border rounded-xl text-sm bg-white">
-                                <button type="button" onclick="triggerDirectRoomFile(${floor}, ${idx}, 'img')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-3 py-2 rounded-xl text-xs font-black shrink-0">📁 Сонгох</button>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">Зураг</label>
+                            <div class="flex gap-1">
+                                <input type="text" id="adm-img-${floor}-${idx}" value="${r.img || ''}" placeholder="жишээ: 101.jpg" class="flex-1 min-w-0 p-2 border rounded-xl text-sm bg-white">
+                                <button type="button" onclick="triggerDirectRoomFile(${floor}, ${idx}, 'img')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-2.5 py-2 rounded-xl text-xs font-black shrink-0">📁 Сонгох</button>
+                                <button type="button" onclick="clearRoomMediaField(${floor}, ${idx}, 'img')" title="Зураг устгах" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-2 rounded-xl text-xs font-black shrink-0">🗑️</button>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-600 mb-1">Бичлэг (утас/ком-оос сонгох эсвэл нэр)</label>
-                            <div class="flex gap-1.5">
-                                <input type="text" id="adm-vid-${floor}-${idx}" value="${r.video || ''}" placeholder="жишээ: video_1.mp4" class="flex-1 p-2 border rounded-xl text-sm bg-white">
-                                <button type="button" onclick="triggerDirectRoomFile(${floor}, ${idx}, 'video')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-3 py-2 rounded-xl text-xs font-black shrink-0">📁 Сонгох</button>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">Бичлэг</label>
+                            <div class="flex gap-1">
+                                <input type="text" id="adm-vid-${floor}-${idx}" value="${r.video || ''}" placeholder="жишээ: video_1.mp4" class="flex-1 min-w-0 p-2 border rounded-xl text-sm bg-white">
+                                <button type="button" onclick="triggerDirectRoomFile(${floor}, ${idx}, 'video')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-2.5 py-2 rounded-xl text-xs font-black shrink-0">📁 Сонгох</button>
+                                <button type="button" onclick="clearRoomMediaField(${floor}, ${idx}, 'video')" title="Бичлэг устгах" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-2 rounded-xl text-xs font-black shrink-0">🗑️</button>
                             </div>
                         </div>
                     </div>
@@ -743,6 +745,41 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        async function clearRoomMediaField(floor, idx, kind) {
+            const oldFile = kind === 'img' ? roomsData[floor][idx].img : roomsData[floor][idx].video;
+            const inputId = kind === 'img' ? `adm-img-${floor}-${idx}` : `adm-vid-${floor}-${idx}`;
+            const inputEl = document.getElementById(inputId);
+            if (inputEl) inputEl.value = '';
+
+            if (kind === 'img') {
+                roomsData[floor][idx].img = '';
+            } else {
+                roomsData[floor][idx].video = '';
+            }
+
+            try {
+                localStorage.setItem(STORAGE_ROOMS_KEY, JSON.stringify(roomsData));
+            } catch (e) {}
+            renderRooms();
+
+            const label = kind === 'img' ? 'Зураг' : 'Бичлэг';
+            if (oldFile && !oldFile.startsWith('http')) {
+                const cfg = getGitHubConfig();
+                if (cfg.token && confirm(`"${oldFile}" файлыг GitHub repository-оос мөн бүрмөсөн устгах уу?`)) {
+                    try {
+                        showAdminNotice(`⏳ "${oldFile}" файлыг GitHub-аас устгаж байна...`);
+                        await githubDeleteFile(encodeURIComponent(oldFile), `Файл устгав: ${oldFile}`);
+                        showAdminNotice(`✅ "${oldFile}" GitHub-аас устгагдаж, "${roomsData[floor][idx].room}" өрөөнөөс цэвэрлэгдлээ. "GitHub руу нийтлэх" дарж баталгаажуулна уу.`);
+                        return;
+                    } catch (err) {
+                        showAdminNotice(`✓ Өрөөнөөс цэвэрлэгдлээ (GitHub файл устгахад: ${err.message})`);
+                        return;
+                    }
+                }
+            }
+            showAdminNotice(`✓ "${roomsData[floor][idx].room}" өрөөний ${label.toLowerCase()} устгагдлаа. Бүх утсанд шинэчлэх бол "GitHub руу нийтлэх" дарна уу.`);
         }
 
         function triggerDirectRoomFile(floor, idx, kind) {
@@ -778,12 +815,16 @@
 
                 await githubUpsertFile(encodeURIComponent(cleanName), base64Data, `Файл нэмэв: ${cleanName}`);
 
+                const imgInput = document.getElementById(`adm-img-${floor}-${idx}`);
+                const vidInput = document.getElementById(`adm-vid-${floor}-${idx}`);
+
+                // Аль нэг нь харагддаг тул шинээр сонгоход өмнөх зөрүүтэй төрлийг автоматаар цэвэрлэнэ
                 if (kind === 'img') {
-                    const inputEl = document.getElementById(`adm-img-${floor}-${idx}`);
-                    if (inputEl) inputEl.value = cleanName;
+                    if (imgInput) imgInput.value = cleanName;
+                    if (vidInput) vidInput.value = '';
                 } else {
-                    const inputEl = document.getElementById(`adm-vid-${floor}-${idx}`);
-                    if (inputEl) inputEl.value = cleanName;
+                    if (vidInput) vidInput.value = cleanName;
+                    if (imgInput) imgInput.value = '';
                 }
 
                 saveRoomMedia(floor, idx);
@@ -902,6 +943,41 @@
                 throw new Error(errData.message || `GitHub алдаа (${putRes.status})`);
             }
             return await putRes.json();
+        }
+
+        async function githubDeleteFile(path, commitMessage) {
+            const cfg = getGitHubConfig();
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                throw new Error("GitHub Token тохируулаагүй байна.");
+            }
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+            const headers = {
+                "Authorization": `Bearer ${cfg.token}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+            };
+
+            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+            if (!getRes.ok) {
+                throw new Error("Файл GitHub дээр олдсонгүй.");
+            }
+            const existing = await getRes.json();
+
+            const delRes = await fetch(apiUrl, {
+                method: "DELETE",
+                headers,
+                body: JSON.stringify({
+                    message: commitMessage,
+                    sha: existing.sha,
+                    branch: cfg.branch
+                })
+            });
+
+            if (!delRes.ok) {
+                const errData = await delRes.json().catch(() => ({}));
+                throw new Error(errData.message || `Устгах алдаа (${delRes.status})`);
+            }
+            return await delRes.json();
         }
 
         async function pushToGitHub() {

@@ -20,25 +20,7 @@
                 <p class="text-sm sm:text-base text-gray-600 font-semibold">Үйлчлүүлэх салбараа сонгоно уу</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-                <button onclick="selectBranch('polyclinic')" class="group bg-blue-900 hover:bg-blue-800 text-white p-6 rounded-2xl border-2 border-blue-700 hover:border-yellow-400 shadow-lg transition active:scale-95 flex flex-col justify-between">
-                    <div>
-                        <span class="text-4xl block mb-3">🏥</span>
-                        <span class="text-xl sm:text-2xl font-black text-yellow-300 block">Зөвлөх поликлиник</span>
-                        <span class="text-sm text-blue-100 block mt-1">1-р давхар, 2-р давхрын кабинет ба үйлчилгээ</span>
-                    </div>
-                    <span class="mt-4 inline-block text-sm font-black text-yellow-300 group-hover:translate-x-1 transition-transform">➔ Нэвтрэх</span>
-                </button>
-
-                <button onclick="selectBranch('ambulatori-1')" class="group bg-slate-900 hover:bg-slate-800 text-white p-6 rounded-2xl border-2 border-slate-700 hover:border-yellow-400 shadow-lg transition active:scale-95 flex flex-col justify-between">
-                    <div>
-                        <span class="text-4xl block mb-3">🏢</span>
-                        <span class="text-xl sm:text-2xl font-black text-yellow-300 block">Салбар амбулатори-1</span>
-                        <span class="text-sm text-slate-300 block mt-1">Салбар амбулатори-1-ийн өрөө, чиглүүлэг</span>
-                    </div>
-                    <span class="mt-4 inline-block text-sm font-black text-yellow-300 group-hover:translate-x-1 transition-transform">➔ Нэвтрэх</span>
-                </button>
-            </div>
+            <div id="branch-cards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left"></div>
 
             <p class="text-xs text-gray-400 font-medium">Хэзээ ч дээд цэсний «Салбар солих» товчоор буцаж сонгох боломжтой.</p>
         </div>
@@ -141,20 +123,8 @@
                 <span class="absolute left-4 top-4 text-2xl text-gray-400">🔍</span>
             </div>
 
-            <div class="flex gap-3">
-                <button onclick="showFloor(1)" id="btn-f1" class="flex-1 py-3.5 rounded-2xl font-black text-lg md:text-2xl bg-blue-800 text-white shadow-md transition">1-р давхар</button>
-                <button onclick="showFloor(2)" id="btn-f2" class="flex-1 py-3.5 rounded-2xl font-black text-lg md:text-2xl bg-gray-200 text-gray-700 transition">2-р давхар</button>
-            </div>
-
-            <div id="floor-1" class="space-y-3">
-                <h3 class="font-black text-xl md:text-2xl text-gray-800 border-b-2 pb-2">1-р давхрын өрөөнүүд</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="list-f1"></div>
-            </div>
-
-            <div id="floor-2" class="hidden space-y-3">
-                <h3 class="font-black text-xl md:text-2xl text-gray-800 border-b-2 pb-2">2-р давхрын өрөөнүүд</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="list-f2"></div>
-            </div>
+            <div id="floor-buttons-bar" class="flex flex-wrap gap-2"></div>
+            <div id="floors-containers-area" class="space-y-6"></div>
         </div>
 
     </main>
@@ -208,16 +178,17 @@
             <div class="flex justify-between items-center border-b pb-3 mb-4 shrink-0">
                 <div>
                     <h3 class="font-black text-xl sm:text-2xl text-blue-950">⚙️ Админ самбар</h3>
-                    <p class="text-xs sm:text-sm text-gray-500">Статистик, утас/компьютероос зураг бичлэг шууд оруулах болон устгах</p>
+                    <p class="text-xs sm:text-sm text-gray-500">Салбар, давхар, өрөө удирдах • Зураг бичлэг оруулах & устгах</p>
                 </div>
                 <button onclick="closeAdminPanel()" class="text-2xl bg-gray-200 hover:bg-gray-300 w-10 h-10 rounded-full font-black">✕</button>
             </div>
 
             <!-- Admin Tabs -->
-            <div class="flex gap-2 mb-4 shrink-0">
-                <button onclick="switchAdminTab('stats')" id="adm-tab-stats" class="flex-1 py-2.5 rounded-xl font-black text-xs sm:text-base bg-blue-800 text-white">📊 Статистик</button>
-                <button onclick="switchAdminTab('media')" id="adm-tab-media" class="flex-1 py-2.5 rounded-xl font-black text-xs sm:text-base bg-gray-200 text-gray-700">🖼️ Өрөө & Зураг</button>
-                <button onclick="switchAdminTab('github')" id="adm-tab-github" class="flex-1 py-2.5 rounded-xl font-black text-xs sm:text-base bg-gray-200 text-gray-700">🐙 GitHub тохиргоо</button>
+            <div class="flex flex-wrap gap-2 mb-4 shrink-0">
+                <button onclick="switchAdminTab('stats')" id="adm-tab-stats" class="flex-1 py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm bg-blue-800 text-white">📊 Статистик</button>
+                <button onclick="switchAdminTab('media')" id="adm-tab-media" class="flex-1 py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm bg-gray-200 text-gray-700">🖼️ Өрөө & Зураг</button>
+                <button onclick="switchAdminTab('branches')" id="adm-tab-branches" class="flex-1 py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm bg-gray-200 text-gray-700">🏥 Салбар удирдах</button>
+                <button onclick="switchAdminTab('github')" id="adm-tab-github" class="flex-1 py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm bg-gray-200 text-gray-700">🐙 GitHub</button>
             </div>
 
             <!-- Admin Body -->
@@ -250,25 +221,67 @@
 
                 <!-- Media Editor Tab -->
                 <div id="adm-view-media" class="hidden space-y-4">
-                    <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-100 p-3 rounded-2xl">
-                        <div class="flex gap-2">
-                            <button onclick="renderAdminRoomsList(1)" id="adm-f1" class="px-4 py-2 rounded-xl font-black text-sm bg-blue-800 text-white">1-р давхар</button>
-                            <button onclick="renderAdminRoomsList(2)" id="adm-f2" class="px-4 py-2 rounded-xl font-black text-sm bg-gray-200 text-gray-700">2-р давхар</button>
+                    <div class="bg-blue-50 border-2 border-blue-200 p-3 rounded-2xl flex flex-wrap gap-2 items-center justify-between">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <label class="text-xs font-black text-blue-950">Засах салбар:</label>
+                            <select id="adm-branch-select" onchange="onAdminBranchChange(this.value)" class="p-2 border-2 border-blue-300 rounded-xl text-sm font-black bg-white text-blue-950"></select>
                         </div>
-                        <div class="flex gap-2">
-                            <button onclick="pushToGitHub()" class="px-3 py-2 rounded-xl font-black text-xs sm:text-sm bg-gray-900 hover:bg-black text-white flex items-center gap-1">🐙 GitHub руу нийтлэх</button>
-                            <button onclick="resetRoomsToDefault()" class="px-3 py-2 rounded-xl font-bold text-xs sm:text-sm bg-red-100 hover:bg-red-200 text-red-700">Анхны утгад</button>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="addNewFloorToCurrentBranch()" class="px-3 py-2 rounded-xl font-black text-xs bg-emerald-600 hover:bg-emerald-500 text-white">+ Давхар нэмэх</button>
+                            <button onclick="addNewRoomToCurrentFloor()" class="px-3 py-2 rounded-xl font-black text-xs bg-blue-700 hover:bg-blue-600 text-white">+ Өрөө нэмэх</button>
+                            <button onclick="pushCurrentBranchRoomsToGitHub()" class="px-3 py-2 rounded-xl font-black text-xs bg-gray-900 hover:bg-black text-white">🐙 GitHub руу нийтлэх</button>
                         </div>
                     </div>
+
+                    <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-100 p-3 rounded-2xl">
+                        <div id="adm-floor-tabs" class="flex flex-wrap gap-1.5"></div>
+                        <div class="flex gap-1.5">
+                            <button onclick="deleteCurrentAdminFloor()" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-100 hover:bg-amber-200 text-amber-900">Давхар устгах</button>
+                            <button onclick="resetRoomsToDefault()" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-red-100 hover:bg-red-200 text-red-700">Анхны утгад</button>
+                        </div>
+                    </div>
+
                     <p id="adm-save-notice" class="text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 p-3 rounded-xl hidden"></p>
                     <div id="adm-rooms-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Branches Management Tab -->
+                <div id="adm-view-branches" class="hidden space-y-4">
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-black text-lg text-gray-900">Шинэ салбар үүсгэх</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Салбарын нэр</label>
+                                <input type="text" id="new-branch-name" placeholder="жишээ: Салбар амбулатори-2" class="w-full p-2.5 border rounded-xl text-sm font-bold bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Хавтасны нэр (Folder)</label>
+                                <input type="text" id="new-branch-folder" placeholder="жишээ: ambulatori-2" class="w-full p-2.5 border rounded-xl text-sm font-bold bg-white">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Тайлбар</label>
+                                <input type="text" id="new-branch-desc" placeholder="жишээ: 2-р салбар амбулаторийн өрөө, чиглүүлэг" class="w-full p-2.5 border rounded-xl text-sm bg-white">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button onclick="createNewBranch(false)" class="bg-blue-800 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-black text-sm">+ Салбар нэмэх</button>
+                            <button onclick="createNewBranch(true)" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl font-black text-sm">🚀 Салбар нэмээд GitHub дээр хуудас үүсгэх</button>
+                            <button onclick="publishBranchesListToGitHub()" class="bg-gray-900 hover:bg-black text-white px-4 py-2 rounded-xl font-black text-sm">🐙 Салбаруудыг GitHub руу хадгалах</button>
+                        </div>
+                        <p id="branch-adm-msg" class="text-sm font-bold hidden"></p>
+                    </div>
+
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-2.5">
+                        <h4 class="font-black text-base text-gray-900">Бүртгэлтэй салбарууд (Нуух / Устгах)</h4>
+                        <div id="adm-branches-list" class="space-y-2.5"></div>
+                    </div>
                 </div>
 
                 <!-- GitHub Tab -->
                 <div id="adm-view-github" class="hidden space-y-4">
                     <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3">
                         <h4 class="font-black text-lg text-gray-900">GitHub холболтын тохиргоо</h4>
-                        <p class="text-xs text-gray-600">Утас, компьютерээс сонгосон зураг/бичлэгийг таны GitHub repository руу шууд хуулах тохиргоо.</p>
+                        <p class="text-xs text-gray-600">Утас, компьютерээс сонгосон зураг/бичлэг, өрөөний жагсаалт болон шинэ салбарын хуудсыг таны GitHub repository руу хуулах тохиргоо.</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 mb-1">GitHub хэрэглэгчийн нэр (Owner)</label>
@@ -289,7 +302,7 @@
                         </div>
                         <div class="flex flex-wrap gap-2 pt-1">
                             <button onclick="saveGitHubConfig()" class="bg-blue-800 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-bold text-sm">Тохиргоо хадгалах</button>
-                            <button onclick="pushToGitHub()" class="bg-gray-900 hover:bg-black text-white px-4 py-2 rounded-xl font-black text-sm">🚀 Өрөөний жагсаалтыг GitHub руу нийтлэх</button>
+                            <button onclick="pushCurrentBranchRoomsToGitHub()" class="bg-gray-900 hover:bg-black text-white px-4 py-2 rounded-xl font-black text-sm">🚀 Сонгосон салбарын rooms.json нийтлэх</button>
                         </div>
                         <p id="gh-status-msg" class="text-sm font-bold hidden"></p>
                     </div>
@@ -301,26 +314,32 @@
     <script>
         const ADMIN_PASS = "1234";
         const STORAGE_ROOMS_KEY = "bzd_emt_rooms_v1";
+        const STORAGE_BRANCH_ROOMS_MAP_KEY = "bzd_emt_branch_rooms_v1";
+        const STORAGE_BRANCHES_KEY = "bzd_emt_branches_v1";
         const STORAGE_STATS_KEY = "bzd_emt_stats_v1";
         const STORAGE_GH_KEY = "bzd_emt_github_cfg_v1";
         const STORAGE_BRANCH_KEY = "bzd_emt_selected_branch_v1";
 
-        function selectBranch(branchKey) {
-            try {
-                localStorage.setItem(STORAGE_BRANCH_KEY, branchKey);
-            } catch (e) {}
-            if (branchKey === 'ambulatori-1') {
-                window.location.href = 'ambulatori-1/';
-                return;
+        const defaultBranches = [
+            {
+                id: "polyclinic",
+                name: "Зөвлөх поликлиник",
+                folder: "",
+                desc: "1-р давхар, 2-р давхрын кабинет ба үйлчилгээ",
+                hidden: false,
+                isMain: true
+            },
+            {
+                id: "ambulatori-1",
+                name: "Салбар амбулатори-1",
+                folder: "ambulatori-1",
+                desc: "Салбар амбулатори-1-ийн өрөө, чиглүүлэг",
+                hidden: false,
+                isMain: false
             }
-            document.getElementById('branchSelectModal').classList.add('hidden');
-        }
+        ];
 
-        function openBranchSelector() {
-            document.getElementById('branchSelectModal').classList.remove('hidden');
-        }
-
-        const defaultRoomsData = {
+        const defaultPolyclinicRooms = {
             1: [
                 { room: "1 тоот", title: "Төлбөр тооцоо (Цахим ажилтан)", video: "", img: "" },
                 { room: "Танхим", title: "Цахим үйлчилгээ (1-р давхрын хүлээлгийн танхим)", video: "", img: "" },
@@ -372,26 +391,166 @@
             ]
         };
 
-        function loadRoomsData() {
+        const defaultAmbulatoriRooms = {
+            1: [
+                { room: "101", title: "Бүртгэл / Төлбөр", video: "", img: "" },
+                { room: "102", title: "Яаралтай тусламж", video: "", img: "" },
+                { room: "103", title: "Дүн бүртгэл / Акт лист", video: "", img: "" },
+                { room: "104", title: "Сорьц цуглуулах өрөө", video: "", img: "" }
+            ],
+            2: [
+                { room: "201", title: "Дотрын эмч", video: "", img: "" },
+                { room: "202", title: "Хүүхдийн эмч", video: "", img: "" },
+                { room: "203", title: "Эмэгтэйчүүдийн эмч", video: "", img: "" },
+                { room: "204", title: "Мэдрэлийн эмч", video: "", img: "" }
+            ]
+        };
+
+        function loadBranches() {
             try {
-                const saved = localStorage.getItem(STORAGE_ROOMS_KEY);
-                if (saved) return JSON.parse(saved);
+                const raw = localStorage.getItem(STORAGE_BRANCHES_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
             } catch (e) {}
-            return JSON.parse(JSON.stringify(defaultRoomsData));
+            return JSON.parse(JSON.stringify(defaultBranches));
         }
 
-        let roomsData = loadRoomsData();
+        function saveBranches(list) {
+            try {
+                localStorage.setItem(STORAGE_BRANCHES_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function loadBranchRoomsMap() {
+            let map = {};
+            try {
+                const raw = localStorage.getItem(STORAGE_BRANCH_ROOMS_MAP_KEY);
+                if (raw) map = JSON.parse(raw) || {};
+            } catch (e) {}
+
+            try {
+                const legacyMain = localStorage.getItem(STORAGE_ROOMS_KEY);
+                if (legacyMain && !map["polyclinic"]) {
+                    map["polyclinic"] = JSON.parse(legacyMain);
+                }
+            } catch (e) {}
+
+            if (!map["polyclinic"]) {
+                map["polyclinic"] = JSON.parse(JSON.stringify(defaultPolyclinicRooms));
+            }
+            if (!map["ambulatori-1"]) {
+                map["ambulatori-1"] = JSON.parse(JSON.stringify(defaultAmbulatoriRooms));
+            }
+            return map;
+        }
+
+        function saveBranchRoomsMap() {
+            try {
+                localStorage.setItem(STORAGE_BRANCH_ROOMS_MAP_KEY, JSON.stringify(branchRoomsMap));
+                if (branchRoomsMap["polyclinic"]) {
+                    localStorage.setItem(STORAGE_ROOMS_KEY, JSON.stringify(branchRoomsMap["polyclinic"]));
+                }
+            } catch (e) {}
+        }
+
+        let branchesList = loadBranches();
+        let branchRoomsMap = loadBranchRoomsMap();
+        let activeEditingBranchId = "polyclinic";
         let currentAdminFloor = 1;
+        let currentViewFloor = 1;
         let pendingFileTarget = null;
 
-        async function syncRoomsFromGitHubFile() {
+        function getBranchById(id) {
+            return branchesList.find(b => b.id === id) || branchesList[0];
+        }
+
+        function getRoomsForBranch(branchId) {
+            if (!branchRoomsMap[branchId]) {
+                branchRoomsMap[branchId] = { 1: [], 2: [] };
+            }
+            return branchRoomsMap[branchId];
+        }
+
+        function getFloorNumbers(roomsObj) {
+            const nums = Object.keys(roomsObj || {})
+                .map(n => parseInt(n, 10))
+                .filter(n => !isNaN(n))
+                .sort((a, b) => a - b);
+            return nums.length > 0 ? nums : [1, 2];
+        }
+
+        function renderBranchSelectorCards() {
+            const container = document.getElementById('branch-cards-container');
+            const visibleBranches = branchesList.filter(b => !b.hidden);
+
+            if (visibleBranches.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center text-gray-500 font-bold py-6">Одоогоор идэвхтэй салбар алга байна. Админ хэсгээс салбар нээнэ үү.</div>`;
+                return;
+            }
+
+            container.innerHTML = visibleBranches.map((b, i) => {
+                const isFirst = i === 0;
+                const cardStyle = isFirst
+                    ? "bg-blue-900 hover:bg-blue-800 text-white border-blue-700"
+                    : "bg-slate-900 hover:bg-slate-800 text-white border-slate-700";
+                const subStyle = isFirst ? "text-blue-100" : "text-slate-300";
+                const icon = b.isMain ? "🏥" : "🏢";
+
+                return `
+                    <button onclick="selectBranch('${escapeJs(b.id)}')" class="group ${cardStyle} p-6 rounded-2xl border-2 hover:border-yellow-400 shadow-lg transition active:scale-95 flex flex-col justify-between text-left">
+                        <div>
+                            <span class="text-4xl block mb-3">${icon}</span>
+                            <span class="text-xl sm:text-2xl font-black text-yellow-300 block">${b.name}</span>
+                            <span class="text-sm ${subStyle} block mt-1">${b.desc || 'Өрөө, чиглүүлэг'}</span>
+                        </div>
+                        <span class="mt-4 inline-block text-sm font-black text-yellow-300 group-hover:translate-x-1 transition-transform">➔ Нэвтрэх</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectBranch(branchId) {
+            const branch = getBranchById(branchId);
+            if (!branch) return;
             try {
-                const res = await fetch('rooms.json?t=' + Date.now());
-                if (res.ok) {
-                    const remoteData = await res.json();
-                    if (remoteData && remoteData[1] && remoteData[2]) {
-                        roomsData = remoteData;
-                        localStorage.setItem(STORAGE_ROOMS_KEY, JSON.stringify(roomsData));
+                localStorage.setItem(STORAGE_BRANCH_KEY, branch.id);
+            } catch (e) {}
+
+            if (!branch.isMain && branch.folder) {
+                const cleanFolder = branch.folder.replace(/^\/+|\/+$/g, '');
+                window.location.href = cleanFolder + '/';
+                return;
+            }
+            document.getElementById('branchSelectModal').classList.add('hidden');
+        }
+
+        function openBranchSelector() {
+            renderBranchSelectorCards();
+            document.getElementById('branchSelectModal').classList.remove('hidden');
+        }
+
+        async function syncRemoteConfigs() {
+            try {
+                const bRes = await fetch('branches.json?t=' + Date.now());
+                if (bRes.ok) {
+                    const remoteBranches = await bRes.json();
+                    if (Array.isArray(remoteBranches) && remoteBranches.length > 0) {
+                        branchesList = remoteBranches;
+                        saveBranches(branchesList);
+                        renderBranchSelectorCards();
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const rRes = await fetch('rooms.json?t=' + Date.now());
+                if (rRes.ok) {
+                    const remoteMainRooms = await rRes.json();
+                    if (remoteMainRooms && typeof remoteMainRooms === 'object') {
+                        branchRoomsMap["polyclinic"] = remoteMainRooms;
+                        saveBranchRoomsMap();
                         renderRooms();
                     }
                 }
@@ -473,23 +632,40 @@
             return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         }
 
-        function renderRooms() {
-            const containerF1 = document.getElementById('list-f1');
-            const containerF2 = document.getElementById('list-f2');
-            
-            containerF1.innerHTML = roomsData[1].map((r, idx) => `
-                <div onclick="trackAction('Өрөө: ${escapeJs(r.room)} - ${escapeJs(r.title)}'); openRoomDetail(1, ${idx});" class="bg-white p-4 md:p-5 rounded-2xl border-2 border-gray-200 flex justify-between items-center shadow-sm hover:border-blue-500 cursor-pointer transition active:scale-95">
-                    <span class="font-black text-blue-900 text-xl md:text-2xl bg-blue-50 px-3.5 py-1.5 rounded-xl border-2 border-blue-200 shrink-0">${r.room}</span>
-                    <span class="font-bold text-gray-800 text-lg md:text-xl text-right ml-2">${r.title}</span>
-                </div>
-            `).join('');
+        function getMainRooms() {
+            return getRoomsForBranch("polyclinic");
+        }
 
-            containerF2.innerHTML = roomsData[2].map((r, idx) => `
-                <div onclick="trackAction('Өрөө: ${escapeJs(r.room)} - ${escapeJs(r.title)}'); openRoomDetail(2, ${idx});" class="bg-white p-4 md:p-5 rounded-2xl border-2 border-gray-200 flex justify-between items-center shadow-sm hover:border-blue-500 cursor-pointer transition active:scale-95">
-                    <span class="font-black text-blue-900 text-xl md:text-2xl bg-blue-50 px-3.5 py-1.5 rounded-xl border-2 border-blue-200 shrink-0">${r.room}</span>
-                    <span class="font-bold text-gray-800 text-lg md:text-xl text-right ml-2">${r.title}</span>
-                </div>
-            `).join('');
+        function renderRooms() {
+            const roomsObj = getMainRooms();
+            const floors = getFloorNumbers(roomsObj);
+            if (!floors.includes(currentViewFloor)) currentViewFloor = floors[0];
+
+            const barEl = document.getElementById('floor-buttons-bar');
+            const areaEl = document.getElementById('floors-containers-area');
+
+            barEl.innerHTML = floors.map(f => {
+                const active = f === currentViewFloor;
+                return `<button onclick="showFloor(${f})" id="btn-f${f}" class="flex-1 min-w-[110px] py-3.5 rounded-2xl font-black text-lg md:text-2xl ${active ? 'bg-blue-800 text-white shadow-md' : 'bg-gray-200 text-gray-700'} transition">${f}-р давхар</button>`;
+            }).join('');
+
+            areaEl.innerHTML = floors.map(f => {
+                const list = roomsObj[f] || [];
+                const hiddenClass = f === currentViewFloor ? '' : 'hidden';
+                return `
+                    <div id="floor-${f}" class="${hiddenClass} space-y-3">
+                        <h3 class="font-black text-xl md:text-2xl text-gray-800 border-b-2 pb-2">${f}-р давхрын өрөөнүүд</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="list-f${f}">
+                            ${list.map((r, idx) => `
+                                <div onclick="trackAction('Өрөө: ${escapeJs(r.room)} - ${escapeJs(r.title)}'); openRoomDetail(${f}, ${idx});" class="bg-white p-4 md:p-5 rounded-2xl border-2 border-gray-200 flex justify-between items-center shadow-sm hover:border-blue-500 cursor-pointer transition active:scale-95">
+                                    <span class="font-black text-blue-900 text-xl md:text-2xl bg-blue-50 px-3.5 py-1.5 rounded-xl border-2 border-blue-200 shrink-0">${r.room}</span>
+                                    <span class="font-bold text-gray-800 text-lg md:text-xl text-right ml-2">${r.title}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function switchTab(tab) {
@@ -507,17 +683,18 @@
         }
 
         function showFloor(floor) {
-            if(floor === 1) {
-                document.getElementById('floor-1').classList.remove('hidden');
-                document.getElementById('floor-2').classList.add('hidden');
-                document.getElementById('btn-f1').className = "flex-1 py-3.5 rounded-2xl font-black text-lg md:text-2xl bg-blue-800 text-white shadow-md transition";
-                document.getElementById('btn-f2').className = "flex-1 py-3.5 rounded-2xl font-black text-lg md:text-2xl bg-gray-200 text-gray-700 transition";
-            } else {
-                document.getElementById('floor-1').classList.add('hidden');
-                document.getElementById('floor-2').classList.remove('hidden');
-                document.getElementById('btn-f2').className = "flex-1 py-3.5 rounded-2xl font-black text-lg md:text-2xl bg-blue-800 text-white shadow-md transition";
-                document.getElementById('btn-f1').className = "flex-1 py-3.5 rounded-2xl font-black text-lg md:text-2xl bg-gray-200 text-gray-700 transition";
-            }
+            currentViewFloor = floor;
+            const floors = getFloorNumbers(getMainRooms());
+            floors.forEach(f => {
+                const sec = document.getElementById(`floor-${f}`);
+                const btn = document.getElementById(`btn-f${f}`);
+                if (sec) sec.classList.toggle('hidden', f !== floor);
+                if (btn) {
+                    btn.className = f === floor
+                        ? "flex-1 min-w-[110px] py-3.5 rounded-2xl font-black text-lg md:text-2xl bg-blue-800 text-white shadow-md transition"
+                        : "flex-1 min-w-[110px] py-3.5 rounded-2xl font-black text-lg md:text-2xl bg-gray-200 text-gray-700 transition";
+                }
+            });
         }
 
         function showFullscreen(title, desc) {
@@ -557,7 +734,7 @@
         }
 
         function openRoomDetail(floorNum, idx) {
-            const r = roomsData[floorNum][idx];
+            const r = (getMainRooms()[floorNum] || [])[idx];
             if (!r) return;
             showRoomMedia(r.room + " - " + r.title, "Кабинетийн байршил ба чиглүүлэг", r.video || '', r.img || '');
         }
@@ -626,22 +803,21 @@
         }
 
         function showDoctorRooms() {
-            let html = `
-                <div class="text-left space-y-5 max-w-2xl mx-auto" onclick="event.stopPropagation()">
+            const roomsObj = getMainRooms();
+            const floors = getFloorNumbers(roomsObj);
+            let html = `<div class="text-left space-y-5 max-w-2xl mx-auto" onclick="event.stopPropagation()">`;
+            floors.forEach(f => {
+                const list = roomsObj[f] || [];
+                html += `
                     <div class="bg-blue-950 p-5 rounded-2xl border-2 border-blue-800 shadow-xl">
-                        <h4 class="text-yellow-400 font-black text-2xl md:text-3xl mb-3">📍 1-р давхар</h4>
+                        <h4 class="text-yellow-400 font-black text-2xl md:text-3xl mb-3">📍 ${f}-р давхар</h4>
                         <div class="grid grid-cols-1 gap-2 text-lg md:text-xl font-bold">
-                            ${roomsData[1].map((r, idx) => `<div class="border-b border-blue-900/60 pb-1 cursor-pointer hover:text-yellow-300" onclick="trackAction('Өрөө: ${escapeJs(r.room)} - ${escapeJs(r.title)}'); openRoomDetail(1, ${idx});"><span class="text-yellow-300 font-black">${r.room}:</span> ${r.title}</div>`).join('')}
+                            ${list.map((r, idx) => `<div class="border-b border-blue-900/60 pb-1 cursor-pointer hover:text-yellow-300" onclick="trackAction('Өрөө: ${escapeJs(r.room)} - ${escapeJs(r.title)}'); openRoomDetail(${f}, ${idx});"><span class="text-yellow-300 font-black">${r.room}:</span> ${r.title}</div>`).join('')}
                         </div>
                     </div>
-                    <div class="bg-blue-950 p-5 rounded-2xl border-2 border-blue-800 shadow-xl">
-                        <h4 class="text-yellow-400 font-black text-2xl md:text-3xl mb-3">📍 2-р давхар</h4>
-                        <div class="grid grid-cols-1 gap-2 text-lg md:text-xl font-bold">
-                            ${roomsData[2].map((r, idx) => `<div class="border-b border-blue-900/60 pb-1 cursor-pointer hover:text-yellow-300" onclick="trackAction('Өрөө: ${escapeJs(r.room)} - ${escapeJs(r.title)}'); openRoomDetail(2, ${idx});"><span class="text-yellow-300 font-black">${r.room}:</span> ${r.title}</div>`).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
+                `;
+            });
+            html += `</div>`;
             showFullscreen("👨‍⚕️ Кабинет, өрөөний байршил", html);
         }
 
@@ -653,7 +829,7 @@
 
         function filterRooms() {
             const q = document.getElementById('searchInput').value.toLowerCase();
-            [1, 2].forEach(f => {
+            getFloorNumbers(getMainRooms()).forEach(f => {
                 const items = document.querySelectorAll(`#list-f${f} > div`);
                 items.forEach(el => {
                     const text = el.innerText.toLowerCase();
@@ -680,6 +856,7 @@
 
         function closeQrModal() { document.getElementById('qrModal').classList.add('hidden'); }
 
+        // Admin functions
         function openAdminLogin() {
             document.getElementById('adminPassInput').value = '';
             document.getElementById('adminPassError').classList.add('hidden');
@@ -704,6 +881,8 @@
         function openAdminPanel() {
             document.getElementById('adminPanelModal').classList.remove('hidden');
             loadGitHubConfigToForm();
+            populateAdminBranchSelect();
+            renderAdminBranchesList();
             switchAdminTab('stats');
             renderStatsView();
             renderAdminRoomsList(currentAdminFloor);
@@ -714,20 +893,24 @@
         }
 
         function switchAdminTab(tab) {
-            const tabs = ['stats', 'media', 'github'];
+            const tabs = ['stats', 'media', 'branches', 'github'];
             tabs.forEach(t => {
                 const view = document.getElementById('adm-view-' + t);
                 const btn = document.getElementById('adm-tab-' + t);
                 if (t === tab) {
                     view.classList.remove('hidden');
-                    btn.className = "flex-1 py-2.5 rounded-xl font-black text-xs sm:text-base bg-blue-800 text-white";
+                    btn.className = "flex-1 py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm bg-blue-800 text-white";
                 } else {
                     view.classList.add('hidden');
-                    btn.className = "flex-1 py-2.5 rounded-xl font-black text-xs sm:text-base bg-gray-200 text-gray-700";
+                    btn.className = "flex-1 py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm bg-gray-200 text-gray-700";
                 }
             });
             if (tab === 'stats') renderStatsView();
-            if (tab === 'media') renderAdminRoomsList(currentAdminFloor);
+            if (tab === 'media') {
+                populateAdminBranchSelect();
+                renderAdminRoomsList(currentAdminFloor);
+            }
+            if (tab === 'branches') renderAdminBranchesList();
         }
 
         function renderStatsView() {
@@ -757,13 +940,99 @@
             renderStatsView();
         }
 
-        function renderAdminRoomsList(floor) {
-            currentAdminFloor = floor;
-            document.getElementById('adm-f1').className = floor === 1 ? "px-4 py-2 rounded-xl font-black text-sm bg-blue-800 text-white" : "px-4 py-2 rounded-xl font-black text-sm bg-gray-200 text-gray-700";
-            document.getElementById('adm-f2').className = floor === 2 ? "px-4 py-2 rounded-xl font-black text-sm bg-blue-800 text-white" : "px-4 py-2 rounded-xl font-black text-sm bg-gray-200 text-gray-700";
+        function populateAdminBranchSelect() {
+            const sel = document.getElementById('adm-branch-select');
+            if (!sel) return;
+            if (!branchesList.some(b => b.id === activeEditingBranchId)) {
+                activeEditingBranchId = branchesList[0]?.id || "polyclinic";
+            }
+            sel.innerHTML = branchesList.map(b => `
+                <option value="${b.id}" ${b.id === activeEditingBranchId ? 'selected' : ''}>
+                    ${b.name} ${b.hidden ? '(Нуусан)' : ''}
+                </option>
+            `).join('');
+        }
 
+        function onAdminBranchChange(branchId) {
+            activeEditingBranchId = branchId;
+            const floors = getFloorNumbers(getRoomsForBranch(branchId));
+            currentAdminFloor = floors[0] || 1;
+            renderAdminRoomsList(currentAdminFloor);
+        }
+
+        function addNewFloorToCurrentBranch() {
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
+            const floors = getFloorNumbers(roomsObj);
+            const nextFloor = floors.length > 0 ? Math.max(...floors) + 1 : 1;
+            roomsObj[nextFloor] = [
+                { room: `${nextFloor}01`, title: "Шинэ өрөө", video: "", img: "" }
+            ];
+            saveBranchRoomsMap();
+            if (activeEditingBranchId === "polyclinic") renderRooms();
+            currentAdminFloor = nextFloor;
+            renderAdminRoomsList(nextFloor);
+            showAdminNotice(`✓ ${nextFloor}-р давхар нэмэгдлээ.`);
+        }
+
+        function deleteCurrentAdminFloor() {
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
+            const floors = getFloorNumbers(roomsObj);
+            if (floors.length <= 1) {
+                showAdminNotice("Хамгийн багадаа 1 давхар үлдэнэ.", true);
+                return;
+            }
+            if (!confirm(`${currentAdminFloor}-р давхрыг болон доторх өрөөнүүдийг устгах уу?`)) return;
+            delete roomsObj[currentAdminFloor];
+            saveBranchRoomsMap();
+            if (activeEditingBranchId === "polyclinic") renderRooms();
+            const remaining = getFloorNumbers(roomsObj);
+            currentAdminFloor = remaining[0];
+            renderAdminRoomsList(currentAdminFloor);
+            showAdminNotice(`✓ Давхар устгагдлаа.`);
+        }
+
+        function addNewRoomToCurrentFloor() {
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
+            if (!roomsObj[currentAdminFloor]) roomsObj[currentAdminFloor] = [];
+            roomsObj[currentAdminFloor].push({ room: "", title: "Шинэ кабинет", video: "", img: "" });
+            saveBranchRoomsMap();
+            if (activeEditingBranchId === "polyclinic") renderRooms();
+            renderAdminRoomsList(currentAdminFloor);
+            showAdminNotice(`✓ ${currentAdminFloor}-р давхарт шинэ өрөө нэмэгдлээ.`);
+        }
+
+        function deleteRoomItem(floor, idx) {
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
+            const list = roomsObj[floor] || [];
+            const target = list[idx];
+            if (!target) return;
+            if (!confirm(`"${target.room || 'Өрөө'} - ${target.title || ''}" өрөөг устгах уу?`)) return;
+            list.splice(idx, 1);
+            saveBranchRoomsMap();
+            if (activeEditingBranchId === "polyclinic") renderRooms();
+            renderAdminRoomsList(floor);
+            showAdminNotice(`✓ Өрөө устгагдлаа.`);
+        }
+
+        function renderAdminRoomsList(floor) {
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
+            const floors = getFloorNumbers(roomsObj);
+            if (!floors.includes(floor)) floor = floors[0];
+            currentAdminFloor = floor;
+
+            const floorTabsEl = document.getElementById('adm-floor-tabs');
+            floorTabsEl.innerHTML = floors.map(f => `
+                <button onclick="renderAdminRoomsList(${f})" class="px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm ${f === floor ? 'bg-blue-800 text-white' : 'bg-gray-200 text-gray-700'}">${f}-р давхар</button>
+            `).join('');
+
+            const list = roomsObj[floor] || [];
             const listEl = document.getElementById('adm-rooms-list');
-            listEl.innerHTML = roomsData[floor].map((r, idx) => `
+            if (list.length === 0) {
+                listEl.innerHTML = `<div class="text-center text-gray-500 py-6 bg-slate-50 rounded-2xl border">Энэ давхарт өрөө алга байна. "+ Өрөө нэмэх" дарна уу.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = list.map((r, idx) => `
                 <div class="border-2 border-gray-200 rounded-2xl p-3.5 bg-slate-50 space-y-2.5">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div>
@@ -793,29 +1062,32 @@
                             </div>
                         </div>
                     </div>
-                    <div class="flex justify-end">
-                        <button onclick="saveRoomMedia(${floor}, ${idx})" class="bg-blue-800 hover:bg-blue-700 text-white px-4 py-1.5 rounded-xl font-bold text-sm">Хадгалах</button>
+                    <div class="flex justify-between items-center pt-1">
+                        <button type="button" onclick="deleteRoomItem(${floor}, ${idx})" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-3 py-1.5 rounded-xl font-bold text-xs">Өрөө устгах</button>
+                        <button type="button" onclick="saveRoomMedia(${floor}, ${idx})" class="bg-blue-800 hover:bg-blue-700 text-white px-4 py-1.5 rounded-xl font-bold text-sm">Хадгалах</button>
                     </div>
                 </div>
             `).join('');
         }
 
+        function getBranchRepoPrefix(branch) {
+            if (!branch || branch.isMain || !branch.folder) return "";
+            return branch.folder.replace(/^\/+|\/+$/g, '') + "/";
+        }
+
         async function clearRoomMediaField(floor, idx, kind) {
-            const oldFile = kind === 'img' ? roomsData[floor][idx].img : roomsData[floor][idx].video;
+            const branch = getBranchById(activeEditingBranchId);
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
+            const oldFile = kind === 'img' ? roomsObj[floor][idx].img : roomsObj[floor][idx].video;
             const inputId = kind === 'img' ? `adm-img-${floor}-${idx}` : `adm-vid-${floor}-${idx}`;
             const inputEl = document.getElementById(inputId);
             if (inputEl) inputEl.value = '';
 
-            if (kind === 'img') {
-                roomsData[floor][idx].img = '';
-            } else {
-                roomsData[floor][idx].video = '';
-            }
+            if (kind === 'img') roomsObj[floor][idx].img = '';
+            else roomsObj[floor][idx].video = '';
 
-            try {
-                localStorage.setItem(STORAGE_ROOMS_KEY, JSON.stringify(roomsData));
-            } catch (e) {}
-            renderRooms();
+            saveBranchRoomsMap();
+            if (activeEditingBranchId === "polyclinic") renderRooms();
 
             const label = kind === 'img' ? 'Зураг' : 'Бичлэг';
             if (oldFile && !oldFile.startsWith('http')) {
@@ -823,7 +1095,7 @@
                 if (cfg.token && confirm(`"${oldFile}" файлыг GitHub repository-оос мөн бүрмөсөн устгах уу?`)) {
                     try {
                         showAdminNotice(`⏳ "${oldFile}" файлыг GitHub-аас устгаж байна...`);
-                        await githubDeleteFile(encodeURIComponent(oldFile), `Файл устгав: ${oldFile}`);
+                        await githubDeleteFile(getBranchRepoPrefix(branch) + encodeURIComponent(oldFile), `Файл устгав: ${oldFile}`);
                         showAdminNotice(`✅ "${oldFile}" GitHub-аас устгагдлаа. "GitHub руу нийтлэх" дарж баталгаажуулна уу.`);
                         return;
                     } catch (err) {
@@ -832,7 +1104,7 @@
                     }
                 }
             }
-            showAdminNotice(`✓ "${roomsData[floor][idx].room}" өрөөний ${label.toLowerCase()} устгагдлаа.`);
+            showAdminNotice(`✓ "${roomsObj[floor][idx].room}" өрөөний ${label.toLowerCase()} устгагдлаа.`);
         }
 
         function triggerDirectRoomFile(floor, idx, kind) {
@@ -854,6 +1126,8 @@
             if (!file || !target) return;
 
             const { floor, idx, kind } = target;
+            const branch = getBranchById(activeEditingBranchId);
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
             const cleanName = sanitizeFileName(file.name) || ((kind === 'img' ? 'img_' : 'vid_') + Date.now() + (kind === 'img' ? '.jpg' : '.mp4'));
 
             try {
@@ -866,7 +1140,7 @@
                     reader.readAsDataURL(file);
                 });
 
-                await githubUpsertFile(encodeURIComponent(cleanName), base64Data, `Файл нэмэв: ${cleanName}`);
+                await githubUpsertFile(getBranchRepoPrefix(branch) + encodeURIComponent(cleanName), base64Data, `${branch.name} файл нэмэв: ${cleanName}`);
 
                 const imgInput = document.getElementById(`adm-img-${floor}-${idx}`);
                 const vidInput = document.getElementById(`adm-vid-${floor}-${idx}`);
@@ -880,7 +1154,7 @@
                 }
 
                 saveRoomMedia(floor, idx);
-                showAdminNotice(`✅ "${cleanName}" GitHub руу хуулагдлаа! Бүх утсанд харагдахын тулд "GitHub руу нийтлэх" дарна уу.`);
+                showAdminNotice(`✅ "${cleanName}" хуулагдлаа! Бүх утсанд харагдахын тулд "GitHub руу нийтлэх" дарна уу.`);
             } catch (err) {
                 showAdminNotice("❌ Файл хуулахад алдаа гарлаа: " + err.message, true);
             }
@@ -896,34 +1170,287 @@
         }
 
         function saveRoomMedia(floor, idx) {
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
             const roomEl = document.getElementById(`adm-room-${floor}-${idx}`);
             const titleEl = document.getElementById(`adm-title-${floor}-${idx}`);
             const imgEl = document.getElementById(`adm-img-${floor}-${idx}`);
             const vidEl = document.getElementById(`adm-vid-${floor}-${idx}`);
 
-            if (roomEl) roomsData[floor][idx].room = roomEl.value.trim();
-            if (titleEl) roomsData[floor][idx].title = titleEl.value.trim();
-            if (imgEl) roomsData[floor][idx].img = imgEl.value.trim();
-            if (vidEl) roomsData[floor][idx].video = vidEl.value.trim();
+            if (roomEl) roomsObj[floor][idx].room = roomEl.value.trim();
+            if (titleEl) roomsObj[floor][idx].title = titleEl.value.trim();
+            if (imgEl) roomsObj[floor][idx].img = imgEl.value.trim();
+            if (vidEl) roomsObj[floor][idx].video = vidEl.value.trim();
 
-            try {
-                localStorage.setItem(STORAGE_ROOMS_KEY, JSON.stringify(roomsData));
-            } catch (e) {}
-
-            renderRooms();
-            showAdminNotice(`✓ "${roomsData[floor][idx].room}" хадгалагдлаа.`);
+            saveBranchRoomsMap();
+            if (activeEditingBranchId === "polyclinic") renderRooms();
+            showAdminNotice(`✓ "${roomsObj[floor][idx].room}" хадгалагдлаа.`);
         }
 
         function resetRoomsToDefault() {
-            roomsData = JSON.parse(JSON.stringify(defaultRoomsData));
-            try {
-                localStorage.removeItem(STORAGE_ROOMS_KEY);
-            } catch (e) {}
-            renderRooms();
+            if (activeEditingBranchId === "polyclinic") {
+                branchRoomsMap["polyclinic"] = JSON.parse(JSON.stringify(defaultPolyclinicRooms));
+            } else if (activeEditingBranchId === "ambulatori-1") {
+                branchRoomsMap["ambulatori-1"] = JSON.parse(JSON.stringify(defaultAmbulatoriRooms));
+            } else {
+                branchRoomsMap[activeEditingBranchId] = { 1: [], 2: [] };
+            }
+            saveBranchRoomsMap();
+            if (activeEditingBranchId === "polyclinic") renderRooms();
+            const floors = getFloorNumbers(getRoomsForBranch(activeEditingBranchId));
+            currentAdminFloor = floors[0] || 1;
             renderAdminRoomsList(currentAdminFloor);
             showAdminNotice("✓ Анхны өгөгдөл рүү буцаалаа.");
         }
 
+        // Branch CRUD, Hide/Show, Delete
+        function setBranchMsg(msg, isError = false) {
+            const el = document.getElementById('branch-adm-msg');
+            if (!el) return;
+            el.innerText = msg;
+            el.className = isError ? "text-sm font-bold text-red-600" : "text-sm font-bold text-emerald-700";
+            el.classList.remove('hidden');
+        }
+
+        function buildSubBranchHtml(branch) {
+            return `<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>БЗД ЭМТ - ${branch.name}</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>
+</head>
+<body class="bg-slate-100 font-sans min-h-screen flex flex-col text-gray-900">
+    <header class="bg-blue-900 text-white shadow-xl sticky top-0 z-40 border-b-4 border-yellow-500">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-6xl">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-white rounded-full p-1 flex items-center justify-center shrink-0">
+                    <img src="../logo.png" alt="БЗД ЭМТ" class="object-contain w-full h-full">
+                </div>
+                <div>
+                    <h1 class="text-base md:text-2xl font-black">Баянзүрх Дүүргийн Эрүүл Мэндийн Төв</h1>
+                    <p class="text-xs md:text-sm text-blue-200 font-medium">Дуугүй Хөтөч & Навигатор</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="window.location.href='../?select_branch=1'" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-black">🔀 Салбар солих</button>
+                <button onclick="openQr()" class="bg-yellow-500 hover:bg-yellow-400 text-blue-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-black">📱 QR</button>
+            </div>
+        </div>
+    </header>
+    <div class="bg-blue-950 text-yellow-400 text-center py-2.5 px-4 border-b border-blue-800">
+        <h2 class="text-xl md:text-3xl font-black tracking-wider uppercase">🏢 ${branch.name}</h2>
+    </div>
+    <main class="container mx-auto px-4 py-6 flex-grow max-w-6xl space-y-5">
+        <input type="text" id="qInput" onkeyup="renderBranchRooms()" placeholder="Өрөө эсвэл кабинетийн нэрээр хайх..." class="w-full p-4 border-2 border-gray-300 rounded-2xl text-lg bg-white">
+        <div id="floorBtns" class="flex flex-wrap gap-2"></div>
+        <div id="roomsArea" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </main>
+    <div id="mediaModal" onclick="closeMedia()" class="fixed inset-0 bg-black/95 z-50 hidden flex flex-col justify-between p-6 text-white text-center cursor-pointer">
+        <div class="flex justify-end"><button class="text-3xl bg-gray-800 w-12 h-12 rounded-full">✕</button></div>
+        <div class="my-auto space-y-4 overflow-y-auto max-h-[85vh]">
+            <h3 id="mTitle" class="text-3xl font-black text-yellow-400"></h3>
+            <div id="mBody" class="space-y-4"></div>
+        </div>
+        <p class="text-sm text-gray-400">Хаахын тулд дэлгэцийн хаана ч товшино уу</p>
+    </div>
+    <div id="qrBoxModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4">
+            <h3 class="font-black text-xl">Үүдний QR Код</h3>
+            <div id="qrCanvas" class="flex justify-center"></div>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="flex-1 bg-blue-800 text-white py-2.5 rounded-xl font-bold">🖨️ Хэвлэх</button>
+                <button onclick="document.getElementById('qrBoxModal').classList.add('hidden')" class="flex-1 bg-gray-200 py-2.5 rounded-xl font-bold">Хаах</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let data = { 1: [], 2: [] };
+        let activeFloor = 1;
+        async function loadData() {
+            try {
+                const res = await fetch('rooms.json?t=' + Date.now());
+                if (res.ok) data = await res.json();
+            } catch (e) {}
+            const fs = Object.keys(data).map(Number).sort((a,b)=>a-b);
+            activeFloor = fs[0] || 1;
+            renderBranchRooms();
+        }
+        function renderBranchRooms() {
+            const fs = Object.keys(data).map(Number).sort((a,b)=>a-b);
+            document.getElementById('floorBtns').innerHTML = fs.map(f =>
+                '<button onclick="activeFloor='+f+';renderBranchRooms()" class="flex-1 py-3 rounded-2xl font-black text-lg '+(f===activeFloor?'bg-blue-800 text-white':'bg-gray-200 text-gray-700')+'">'+f+'-р давхар</button>'
+            ).join('');
+            const q = (document.getElementById('qInput').value || '').toLowerCase();
+            const list = (data[activeFloor] || []).filter(r => (r.room+' '+r.title).toLowerCase().includes(q));
+            document.getElementById('roomsArea').innerHTML = list.map(r => {
+                const enc = encodeURIComponent(JSON.stringify(r));
+                return '<div onclick="openMedia(\''+enc+'\')" class="bg-white p-4 rounded-2xl border-2 border-gray-200 flex justify-between items-center cursor-pointer hover:border-blue-500"><span class="font-black text-blue-900 text-xl bg-blue-50 px-3 py-1 rounded-xl border border-blue-200">'+r.room+'</span><span class="font-bold text-lg text-right ml-2">'+r.title+'</span></div>';
+            }).join('');
+        }
+        function openMedia(enc) {
+            const r = JSON.parse(decodeURIComponent(enc));
+            document.getElementById('mTitle').innerText = r.room + ' - ' + r.title;
+            let h = '';
+            if (r.img) h += '<img src="'+r.img+'" class="max-h-[60vh] mx-auto rounded-2xl border-4 border-yellow-400">';
+            if (r.video) h += '<video controls autoplay loop muted playsinline class="max-h-[60vh] mx-auto rounded-2xl border-4 border-yellow-400"><source src="'+r.video+'" type="video/mp4"></video>';
+            if (!r.img && !r.video) h += '<p class="text-xl text-gray-300">📍 Кабинетийн байршил</p>';
+            document.getElementById('mBody').innerHTML = h;
+            document.getElementById('mediaModal').classList.remove('hidden');
+        }
+        function closeMedia() {
+            document.getElementById('mediaModal').classList.add('hidden');
+            const v = document.querySelector('#mediaModal video');
+            if (v) v.pause();
+        }
+        function openQr() {
+            document.getElementById('qrBoxModal').classList.remove('hidden');
+            document.getElementById('qrCanvas').innerHTML = '';
+            new QRCode(document.getElementById('qrCanvas'), { text: window.location.href, width: 200, height: 200 });
+        }
+        loadData();
+    <\/script>
+</body>
+</html>`;
+        }
+
+        async function createNewBranch(publishToGitHub) {
+            const name = document.getElementById('new-branch-name').value.trim();
+            let folder = document.getElementById('new-branch-folder').value.trim().replace(/^\/+|\/+$/g, '');
+            const desc = document.getElementById('new-branch-desc').value.trim();
+
+            if (!name) {
+                setBranchMsg("Салбарын нэрийг оруулна уу.", true);
+                return;
+            }
+            if (!folder) {
+                folder = "ambulatori-" + (branchesList.length + 1);
+            }
+            const id = folder.toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+            if (branchesList.some(b => b.id === id || b.folder === folder)) {
+                setBranchMsg("Ижил хавтас эсвэл ID-тай салбар аль хэдийн байна.", true);
+                return;
+            }
+
+            const newBranch = {
+                id,
+                name,
+                folder,
+                desc: desc || `${name}-ийн өрөө, чиглүүлэг`,
+                hidden: false,
+                isMain: false
+            };
+
+            branchesList.push(newBranch);
+            branchRoomsMap[id] = {
+                1: [{ room: "101", title: "Бүртгэл / Төлбөр", video: "", img: "" }],
+                2: [{ room: "201", title: "Үзлэгийн кабинет", video: "", img: "" }]
+            };
+            saveBranches(branchesList);
+            saveBranchRoomsMap();
+            renderBranchSelectorCards();
+            populateAdminBranchSelect();
+            renderAdminBranchesList();
+
+            document.getElementById('new-branch-name').value = '';
+            document.getElementById('new-branch-folder').value = '';
+            document.getElementById('new-branch-desc').value = '';
+
+            if (!publishToGitHub) {
+                setBranchMsg(`✓ "${name}" салбар нэмэгдлээ.`);
+                return;
+            }
+
+            try {
+                setBranchMsg(`⏳ GitHub дээр ${folder}/index.html болон rooms.json үүсгэж байна...`);
+                await githubUpsertFile(`${folder}/index.html`, utf8ToBase64(buildSubBranchHtml(newBranch)), `${name} хуудас үүсгэв`);
+                await githubUpsertFile(`${folder}/rooms.json`, utf8ToBase64(JSON.stringify(branchRoomsMap[id], null, 2)), `${name} rooms.json үүсгэв`);
+                await githubUpsertFile(`branches.json`, utf8ToBase64(JSON.stringify(branchesList, null, 2)), `Салбарын жагсаалт шинэчлэв: ${name}`);
+                setBranchMsg(`✅ "${name}" салбарын хуудас (${folder}/) GitHub дээр амжилттай үүслээ!`);
+            } catch (err) {
+                setBranchMsg("❌ GitHub үүсгэхэд алдаа: " + err.message, true);
+            }
+        }
+
+        function toggleHideBranch(branchId) {
+            const branch = branchesList.find(b => b.id === branchId);
+            if (!branch) return;
+            branch.hidden = !branch.hidden;
+            saveBranches(branchesList);
+            renderBranchSelectorCards();
+            populateAdminBranchSelect();
+            renderAdminBranchesList();
+            setBranchMsg(branch.hidden ? `🙈 "${branch.name}" салбарыг түр харагдахгүй болголоо.` : `👁️ "${branch.name}" салбарыг дахин харуулдаг болголоо.`);
+        }
+
+        async function deleteBranchItem(branchId) {
+            const branch = branchesList.find(b => b.id === branchId);
+            if (!branch) return;
+            if (branch.isMain) {
+                setBranchMsg("Үндсэн Зөвлөх поликлиникийг устгах боломжгүй (түр нууж болно).", true);
+                return;
+            }
+            if (!confirm(`"${branch.name}" салбарыг устгах уу?`)) return;
+
+            branchesList = branchesList.filter(b => b.id !== branchId);
+            delete branchRoomsMap[branchId];
+            if (activeEditingBranchId === branchId) {
+                activeEditingBranchId = branchesList[0]?.id || "polyclinic";
+            }
+            saveBranches(branchesList);
+            saveBranchRoomsMap();
+            renderBranchSelectorCards();
+            populateAdminBranchSelect();
+            renderAdminBranchesList();
+            renderAdminRoomsList(currentAdminFloor);
+
+            const cfg = getGitHubConfig();
+            if (cfg.token && branch.folder && confirm(`GitHub дээрх "${branch.folder}/index.html" болон "${branch.folder}/rooms.json" файлуудыг мөн устгах уу?`)) {
+                try {
+                    await githubDeleteFile(`${branch.folder}/index.html`, `${branch.name} хуудас устгав`).catch(() => {});
+                    await githubDeleteFile(`${branch.folder}/rooms.json`, `${branch.name} rooms.json устгав`).catch(() => {});
+                    await githubUpsertFile(`branches.json`, utf8ToBase64(JSON.stringify(branchesList, null, 2)), `Салбар устгав: ${branch.name}`);
+                    setBranchMsg(`✅ "${branch.name}" салбар болон GitHub файлууд устгагдлаа.`);
+                    return;
+                } catch (err) {}
+            }
+            setBranchMsg(`✓ "${branch.name}" салбар устгагдлаа.`);
+        }
+
+        async function publishBranchesListToGitHub() {
+            try {
+                setBranchMsg("⏳ Салбаруудын жагсаалтыг GitHub руу хадгалж байна...");
+                await githubUpsertFile("branches.json", utf8ToBase64(JSON.stringify(branchesList, null, 2)), "Салбарын жагсаалт шинэчлэв");
+                setBranchMsg("✅ branches.json GitHub руу амжилттай хадгалагдлаа!");
+            } catch (err) {
+                setBranchMsg("❌ Алдаа: " + err.message, true);
+            }
+        }
+
+        function renderAdminBranchesList() {
+            const listEl = document.getElementById('adm-branches-list');
+            if (!listEl) return;
+            listEl.innerHTML = branchesList.map(b => `
+                <div class="flex flex-wrap justify-between items-center gap-2 bg-white p-3 rounded-2xl border-2 ${b.hidden ? 'border-amber-300 bg-amber-50/40' : 'border-gray-200'}">
+                    <div>
+                        <div class="font-black text-gray-900 flex items-center gap-2">
+                            <span>${b.name}</span>
+                            ${b.hidden ? '<span class="text-xs bg-amber-200 text-amber-950 px-2 py-0.5 rounded-lg">Түр нуусан</span>' : '<span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-lg">Идэвхтэй</span>'}
+                        </div>
+                        <div class="text-xs text-gray-500">Хавтас: ${b.folder ? b.folder + '/' : 'үндсэн (/)'} • ${b.desc || ''}</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="toggleHideBranch('${escapeJs(b.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-black ${b.hidden ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-amber-100 hover:bg-amber-200 text-amber-950'}">
+                            ${b.hidden ? '👁️ Харагдуулах' : '🙈 Нуух'}
+                        </button>
+                        ${!b.isMain ? `<button type="button" onclick="deleteBranchItem('${escapeJs(b.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-black bg-red-100 hover:bg-red-200 text-red-700">🗑️ Устгах</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // GitHub functions
         function getGitHubConfig() {
             try {
                 const raw = localStorage.getItem(STORAGE_GH_KEY);
@@ -961,7 +1488,7 @@
         async function githubUpsertFile(path, base64Content, commitMessage) {
             const cfg = getGitHubConfig();
             if (!cfg.owner || !cfg.repo || !cfg.token) {
-                throw new Error("GitHub Token оруулаагүй байна.");
+                throw new Error("GitHub Token оруулаагүй байна. 'GitHub' таб дээр Token-оо хадгална уу.");
             }
             const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
             const headers = {
@@ -1010,7 +1537,7 @@
             };
 
             const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
-            if (!getRes.ok) throw new Error("Файл олдсонгүй.");
+            if (!getRes.ok) throw new Error("Файл GitHub дээр олдсонгүй.");
             const existing = await getRes.json();
 
             const delRes = await fetch(apiUrl, {
@@ -1030,23 +1557,25 @@
             return await delRes.json();
         }
 
-        async function pushToGitHub() {
+        async function pushCurrentBranchRoomsToGitHub() {
+            const branch = getBranchById(activeEditingBranchId);
+            const roomsObj = getRoomsForBranch(activeEditingBranchId);
+            const targetPath = getBranchRepoPrefix(branch) + "rooms.json";
             const status = document.getElementById('gh-status-msg');
             try {
-                showAdminNotice("⏳ GitHub руу rooms.json нийтэлж байна...");
+                showAdminNotice(`⏳ "${branch.name}" салбарын (${targetPath}) өгөгдлийг GitHub руу нийтэлж байна...`);
                 if (status) {
                     status.innerText = "⏳ GitHub руу илгээж байна...";
                     status.className = "text-sm font-bold text-blue-700";
                     status.classList.remove('hidden');
                 }
 
-                const jsonContent = JSON.stringify(roomsData, null, 2);
-                const b64 = utf8ToBase64(jsonContent);
-                await githubUpsertFile("rooms.json", b64, "Админ самбараас өрөөний мэдээлэл шинэчлэв");
+                const jsonContent = JSON.stringify(roomsObj, null, 2);
+                await githubUpsertFile(targetPath, utf8ToBase64(jsonContent), `${branch.name} өрөөний мэдээлэл шинэчлэв`);
 
-                showAdminNotice("✅ GitHub руу амжилттай нийтлэгдлээ!");
+                showAdminNotice(`✅ "${branch.name}" салбарын (${targetPath}) өгөгдөл амжилттай нийтлэгдлээ!`);
                 if (status) {
-                    status.innerText = "✅ Амжилттай нийтлэгдлээ (rooms.json)!";
+                    status.innerText = `✅ Амжилттай нийтлэгдлээ (${targetPath})!`;
                     status.className = "text-sm font-bold text-emerald-700";
                 }
             } catch (err) {
@@ -1059,8 +1588,12 @@
         }
 
         recordPageVisit();
+        renderBranchSelectorCards();
         renderRooms();
-        syncRoomsFromGitHubFile();
+        syncRemoteConfigs();
+        if (new URLSearchParams(window.location.search).get('select_branch') === '1') {
+            openBranchSelector();
+        }
     </script>
 </body>
 </html>

@@ -64,29 +64,34 @@
                     <button onclick="showLabMenu()" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">🧪</span>
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c2">Шинжилгээ өгөх</span>
-                        <span class="block text-sm md:text-base text-blue-700 mt-2 font-bold">➔ Шинжилгээний төрөл сонгох</span>
                     </button>
 
                     <!-- Сэтгэц * Дох / БЗХӨ -->
-                    <button onclick="showRoomMedia('🧠 Сэтгэц * Дох / БЗХӨ', 'Сэтгэц, Дох болон бэлгийн замын халдварт өвчний кабинет', 'video_1.mp4')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
+                    <button onclick="showRoomMedia('🧠 Сэтгэц * Дох / БЗХӨ', 'Сэтгэц, Дох болон бэлгийн замын халдварт өвчний кабинет', 'video_1.mp4', '')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">🧠</span>
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c3">Сэтгэц*Дох/Бзхө</span>
                     </button>
 
+                    <!-- Сүрьеэ диспансер -->
+                    <button onclick="showRoomMedia('🫁 Сүрьеэ диспансер', 'Сүрьеэгийн диспансерийн байршил ба чиглүүлэг', 'tb_video.mp4', 'tb_image.jpg')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
+                        <span class="text-4xl md:text-5xl block mb-2">🫁</span>
+                        <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c7">Сүрьеэ диспансер</span>
+                    </button>
+
                     <!-- Касс / Төлбөр -->
-                    <button onclick="showRoomMedia('💳 Касс / Төлбөр тооцоо', '1 тоот цахим ажилтан дээр хийнэ.', '')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
+                    <button onclick="showRoomMedia('💳 Касс / Төлбөр тооцоо', '1 тоот цахим ажилтан дээр хийнэ.', '', '')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">💳</span>
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c5">Касс / Төлбөр</span>
                     </button>
 
                     <!-- Цахим үйлчилгээ -->
-                    <button onclick="showRoomMedia('🌐 Цахим үйлчилгээ', '1-р давхрын хүлээлгийн танхимд байрлана.', '')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
+                    <button onclick="showRoomMedia('🌐 Цахим үйлчилгээ', '1-р давхрын хүлээлгийн танхимд байрлана.', '', '')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">🌐</span>
-                        <span class="font-black text-xl md:text-2xl text-gray-900 block">Цахим үйлчилгээ</span>
+                        <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c4">Цахим үйлчилгээ</span>
                     </button>
 
                     <!-- Акт лист -->
-                    <button onclick="showRoomMedia('📋 Акт лист', '116 тоот: Дүн бүртгэл / Акт лист авах өрөө (1-р давхарт)', '')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
+                    <button onclick="showRoomMedia('📋 Акт лист', '116 тоот: Дүн бүртгэл / Акт лист авах өрөө (1-р давхарт)', '', '')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">📋</span>
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c6">Акт лист</span>
                     </button>
@@ -120,13 +125,13 @@
     </main>
 
     <!-- Modal Fullscreen -->
-    <div id="cardModal" class="fixed inset-0 bg-black/95 z-50 hidden flex flex-col justify-between p-6 text-white text-center cursor-pointer">
+    <div id="cardModal" onclick="closeModal()" class="fixed inset-0 bg-black/95 z-50 hidden flex flex-col justify-between p-6 text-white text-center cursor-pointer">
         <div class="flex justify-end">
             <button onclick="closeModal()" class="text-3xl md:text-4xl bg-gray-800 hover:bg-gray-700 w-14 h-14 rounded-full flex items-center justify-center border-2 border-white">✕</button>
         </div>
         <div class="my-auto space-y-6 overflow-y-auto max-h-[85vh] p-2">
-            <h2 id="modalTitle" class="text-3xl md:text-6xl font-black text-yellow-400"></h2>
-            <div id="modalDesc" class="text-2xl md:text-4xl font-bold leading-relaxed text-slate-100"></div>
+            <h2 id="modalTitle" class="text-3xl md:text-5xl font-black text-yellow-400"></h2>
+            <div id="modalDesc" class="text-xl md:text-3xl font-bold leading-relaxed text-slate-100"></div>
         </div>
         <p class="text-base md:text-lg text-gray-400 font-medium" data-translate="tap_to_close">Хаахын тулд дэлгэцийн хаана ч товшино уу</p>
     </div>
@@ -145,12 +150,12 @@
     </div>
 
     <script>
-        // Өрөө тус бүрийн мэдээлэл болон видео/зургийн холбоос (video эсвэл img талбарт файл нэрээ бичиж болно)
         const roomsData = {
             1: [
                 { room: "1 тоот", title: "Төлбөр тооцоо (Цахим ажилтан)", video: "", img: "" },
                 { room: "Танхим", title: "Цахим үйлчилгээ (1-р давхрын хүлээлгийн танхим)", video: "", img: "" },
                 { room: "Кабинет", title: "Сэтгэц * Дох / БЗХӨ", video: "video_1.mp4", img: "" },
+                { room: "Диспансер", title: "Сүрьеэ диспансер", video: "tb_video.mp4", img: "tb_image.jpg" },
                 { room: "101", title: "Нүд судлал", video: "", img: "" },
                 { room: "103", title: "Ходоодны дуран", video: "", img: "" },
                 { room: "104", title: "Боолт - 1", video: "", img: "" },
@@ -204,7 +209,7 @@
                 tab_cards: "Харилцах Картууд",
                 tab_floors: "Давхрын Байршил",
                 quick_phrases: "Түгээмэл хэллэгүүд (Дэлгэцэнд харуулах)",
-                c1: "Эмчид үзүүлэх", c2: "Шинжилгээ өгөх", c3: "Сэтгэц*Дох/Бзхө", c5: "Касс / Төлбөр", c6: "Акт лист",
+                c1: "Эмчид үзүүлэх", c2: "Шинжилгээ өгөх", c3: "Сэтгэц*Дох/Бзхө", c4: "Цахим үйлчилгээ", c5: "Касс / Төлбөр", c6: "Акт лист", c7: "Сүрьеэ диспансер",
                 tap_to_close: "Хаахын тулд дэлгэцийн хаана ч товшино уу",
                 qr_modal_title: "Үүдний QR Код", qr_modal_desc: "Үйлчлүүлэгчдэд уншуулах QR кодыг хэвлэж наана уу.", btn_print: "🖨️ Хэвлэх", btn_close: "Хаах"
             },
@@ -214,7 +219,7 @@
                 tab_cards: "Communication Cards",
                 tab_floors: "Floor Directory",
                 quick_phrases: "Quick Cards (Tap to Show)",
-                c1: "Doctor Appointment", c2: "Laboratory Tests", c3: "Mental Health / STI", c5: "Cashier / Payment", c6: "Medical Leave / Sick Note",
+                c1: "Doctor Appointment", c2: "Laboratory Tests", c3: "Mental Health / STI", c4: "E-Service", c5: "Cashier / Payment", c6: "Medical Leave / Sick Note", c7: "TB Dispensary",
                 tap_to_close: "Tap anywhere on screen to close",
                 qr_modal_title: "Entrance QR Code", qr_modal_desc: "Print and paste this QR code at the entrance.", btn_print: "🖨️ Print", btn_close: "Close"
             }
@@ -277,14 +282,30 @@
 
         function showRoomMedia(title, desc, videoUrl, imgUrl) {
             document.getElementById('modalTitle').innerText = title;
-            let content = `<div class="mb-4">${desc}</div>`;
+            let content = `<div class="mb-4">${desc}</div><div class="space-y-4">`;
+            
+            if (imgUrl) {
+                content += `
+                    <div onclick="event.stopPropagation()">
+                        <img src="${imgUrl}" alt="Байршлын зураг" onerror="this.style.display='none'" class="w-full max-w-3xl max-h-[65vh] mx-auto rounded-2xl border-4 border-yellow-400 shadow-2xl object-contain">
+                    </div>`;
+            }
+            
             if (videoUrl) {
-                content += `<div><video autoplay loop muted playsinline class="w-full max-w-3xl max-h-[75vh] mx-auto rounded-2xl border-4 border-yellow-400 shadow-2xl object-contain"><source src="${videoUrl}" type="video/mp4">Таны хөтөч видеог дэмжихгүй байна.</video></div>`;
-            } else if (imgUrl) {
-                content += `<div><img src="${imgUrl}" alt="Байршлын зураг" class="w-full max-w-3xl max-h-[75vh] mx-auto rounded-2xl border-4 border-yellow-400 shadow-2xl object-contain"></div>`;
-            } else {
+                content += `
+                    <div onclick="event.stopPropagation()">
+                        <video controls autoplay loop muted playsinline onerror="this.style.display='none'" class="w-full max-w-3xl max-h-[65vh] mx-auto rounded-2xl border-4 border-yellow-400 shadow-2xl object-contain">
+                            <source src="${videoUrl}" type="video/mp4">
+                            Таны хөтөч видеог дэмжихгүй байна.
+                        </video>
+                    </div>`;
+            }
+            
+            if (!videoUrl && !imgUrl) {
                 content += `<div class="text-gray-300 text-xl font-medium mt-2">📍 Тухайн кабинетийн байршил</div>`;
             }
+            
+            content += `</div>`;
             document.getElementById('modalDesc').innerHTML = content;
             document.getElementById('cardModal').classList.remove('hidden');
         }
@@ -339,8 +360,11 @@
             showFullscreen("👨‍⚕️ Кабинет, өрөөний байршил", html);
         }
 
-        function closeModal() { document.getElementById('cardModal').classList.add('hidden'); }
-        document.getElementById('cardModal').clicked = function() { closeModal(); };
+        function closeModal() { 
+            document.getElementById('cardModal').classList.add('hidden'); 
+            const vid = document.querySelector('#cardModal video');
+            if (vid) vid.pause();
+        }
 
         function filterRooms() {
             const q = document.getElementById('searchInput').value.toLowerCase();
@@ -375,3 +399,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]

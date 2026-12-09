@@ -9,6 +9,41 @@
 </head>
 <body class="bg-slate-100 font-sans min-h-screen flex flex-col text-gray-900">
 
+    <!-- Entrance Branch Selector Modal -->
+    <div id="branchSelectModal" class="fixed inset-0 bg-blue-950/95 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-2xl w-full text-center space-y-6 shadow-2xl border-4 border-yellow-400">
+            <div class="flex flex-col items-center space-y-2">
+                <div class="w-20 h-20 bg-blue-50 rounded-full p-2 flex items-center justify-center shadow border-2 border-blue-200">
+                    <img src="logo.png" alt="БЗД ЭМТ" class="object-contain w-full h-full" onerror="this.src='https://via.placeholder.com/70?text=БЗД+ЭМТ'">
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-blue-950">Баянзүрх Дүүргийн Эрүүл Мэндийн Төв</h2>
+                <p class="text-sm sm:text-base text-gray-600 font-semibold">Үйлчлүүлэх салбараа сонгоно уу</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+                <button onclick="selectBranch('polyclinic')" class="group bg-blue-900 hover:bg-blue-800 text-white p-6 rounded-2xl border-2 border-blue-700 hover:border-yellow-400 shadow-lg transition active:scale-95 flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl block mb-3">🏥</span>
+                        <span class="text-xl sm:text-2xl font-black text-yellow-300 block">Зөвлөх поликлиник</span>
+                        <span class="text-sm text-blue-100 block mt-1">1-р давхар, 2-р давхрын кабинет ба үйлчилгээ</span>
+                    </div>
+                    <span class="mt-4 inline-block text-sm font-black text-yellow-300 group-hover:translate-x-1 transition-transform">➔ Нэвтрэх</span>
+                </button>
+
+                <button onclick="selectBranch('ambulatori-1')" class="group bg-slate-900 hover:bg-slate-800 text-white p-6 rounded-2xl border-2 border-slate-700 hover:border-yellow-400 shadow-lg transition active:scale-95 flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl block mb-3">🏢</span>
+                        <span class="text-xl sm:text-2xl font-black text-yellow-300 block">Салбар амбулатори-1</span>
+                        <span class="text-sm text-slate-300 block mt-1">Салбар амбулатори-1-ийн өрөө, чиглүүлэг</span>
+                    </div>
+                    <span class="mt-4 inline-block text-sm font-black text-yellow-300 group-hover:translate-x-1 transition-transform">➔ Нэвтрэх</span>
+                </button>
+            </div>
+
+            <p class="text-xs text-gray-400 font-medium">Хэзээ ч дээд цэсний «Салбар солих» товчоор буцаж сонгох боломжтой.</p>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="bg-blue-900 text-white shadow-xl sticky top-0 z-40 border-b-4 border-yellow-500">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-6xl">
@@ -22,6 +57,9 @@
                 </div>
             </div>
             <div class="flex items-center space-x-2 shrink-0">
+                <button onclick="openBranchSelector()" title="Салбар сонгох" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-black border border-emerald-300 shadow transition active:scale-95">
+                    🔀 <span class="hidden sm:inline">Салбар солих</span>
+                </button>
                 <button onclick="toggleLanguage()" id="langBtn" class="bg-blue-800 hover:bg-blue-700 px-3 py-2 md:px-4 md:py-2 rounded-xl text-base md:text-lg font-bold border-2 border-blue-400 shadow">EN</button>
                 <button onclick="openAdminLogin()" title="Админ эрхээр нэвтрэх" class="w-11 h-11 md:w-12 md:h-12 bg-blue-800 hover:bg-blue-700 rounded-xl border-2 border-blue-400 shadow flex items-center justify-center overflow-hidden shrink-0 transition active:scale-95">
                     <img src="admin.png" alt="Админ" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -36,7 +74,7 @@
 
     <!-- Banner & Navigation Tabs -->
     <div class="bg-white border-b sticky top-[76px] md:top-[88px] z-30 shadow-md">
-        <div class="bg-blue-950 text-yellow-400 text-center py-2.5 px-4 border-b border-blue-800">
+        <div class="bg-blue-950 text-yellow-400 text-center py-2.5 px-4 border-b border-blue-800 flex items-center justify-center gap-3 flex-wrap">
             <h2 class="text-xl md:text-3xl font-black tracking-wider uppercase">🏥 ЗӨВЛӨХ ПОЛИКЛИНИК</h2>
         </div>
         
@@ -265,6 +303,22 @@
         const STORAGE_ROOMS_KEY = "bzd_emt_rooms_v1";
         const STORAGE_STATS_KEY = "bzd_emt_stats_v1";
         const STORAGE_GH_KEY = "bzd_emt_github_cfg_v1";
+        const STORAGE_BRANCH_KEY = "bzd_emt_selected_branch_v1";
+
+        function selectBranch(branchKey) {
+            try {
+                localStorage.setItem(STORAGE_BRANCH_KEY, branchKey);
+            } catch (e) {}
+            if (branchKey === 'ambulatori-1') {
+                window.location.href = 'ambulatori-1/';
+                return;
+            }
+            document.getElementById('branchSelectModal').classList.add('hidden');
+        }
+
+        function openBranchSelector() {
+            document.getElementById('branchSelectModal').classList.remove('hidden');
+        }
 
         const defaultRoomsData = {
             1: [
@@ -626,7 +680,6 @@
 
         function closeQrModal() { document.getElementById('qrModal').classList.add('hidden'); }
 
-        // Admin functions
         function openAdminLogin() {
             document.getElementById('adminPassInput').value = '';
             document.getElementById('adminPassError').classList.add('hidden');
@@ -771,15 +824,15 @@
                     try {
                         showAdminNotice(`⏳ "${oldFile}" файлыг GitHub-аас устгаж байна...`);
                         await githubDeleteFile(encodeURIComponent(oldFile), `Файл устгав: ${oldFile}`);
-                        showAdminNotice(`✅ "${oldFile}" GitHub-аас устгагдаж, "${roomsData[floor][idx].room}" өрөөнөөс цэвэрлэгдлээ. "GitHub руу нийтлэх" дарж баталгаажуулна уу.`);
+                        showAdminNotice(`✅ "${oldFile}" GitHub-аас устгагдлаа. "GitHub руу нийтлэх" дарж баталгаажуулна уу.`);
                         return;
                     } catch (err) {
-                        showAdminNotice(`✓ Өрөөнөөс цэвэрлэгдлээ (GitHub файл устгахад: ${err.message})`);
+                        showAdminNotice(`✓ Өрөөнөөс цэвэрлэгдлээ (${err.message})`);
                         return;
                     }
                 }
             }
-            showAdminNotice(`✓ "${roomsData[floor][idx].room}" өрөөний ${label.toLowerCase()} устгагдлаа. Бүх утсанд шинэчлэх бол "GitHub руу нийтлэх" дарна уу.`);
+            showAdminNotice(`✓ "${roomsData[floor][idx].room}" өрөөний ${label.toLowerCase()} устгагдлаа.`);
         }
 
         function triggerDirectRoomFile(floor, idx, kind) {
@@ -818,7 +871,6 @@
                 const imgInput = document.getElementById(`adm-img-${floor}-${idx}`);
                 const vidInput = document.getElementById(`adm-vid-${floor}-${idx}`);
 
-                // Аль нэг нь харагддаг тул шинээр сонгоход өмнөх зөрүүтэй төрлийг автоматаар цэвэрлэнэ
                 if (kind === 'img') {
                     if (imgInput) imgInput.value = cleanName;
                     if (vidInput) vidInput.value = '';
@@ -828,7 +880,7 @@
                 }
 
                 saveRoomMedia(floor, idx);
-                showAdminNotice(`✅ "${cleanName}" GitHub руу хуулагдаж "${roomsData[floor][idx].room}" дээр тохируулагдлаа! Бүх утсанд харагдахын тулд "GitHub руу нийтлэх" дарна уу.`);
+                showAdminNotice(`✅ "${cleanName}" GitHub руу хуулагдлаа! Бүх утсанд харагдахын тулд "GitHub руу нийтлэх" дарна уу.`);
             } catch (err) {
                 showAdminNotice("❌ Файл хуулахад алдаа гарлаа: " + err.message, true);
             }
@@ -859,7 +911,7 @@
             } catch (e) {}
 
             renderRooms();
-            showAdminNotice(`✓ "${roomsData[floor][idx].room}" хадгалагдлаа. Бүх утсанд харуулах бол "GitHub руу нийтлэх" дарна уу.`);
+            showAdminNotice(`✓ "${roomsData[floor][idx].room}" хадгалагдлаа.`);
         }
 
         function resetRoomsToDefault() {
@@ -909,7 +961,7 @@
         async function githubUpsertFile(path, base64Content, commitMessage) {
             const cfg = getGitHubConfig();
             if (!cfg.owner || !cfg.repo || !cfg.token) {
-                throw new Error("GitHub Token оруулаагүй байна. 'GitHub тохиргоо' таб дээр Token-оо хадгална уу.");
+                throw new Error("GitHub Token оруулаагүй байна.");
             }
             const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
             const headers = {
@@ -958,9 +1010,7 @@
             };
 
             const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
-            if (!getRes.ok) {
-                throw new Error("Файл GitHub дээр олдсонгүй.");
-            }
+            if (!getRes.ok) throw new Error("Файл олдсонгүй.");
             const existing = await getRes.json();
 
             const delRes = await fetch(apiUrl, {
@@ -994,9 +1044,9 @@
                 const b64 = utf8ToBase64(jsonContent);
                 await githubUpsertFile("rooms.json", b64, "Админ самбараас өрөөний мэдээлэл шинэчлэв");
 
-                showAdminNotice("✅ GitHub руу амжилттай нийтлэгдлээ! 1-2 минутын дараа бүх утсанд шинэчлэгдэнэ.");
+                showAdminNotice("✅ GitHub руу амжилттай нийтлэгдлээ!");
                 if (status) {
-                    status.innerText = "✅ GitHub руу амжилттай нийтлэгдлээ (rooms.json)!";
+                    status.innerText = "✅ Амжилттай нийтлэгдлээ (rooms.json)!";
                     status.className = "text-sm font-bold text-emerald-700";
                 }
             } catch (err) {

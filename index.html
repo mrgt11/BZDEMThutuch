@@ -64,7 +64,6 @@
                     <button onclick="showLabMenu()" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">🧪</span>
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c2">Шинжилгээ өгөх</span>
-                        <span class="block text-sm md:text-base text-blue-700 mt-2 font-bold">➔ Шинжилгээний төрөл сонгох</span>
                     </button>
 
                     <!-- Сэтгэц * Дох / БЗХӨ -->
@@ -73,11 +72,10 @@
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c3">Сэтгэц*Дох/Бзхө</span>
                     </button>
 
-                    <!-- Сүрьеэ диспансер (ШИНЭЭР НЭМСЭН ТОВЧ) -->
+                    <!-- Сүрьеэ диспансер -->
                     <button onclick="showRoomMedia('🫁 Сүрьеэ диспансер', 'Сүрьеэгийн диспансерийн байршил ба чиглүүлэг', 'tb_video.mp4', 'tb_image.jpg')" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">🫁</span>
                         <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c7">Сүрьеэ диспансер</span>
-                        <span class="block text-sm md:text-base text-blue-700 mt-2 font-bold">➔ Зураг, видео харах</span>
                     </button>
 
                     <!-- Касс / Төлбөр -->
@@ -152,7 +150,6 @@
     </div>
 
     <script>
-        // Өрөө тус бүрийн мэдээлэл болон видео/зургийн холбоос (video эсвэл img талбарт файл нэрээ бичиж болно)
         const roomsData = {
             1: [
                 { room: "1 тоот", title: "Төлбөр тооцоо (Цахим ажилтан)", video: "", img: "" },
@@ -170,7 +167,7 @@
                 { room: "111", title: "Гэмтэл", video: "", img: "" },
                 { room: "112", title: "Рентген зураг", video: "", img: "" },
                 { room: "113", title: "Рентген техникч", video: "", img: "" },
-                { room: "114", title: "Сорьц цуглуулах өрөө (Шээс)", video: "", img: "" },
+                { room: "114", title: "Сорьц цуглуулах өрөө (Шээс, Цус)", video: "", img: "" },
                 { room: "115", title: "Поликлиникийн эрхлэгч", video: "", img: "" },
                 { room: "116", title: "Акт лист (Дүн бүртгэл)", video: "", img: "" }
             ],
@@ -178,7 +175,7 @@
                 { room: "200", title: "Үзлэгийн бичгийн өрөө", video: "", img: "" },
                 { room: "201", title: "Эмэгтэйчүүд - (жирэмсэн)", video: "", img: "" },
                 { room: "202", title: "Уламжлалт", video: "", img: "" },
-                { room: "203", title: "Массаж", video: "", img: "" },
+                { room: "203", title: "Мазок", video: "", img: "" },
                 { room: "204", title: "Эмэгтэйчүүд", video: "", img: "" },
                 { room: "207", title: "Хүүхэд", video: "", img: "" },
                 { room: "208", title: "Эмэгтэйчүүд", video: "", img: "" },
@@ -283,7 +280,6 @@
             document.getElementById('cardModal').classList.remove('hidden');
         }
 
-        // Зураг болон видеог зэрэг (эсвэл аль байгааг нь) харуулах функц
         function showRoomMedia(title, desc, videoUrl, imgUrl) {
             document.getElementById('modalTitle').innerText = title;
             let content = `<div class="mb-4">${desc}</div><div class="space-y-4">`;
@@ -318,6 +314,42 @@
             showRoomMedia(roomNum + " - " + roomTitle, "Кабинетийн байршил ба чиглүүлэг", videoUrl, imgUrl);
         }
 
+        function showBloodMenu() {
+            let html = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">
+                    <button onclick="showRoomMedia('🩸 Энгийн цус', '1-р давхар лаборатори', '', '')" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                        <span class="text-3xl block mb-1">🩸</span>
+                        <span class="font-black text-xl text-yellow-300 block">Энгийн цус</span>
+                        <span class="text-sm text-slate-200">1-р давхар лаборатори</span>
+                    </button>
+                    <button onclick="showRoomMedia('🤰 Жирэмсэн цус', '2-р давхар', '', '')" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                        <span class="text-3xl block mb-1">🤰</span>
+                        <span class="font-black text-xl text-yellow-300 block">Жирэмсэн цус</span>
+                        <span class="text-sm text-slate-200">2-р давхар</span>
+                    </button>
+                </div>
+            `;
+            showFullscreen("🩸 Цусны шинжилгээ", html);
+        }
+
+        function showMazokMenu() {
+            let html = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">
+                    <button onclick="showRoomMedia('🤰 Жирэмсэн мазок', '203 тоот', '', '')" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                        <span class="text-3xl block mb-1">🤰</span>
+                        <span class="font-black text-xl text-yellow-300 block">Жирэмсэн</span>
+                        <span class="text-sm text-slate-200">203 тоот</span>
+                    </button>
+                    <button onclick="showRoomMedia('🔬 Энгийн мазок', '201 тоот', '', '')" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                        <span class="text-3xl block mb-1">🔬</span>
+                        <span class="font-black text-xl text-yellow-300 block">Энгийн</span>
+                        <span class="text-sm text-slate-200">201 тоот</span>
+                    </button>
+                </div>
+            `;
+            showFullscreen("🔬 Мазок шинжилгээ", html);
+        }
+
         function showLabMenu() {
             let html = `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">
@@ -326,18 +358,19 @@
                         <span class="font-black text-xl text-yellow-300 block">Шээсний шинжилгээ</span>
                         <span class="text-sm text-slate-200">1-р давхар, 114 тоот</span>
                     </button>
-                    <button onclick="showRoomMedia('🩸 Цусны шинжилгээ', '1-р давхар, 114 тоот: Сорьц цуглуулах өрөө', '', '')" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                    <button onclick="showBloodMenu()" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
                         <span class="text-3xl block mb-1">🩸</span>
                         <span class="font-black text-xl text-yellow-300 block">Цусны шинжилгээ</span>
-                        <span class="text-sm text-slate-200">1-р давхар, 114 тоот</span>
+                        <span class="text-sm text-slate-200">➔ Энгийн / Жирэмсэн сонгох</span>
                     </button>
                     <button onclick="showRoomMedia('🧫 Бактериологи', 'Бактериологийн шинжилгээний кабинет', '', '')" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
                         <span class="text-3xl block mb-1">🧫</span>
                         <span class="font-black text-xl text-yellow-300 block">Бактериологи</span>
                     </button>
-                    <button onclick="showRoomMedia('🔬 Мазок шинжилгээ', 'Мазок жиржмсэн 2 давхар 203','Мазок энгийн 201', '', '')" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                    <button onclick="showMazokMenu()" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
                         <span class="text-3xl block mb-1">🔬</span>
                         <span class="font-black text-xl text-yellow-300 block">Мазок</span>
+                        <span class="text-sm text-slate-200">➔ Жирэмсэн / Энгийн сонгох</span>
                     </button>
                 </div>
             `;
@@ -366,7 +399,6 @@
 
         function closeModal() { 
             document.getElementById('cardModal').classList.add('hidden'); 
-            // Хаах үед видеог зогсоох
             const vid = document.querySelector('#cardModal video');
             if (vid) vid.pause();
         }
@@ -404,3 +436,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]

@@ -28,43 +28,43 @@
 
     <!-- Header -->
     <header class="bg-blue-900 text-white shadow-xl sticky top-0 z-40 border-b-4 border-yellow-500">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-6xl">
-            <div class="flex items-center space-x-3">
-                <div class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full p-1 flex items-center justify-center shrink-0 shadow-md">
+        <div class="container mx-auto px-2.5 sm:px-4 py-2 sm:py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 max-w-6xl">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-white rounded-full p-1 flex items-center justify-center shrink-0 shadow-md">
                     <img src="logo.png" alt="БЗД ЭМТ" class="object-contain w-full h-full" onerror="this.src='https://via.placeholder.com/60?text=БЗД+ЭМТ'">
                 </div>
-                <div>
-                    <h1 class="text-lg md:text-2xl font-black leading-tight tracking-wide" data-translate="title">Баянзүрх Дүүргийн Эрүүл Мэндийн Төв</h1>
-                    <p class="text-xs md:text-base text-blue-200 font-medium" data-translate="subtitle">Дуугүй Хөтөч & Навигатор</p>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-xl md:text-2xl font-black leading-snug tracking-tight sm:tracking-wide break-words" data-translate="title">Баянзүрх Дүүргийн Эрүүл Мэндийн Төв</h1>
+                    <p class="text-[11px] sm:text-xs md:text-base text-blue-200 font-medium leading-tight" data-translate="subtitle">Дуугүй Хөтөч & Навигатор</p>
                 </div>
             </div>
-            <div class="flex items-center space-x-2 shrink-0">
-                <button onclick="openBranchSelector()" title="Салбар сонгох" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-black border border-emerald-300 shadow transition active:scale-95">
-                    🔀 <span class="hidden sm:inline">Салбар солих</span>
+            <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto pt-1 sm:pt-0 border-t border-blue-800/70 sm:border-t-0">
+                <button onclick="openBranchSelector()" title="Салбар сонгох" class="flex-1 sm:flex-initial justify-center bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs sm:text-sm font-black border border-emerald-300 shadow transition active:scale-95 flex items-center gap-1 whitespace-nowrap">
+                    <span>🔀</span> <span>Салбар солих</span>
                 </button>
-                <button onclick="toggleLanguage()" id="langBtn" class="bg-blue-800 hover:bg-blue-700 px-3 py-2 md:px-4 md:py-2 rounded-xl text-base md:text-lg font-bold border-2 border-blue-400 shadow">EN</button>
-                <button onclick="openAdminLogin()" title="Админ эрхээр нэвтрэх" class="w-11 h-11 md:w-12 md:h-12 bg-blue-800 hover:bg-blue-700 rounded-xl border-2 border-blue-400 shadow flex items-center justify-center overflow-hidden shrink-0 transition active:scale-95">
+                <button onclick="toggleLanguage()" id="langBtn" class="bg-blue-800 hover:bg-blue-700 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-lg font-bold border-2 border-blue-400 shadow shrink-0">EN</button>
+                <button onclick="openAdminLogin()" title="Админ эрхээр нэвтрэх" class="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 bg-blue-800 hover:bg-blue-700 rounded-xl border-2 border-blue-400 shadow flex items-center justify-center overflow-hidden shrink-0 transition active:scale-95">
                     <img src="admin.png" alt="Админ" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <span class="hidden w-full h-full items-center justify-center text-xl">🔑</span>
+                    <span class="hidden w-full h-full items-center justify-center text-base sm:text-xl">🔑</span>
                 </button>
-                <button onclick="openQrModal()" class="bg-yellow-500 hover:bg-yellow-400 text-blue-950 px-3 py-2 md:px-4 md:py-2 rounded-xl text-base md:text-lg font-black flex items-center gap-1 shadow-lg">
-                    <span>📱</span> <span class="hidden sm:inline">QR Хэвлэх</span>
+                <button onclick="openQrModal()" class="bg-yellow-500 hover:bg-yellow-400 text-blue-950 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-lg font-black flex items-center justify-center gap-1 shadow-lg shrink-0">
+                    <span>📱</span> <span class="hidden md:inline">QR Хэвлэх</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Banner & Navigation Tabs -->
-    <div class="bg-white border-b sticky top-[76px] md:top-[88px] z-30 shadow-md">
-        <div class="bg-blue-950 text-yellow-400 text-center py-2.5 px-4 border-b border-blue-800 flex items-center justify-center gap-3 flex-wrap">
-            <h2 class="text-xl md:text-3xl font-black tracking-wider uppercase">🏥 ЗӨВЛӨХ ПОЛИКЛИНИК</h2>
+    <div class="bg-white border-b sticky top-[92px] sm:top-[76px] md:top-[88px] z-30 shadow-md">
+        <div class="bg-blue-950 text-yellow-400 text-center py-2 sm:py-2.5 px-3 sm:px-4 border-b border-blue-800 flex items-center justify-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-xl md:text-3xl font-black tracking-wide sm:tracking-wider uppercase">🏥 ЗӨВЛӨХ ПОЛИКЛИНИК</h2>
         </div>
         
-        <div class="container mx-auto px-2 flex max-w-6xl">
-            <button onclick="switchTab('cards')" id="tab-cards" class="flex-1 py-4 font-black text-lg md:text-2xl text-blue-800 border-b-4 border-blue-800 text-center transition-all">
+        <div class="container mx-auto px-1.5 sm:px-2 flex max-w-6xl">
+            <button onclick="switchTab('cards')" id="tab-cards" class="flex-1 py-3 sm:py-4 px-1 font-black text-sm sm:text-lg md:text-2xl text-blue-800 border-b-4 border-blue-800 text-center transition-all leading-tight">
                 💬 <span data-translate="tab_cards">Харилцах Картууд</span>
             </button>
-            <button onclick="switchTab('floors')" id="tab-floors" class="flex-1 py-4 font-black text-lg md:text-2xl text-gray-500 text-center transition-all">
+            <button onclick="switchTab('floors')" id="tab-floors" class="flex-1 py-3 sm:py-4 px-1 font-black text-sm sm:text-lg md:text-2xl text-gray-500 text-center transition-all leading-tight">
                 🏢 <span data-translate="tab_floors">Давхрын Байршил</span>
             </button>
         </div>
@@ -342,231 +342,210 @@
             return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         }
 
-        const defaultCardGuide = {
-            cashier: { title: "💳 Касс / Төлбөр тооцоо", desc: "1 тоот цахим ажилтан дээр хийнэ." },
-            eservice: { title: "🌐 Цахим үйлчилгээ", desc: "1-р давхрын хүлээлгийн танхимд байрлана." },
-            actlist: { title: "📋 Акт лист", desc: "116 тоот: Дүн бүртгэл / Акт лист авах өрөө (1-р давхарт)" },
-            urine: { title: "🧪 Шээсний шинжилгээ", desc: "1-р давхар, 114 тоот: Сорьц цуглуулах өрөө" },
-            bloodNormal: { title: "🩸 Энгийн цус", desc: "1-р давхар лаборатори" },
-            bloodPreg: { title: "🤰 Жирэмсэн цус", desc: "2-р давхар" },
-            bact: { title: "🧫 Бактериологи", desc: "Бактериологийн шинжилгээний кабинет" },
-            mazokPreg: { title: "🤰 Жирэмсэн мазок", desc: "203 тоот" },
-            mazokNormal: { title: "🔬 Энгийн мазок", desc: "201 тоот" }
-        };
-
-        const cardFieldsMeta = [
-            { key: "cashier", label: "💳 Касс / Төлбөр" },
-            { key: "eservice", label: "🌐 Цахим үйлчилгээ" },
-            { key: "actlist", label: "📋 Акт лист" },
-            { key: "urine", label: "🧪 Шээсний шинжилгээ" },
-            { key: "bloodNormal", label: "🩸 Энгийн цус" },
-            { key: "bloodPreg", label: "🤰 Жирэмсэн цус" },
-            { key: "bact", label: "🧫 Бактериологи" },
-            { key: "mazokPreg", label: "🤰 Жирэмсэн мазок" },
-            { key: "mazokNormal", label: "🔬 Энгийн мазок" }
-        ];
-
-        const defaultBranches = [
+        const defaultCardGuide = [
             {
-                id: "polyclinic",
-                name: "Зөвлөх поликлиник",
-                folder: "",
-                desc: "1-р давхар, 2-р давхрын кабинет ба үйлчилгээ",
-                hidden: false,
-                isMain: true
+                id: "cashier",
+                icon: "💳",
+                mainKey: "c5",
+                title: "Касс / Төлбөр тооцоо",
+                desc: "Төлбөр тооцооны мэдээлэл",
+                rooms: [
+                    { room: "1 тоот", desc: "Цахим ажилтан дээр төлбөр тооцоо хийнэ." }
+                ]
             },
             {
-                id: "ambulatori-1",
-                name: "Салбар амбулатори-1",
-                folder: "ambulatori-1",
-                desc: "Салбар амбулатори-1-ийн өрөө, чиглүүлэг",
-                hidden: false,
-                isMain: false
+                id: "eservice",
+                icon: "🌐",
+                mainKey: "c4",
+                title: "Цахим үйлчилгээ",
+                desc: "1-р давхрын хүлээлгийн танхимд байрлана.",
+                rooms: [
+                    { room: "Танхим", desc: "1-р давхрын хүлээлгийн танхимд цахим үйлчилгээний цэг ажиллана." }
+                ]
+            },
+            {
+                id: "actlist",
+                icon: "📋",
+                mainKey: "c6",
+                title: "Акт лист",
+                desc: "Дүн бүртгэл / Акт лист авах өрөө",
+                rooms: [
+                    { room: "116 тоот", desc: "Дүн бүртгэл / Акт лист авах өрөө (1-р давхарт)" }
+                ]
+            },
+            {
+                id: "urine",
+                icon: "🧪",
+                mainKey: null,
+                labGroup: "root",
+                title: "Шээсний шинжилгээ",
+                desc: "1-р давхар, Сорьц цуглуулах өрөө",
+                rooms: [
+                    { room: "114 тоот", desc: "Шээсний сорьц цуглуулах өрөө (1-р давхар)" }
+                ]
+            },
+            {
+                id: "bloodNormal",
+                icon: "🩸",
+                mainKey: null,
+                labGroup: "blood",
+                title: "Энгийн цус",
+                desc: "1-р давхар лаборатори",
+                rooms: [
+                    { room: "Лаборатори", desc: "1-р давхар цусны шинжилгээний өрөө" }
+                ]
+            },
+            {
+                id: "bloodPreg",
+                icon: "🤰",
+                mainKey: null,
+                labGroup: "blood",
+                title: "Жирэмсэн цус",
+                desc: "2-р давхар",
+                rooms: [
+                    { room: "2-р давхар", desc: "Жирэмсэн эхийн цусны шинжилгээ" }
+                ]
+            },
+            {
+                id: "bact",
+                icon: "🧫",
+                mainKey: null,
+                labGroup: "root",
+                title: "Бактериологи",
+                desc: "Бактериологийн шинжилгээний кабинет",
+                rooms: [
+                    { room: "Кабинет", desc: "Бактериологийн шинжилгээний кабинет" }
+                ]
+            },
+            {
+                id: "mazokPreg",
+                icon: "🤰",
+                mainKey: null,
+                labGroup: "mazok",
+                title: "Жирэмсэн мазок",
+                desc: "Жирэмсний мазок шинжилгээ",
+                rooms: [
+                    { room: "203 тоот", desc: "Жирэмсэн мазок шинжилгээний кабинет" }
+                ]
+            },
+            {
+                id: "mazokNormal",
+                icon: "🔬",
+                mainKey: null,
+                labGroup: "mazok",
+                title: "Энгийн мазок",
+                desc: "Энгийн мазок шинжилгээ",
+                rooms: [
+                    { room: "201 тоот", desc: "Энгийн мазок шинжилгээний кабинет" }
+                ]
             }
         ];
 
-        const defaultPolyclinicRooms = {
-            1: [
-                { room: "1 тоот", title: "Төлбөр тооцоо (Цахим ажилтан)", video: "", img: "" },
-                { room: "Танхим", title: "Цахим үйлчилгээ (1-р давхрын хүлээлгийн танхим)", video: "", img: "" },
-                { room: "Кабинет", title: "Сэтгэц * Дох / БЗХӨ", video: "video_1.mp4", img: "" },
-                { room: "Диспансер", title: "Сүрьеэ диспансер", video: "tb_video.mp4", img: "tb_image.jpg" },
-                { room: "101", title: "Нүд судлал", video: "", img: "" },
-                { room: "103", title: "Ходоодны дуран", video: "", img: "" },
-                { room: "104", title: "Боолт - 1", video: "", img: "" },
-                { room: "105", title: "Яаралтай түргэн тусламж", video: "", img: "" },
-                { room: "106", title: "Мэдрэл", video: "", img: "" },
-                { room: "107", title: "Дүрс оношилгооны эмч", video: "", img: "" },
-                { room: "108", title: "Рентген (Амбулатори)", video: "", img: "" },
-                { room: "110", title: "Өдрийн эмчилгээ", video: "", img: "" },
-                { room: "111", title: "Гэмтэл", video: "", img: "" },
-                { room: "112", title: "Рентген", video: "", img: "" },
-                { room: "113", title: "Рентген (Урьдчилан сэргийлэх)", video: "", img: "" },
-                { room: "114", title: "Сорьц цуглуулах өрөө (Шээс)", video: "", img: "" },
-                { room: "115", title: "Поликлиникийн эрхлэгч", video: "", img: "" },
-                { room: "116", title: "Акт лист (Дүн бүртгэл)", video: "", img: "" }
-            ],
-            2: [
-                { room: "200", title: "Үзлэгийн бичгийн өрөө", video: "", img: "" },
-                { room: "201", title: "Эмэгтэйчүүд (Энгийн)", video: "", img: "" },
-                { room: "202", title: "Уламжлалт", video: "", img: "" },
-                { room: "203", title: "Мазок", video: "", img: "" },
-                { room: "204", title: "Эмэгтэйчүүд", video: "", img: "" },
-                { room: "207", title: "Хүүхэд", video: "", img: "" },
-                { room: "208", title: "Эмэгтэйчүүд", video: "", img: "" },
-                { room: "209", title: "Эмэгтэйчүүд", video: "", img: "" },
-                { room: "210", title: "Эхо", video: "", img: "" },
-                { room: "211", title: "Тархины судасны хэт авиан оношилгоо / Тархины цахилгаан бичлэг", video: "", img: "" },
-                { room: "214", title: "Боолт - 2", video: "", img: "" },
-                { room: "215", title: "Жирэмсний дотор", video: "", img: "" },
-                { room: "216", title: "Зүрх судас", video: "", img: "" },
-                { room: "217", title: "Чих хамар хоолой", video: "", img: "" },
-                { room: "218", title: "Сэргээн засах", video: "", img: "" },
-                { room: "219", title: "Цайны өрөө", video: "", img: "" },
-                { room: "220", title: "Хүүхэд", video: "", img: "" },
-                { room: "221", title: "Хавдар", video: "", img: "" },
-                { room: "222", title: "Шүд - 2", video: "", img: "" },
-                { room: "223", title: "Арьс харшил", video: "", img: "" },
-                { room: "224", title: "Шүд - 1", video: "", img: "" },
-                { room: "225", title: "Зүрхний хэт авиан оношилгоо / Зүрхний Эхо", video: "", img: "" },
-                { room: "226", title: "Бөөр судлал", video: "", img: "" },
-                { room: "227", title: "Мэдрэл судлал", video: "", img: "" },
-                { room: "228", title: "Хоол боловсруулах", video: "", img: "" },
-                { room: "229", title: "Нөхөн засал", video: "", img: "" },
-                { room: "230", title: "Халдварт", video: "", img: "" }
-            ]
-        };
-
-        const defaultAmbulatoriRooms = {
-            1: [
-                { room: "101", title: "Бүртгэл / Төлбөр", video: "", img: "" },
-                { room: "102", title: "Яаралтай тусламж", video: "", img: "" },
-                { room: "103", title: "Дүн бүртгэл / Акт лист", video: "", img: "" },
-                { room: "104", title: "Сорьц цуглуулах өрөө", video: "", img: "" }
-            ],
-            2: [
-                { room: "201", title: "Дотрын эмч", video: "", img: "" },
-                { room: "202", title: "Хүүхдийн эмч", video: "", img: "" },
-                { room: "203", title: "Эмэгтэйчүүдийн эмч", video: "", img: "" },
-                { room: "204", title: "Мэдрэлийн эмч", video: "", img: "" }
-            ]
-        };
-
-        function loadBranches() {
-            try {
-                const raw = localStorage.getItem(STORAGE_BRANCHES_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-                }
-            } catch (e) {}
-            return JSON.parse(JSON.stringify(defaultBranches));
-        }
-
-        function saveBranches(list) {
-            try {
-                localStorage.setItem(STORAGE_BRANCHES_KEY, JSON.stringify(list));
-            } catch (e) {}
-        }
-
-        function loadBranchRoomsMap() {
-            let map = {};
-            try {
-                const raw = localStorage.getItem(STORAGE_BRANCH_ROOMS_MAP_KEY);
-                if (raw) map = JSON.parse(raw) || {};
-            } catch (e) {}
-
-            try {
-                const legacyMain = localStorage.getItem(STORAGE_ROOMS_KEY);
-                if (legacyMain && !map["polyclinic"]) {
-                    map["polyclinic"] = JSON.parse(legacyMain);
-                }
-            } catch (e) {}
-
-            if (!map["polyclinic"]) {
-                map["polyclinic"] = JSON.parse(JSON.stringify(defaultPolyclinicRooms));
+        function normalizeCardItem(rawItem, fallback = null) {
+            const base = fallback || {
+                id: "card_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                icon: "📌",
+                mainKey: null,
+                labGroup: "root",
+                title: "Шинэ картын заавар",
+                desc: "",
+                rooms: []
+            };
+            const item = rawItem && typeof rawItem === 'object' ? rawItem : {};
+            let rooms = [];
+            if (Array.isArray(item.rooms)) {
+                rooms = item.rooms.map(r => ({
+                    room: String((r && r.room) || "").trim(),
+                    desc: String((r && r.desc) || "").trim()
+                })).filter(r => r.room || r.desc);
+            } else if (item.desc) {
+                rooms = [{ room: "", desc: String(item.desc).trim() }];
+            } else if (Array.isArray(base.rooms)) {
+                rooms = JSON.parse(JSON.stringify(base.rooms));
             }
-            if (!map["ambulatori-1"]) {
-                map["ambulatori-1"] = JSON.parse(JSON.stringify(defaultAmbulatoriRooms));
-            }
-            return map;
-        }
-
-        function saveBranchRoomsMap() {
-            try {
-                localStorage.setItem(STORAGE_BRANCH_ROOMS_MAP_KEY, JSON.stringify(branchRoomsMap));
-                if (branchRoomsMap["polyclinic"]) {
-                    localStorage.setItem(STORAGE_ROOMS_KEY, JSON.stringify(branchRoomsMap["polyclinic"]));
-                }
-            } catch (e) {}
-        }
-
-        function loadBranchCardsMap() {
-            try {
-                const raw = localStorage.getItem(STORAGE_BRANCH_CARDS_MAP_KEY);
-                if (raw) return JSON.parse(raw) || {};
-            } catch (e) {}
-            return {};
-        }
-
-        function saveBranchCardsMap() {
-            try {
-                localStorage.setItem(STORAGE_BRANCH_CARDS_MAP_KEY, JSON.stringify(branchCardsMap));
-            } catch (e) {}
+            return {
+                id: String(item.id || base.id),
+                icon: String(item.icon || base.icon || "📌"),
+                mainKey: item.mainKey !== undefined ? item.mainKey : (base.mainKey || null),
+                labGroup: item.labGroup || base.labGroup || "root",
+                title: String(item.title || base.title || "").trim(),
+                desc: String(item.desc !== undefined ? item.desc : (base.desc || "")).trim(),
+                rooms
+            };
         }
 
         function getCardsForBranch(branchId) {
-            const custom = branchCardsMap[branchId] || {};
-            const out = {};
-            Object.keys(defaultCardGuide).forEach(k => {
-                out[k] = {
-                    title: (custom[k] && custom[k].title) || defaultCardGuide[k].title,
-                    desc: (custom[k] && custom[k].desc) || defaultCardGuide[k].desc
-                };
-            });
-            return out;
-        }
+            const custom = branchCardsMap[branchId];
+            const defaults = JSON.parse(JSON.stringify(defaultCardGuide));
+            if (!custom) return defaults;
 
-        let branchesList = loadBranches();
-        let branchRoomsMap = loadBranchRoomsMap();
-        let branchCardsMap = loadBranchCardsMap();
-        let activeEditingBranchId = "polyclinic";
-        let activeCardsBranchId = "polyclinic";
-        let currentAdminFloor = 1;
-        let currentViewFloor = 1;
-        let pendingFileTarget = null;
-
-        function getBranchById(id) {
-            return branchesList.find(b => b.id === id) || branchesList[0];
-        }
-
-        function getRoomsForBranch(branchId) {
-            if (!branchRoomsMap[branchId]) {
-                branchRoomsMap[branchId] = { 1: [], 2: [] };
+            if (Array.isArray(custom)) {
+                return custom.map(c => {
+                    const matchedDef = defaults.find(d => d.id === c.id) || null;
+                    return normalizeCardItem(c, matchedDef);
+                });
             }
-            return branchRoomsMap[branchId];
+
+            // Legacy object map migration
+            return defaults.map(def => {
+                const legacy = custom[def.id];
+                if (!legacy) return def;
+                return normalizeCardItem({
+                    ...def,
+                    title: legacy.title || def.title,
+                    desc: legacy.desc !== undefined ? legacy.desc : def.desc,
+                    rooms: Array.isArray(legacy.rooms) ? legacy.rooms : (legacy.desc ? [{ room: "", desc: legacy.desc }] : def.rooms)
+                }, def);
+            });
         }
 
-        function getFloorNumbers(roomsObj) {
-            const nums = Object.keys(roomsObj || {})
-                .map(n => parseInt(n, 10))
-                .filter(n => !isNaN(n))
-                .sort((a, b) => a - b);
-            return nums.length > 0 ? nums : [1, 2];
+        function findCardById(branchId, cardId) {
+            const list = getCardsForBranch(branchId);
+            return list.find(c => c.id === cardId) || null;
         }
 
-        function openGuideCardByKey(key) {
-            const g = getCardsForBranch("polyclinic");
-            const item = g[key] || defaultCardGuide[key];
-            if (!item) return;
-            showRoomMedia(item.title, item.desc, '', '');
+        function formatCardRoomsHtml(card, darkTheme = true) {
+            const rooms = Array.isArray(card.rooms) ? card.rooms : [];
+            let html = '';
+            if (card.desc) {
+                html += `<p class="${darkTheme ? 'text-slate-200' : 'text-gray-700'} text-lg md:text-2xl font-bold mb-4">${escapeHtml(card.desc)}</p>`;
+            }
+            if (rooms.length > 0) {
+                html += `<div class="space-y-3 max-w-2xl mx-auto text-left">`;
+                rooms.forEach(r => {
+                    html += `
+                        <div class="${darkTheme ? 'bg-blue-950 border-yellow-400 text-white' : 'bg-blue-50 border-blue-200 text-gray-900'} p-4 rounded-2xl border-2 shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            ${r.room ? `<span class="inline-block font-black text-lg md:text-xl px-3 py-1 rounded-xl ${darkTheme ? 'bg-yellow-400 text-blue-950' : 'bg-blue-800 text-white'} shrink-0">${escapeHtml(r.room)}</span>` : '<span></span>'}
+                            <span class="font-bold text-lg md:text-xl ${darkTheme ? 'text-slate-100' : 'text-gray-800'} sm:text-right">${escapeHtml(r.desc || '')}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+            if (!card.desc && rooms.length === 0) {
+                html += `<p class="text-gray-300 text-xl">Мэдээлэл оруулаагүй байна.</p>`;
+            }
+            return html;
+        }
+
+        function openGuideCardById(cardId, branchId = "polyclinic") {
+            const card = findCardById(branchId, cardId);
+            if (!card) return;
+            const title = `${card.icon ? card.icon + ' ' : ''}${card.title}`;
+            showFullscreen(title, `<div onclick="event.stopPropagation()">${formatCardRoomsHtml(card, true)}</div>`);
         }
 
         function renderMainCardsGrid() {
-            const g = getCardsForBranch("polyclinic");
+            const cards = getCardsForBranch("polyclinic");
             const grid = document.getElementById('main-cards-grid');
             if (!grid) return;
-            grid.innerHTML = `
+
+            const standardCards = cards.filter(c => c.id === "cashier" || c.id === "eservice" || c.id === "actlist");
+            const customExtraCards = cards.filter(c =>
+                !["cashier", "eservice", "actlist", "urine", "bloodNormal", "bloodPreg", "bact", "mazokPreg", "mazokNormal"].includes(c.id)
+            );
+
+            let html = `
                 <button onclick="trackAction('Эмчид үзүүлэх'); showDoctorRooms();" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-blue-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                     <span class="text-4xl md:text-5xl block mb-2">👨‍⚕️</span>
                     <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c1">Эмчид үзүүлэх</span>
@@ -584,19 +563,31 @@
                     <span class="text-4xl md:text-5xl block mb-2">🫁</span>
                     <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c7">Сүрьеэ диспансер</span>
                 </button>
-                <button onclick="trackAction('Касс / Төлбөр'); openGuideCardByKey('cashier');" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
-                    <span class="text-4xl md:text-5xl block mb-2">💳</span>
-                    <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c5">${escapeHtml(g.cashier.title)}</span>
-                </button>
-                <button onclick="trackAction('Цахим үйлчилгээ'); openGuideCardByKey('eservice');" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
-                    <span class="text-4xl md:text-5xl block mb-2">🌐</span>
-                    <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c4">${escapeHtml(g.eservice.title)}</span>
-                </button>
-                <button onclick="trackAction('Акт лист'); openGuideCardByKey('actlist');" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
-                    <span class="text-4xl md:text-5xl block mb-2">📋</span>
-                    <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c6">${escapeHtml(g.actlist.title)}</span>
-                </button>
             `;
+
+            standardCards.forEach(c => {
+                const roomTags = (c.rooms || []).map(r => r.room).filter(Boolean).join(", ");
+                html += `
+                    <button onclick="trackAction('${escapeJs(c.title)}'); openGuideCardById('${escapeJs(c.id)}', 'polyclinic');" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
+                        <span class="text-4xl md:text-5xl block mb-2">${escapeHtml(c.icon || '📌')}</span>
+                        <span class="font-black text-xl md:text-2xl text-gray-900 block">${escapeHtml(c.title)}</span>
+                        ${roomTags ? `<span class="block text-sm text-blue-700 font-bold mt-1">📍 ${escapeHtml(roomTags)}</span>` : ''}
+                    </button>
+                `;
+            });
+
+            customExtraCards.forEach(c => {
+                const roomTags = (c.rooms || []).map(r => r.room).filter(Boolean).join(", ");
+                html += `
+                    <button onclick="trackAction('${escapeJs(c.title)}'); openGuideCardById('${escapeJs(c.id)}', 'polyclinic');" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-emerald-200 text-left hover:border-emerald-600 hover:shadow-lg transition active:scale-95">
+                        <span class="text-4xl md:text-5xl block mb-2">${escapeHtml(c.icon || '📌')}</span>
+                        <span class="font-black text-xl md:text-2xl text-gray-900 block">${escapeHtml(c.title)}</span>
+                        ${roomTags ? `<span class="block text-sm text-emerald-700 font-bold mt-1">📍 ${escapeHtml(roomTags)}</span>` : ''}
+                    </button>
+                `;
+            });
+
+            grid.innerHTML = html;
             applyTranslationsToElements();
         }
 
@@ -902,61 +893,65 @@
         }
 
         function showBloodMenu() {
-            const g = getCardsForBranch("polyclinic");
+            const cards = getCardsForBranch("polyclinic").filter(c => c.id === "bloodNormal" || c.id === "bloodPreg");
             let html = `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">
-                    <button onclick="trackAction('Шинжилгээ: Энгийн цус'); openGuideCardByKey('bloodNormal');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
-                        <span class="text-3xl block mb-1">🩸</span>
-                        <span class="font-black text-xl text-yellow-300 block">${escapeHtml(g.bloodNormal.title)}</span>
-                        <span class="text-sm text-slate-200">${escapeHtml(g.bloodNormal.desc)}</span>
-                    </button>
-                    <button onclick="trackAction('Шинжилгээ: Жирэмсэн цус'); openGuideCardByKey('bloodPreg');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
-                        <span class="text-3xl block mb-1">🤰</span>
-                        <span class="font-black text-xl text-yellow-300 block">${escapeHtml(g.bloodPreg.title)}</span>
-                        <span class="text-sm text-slate-200">${escapeHtml(g.bloodPreg.desc)}</span>
-                    </button>
+                    ${cards.map(c => {
+                        const roomsText = (c.rooms || []).map(r => `${r.room ? r.room + ': ' : ''}${r.desc}`).join(' • ') || c.desc;
+                        return `
+                            <button onclick="trackAction('Шинжилгээ: ${escapeJs(c.title)}'); openGuideCardById('${escapeJs(c.id)}', 'polyclinic');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                                <span class="text-3xl block mb-1">${escapeHtml(c.icon || '🩸')}</span>
+                                <span class="font-black text-xl text-yellow-300 block">${escapeHtml(c.title)}</span>
+                                <span class="text-sm text-slate-200">${escapeHtml(roomsText)}</span>
+                            </button>
+                        `;
+                    }).join('')}
                 </div>
             `;
             showFullscreen("🩸 Цусны шинжилгээ", html);
         }
 
         function showMazokMenu() {
-            const g = getCardsForBranch("polyclinic");
+            const cards = getCardsForBranch("polyclinic").filter(c => c.id === "mazokPreg" || c.id === "mazokNormal");
             let html = `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">
-                    <button onclick="trackAction('Шинжилгээ: Жирэмсэн мазок'); openGuideCardByKey('mazokPreg');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
-                        <span class="text-3xl block mb-1">🤰</span>
-                        <span class="font-black text-xl text-yellow-300 block">${escapeHtml(g.mazokPreg.title)}</span>
-                        <span class="text-sm text-slate-200">${escapeHtml(g.mazokPreg.desc)}</span>
-                    </button>
-                    <button onclick="trackAction('Шинжилгээ: Энгийн мазок'); openGuideCardByKey('mazokNormal');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
-                        <span class="text-3xl block mb-1">🔬</span>
-                        <span class="font-black text-xl text-yellow-300 block">${escapeHtml(g.mazokNormal.title)}</span>
-                        <span class="text-sm text-slate-200">${escapeHtml(g.mazokNormal.desc)}</span>
-                    </button>
+                    ${cards.map(c => {
+                        const roomsText = (c.rooms || []).map(r => `${r.room ? r.room + ': ' : ''}${r.desc}`).join(' • ') || c.desc;
+                        return `
+                            <button onclick="trackAction('Шинжилгээ: ${escapeJs(c.title)}'); openGuideCardById('${escapeJs(c.id)}', 'polyclinic');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                                <span class="text-3xl block mb-1">${escapeHtml(c.icon || '🔬')}</span>
+                                <span class="font-black text-xl text-yellow-300 block">${escapeHtml(c.title)}</span>
+                                <span class="text-sm text-slate-200">${escapeHtml(roomsText)}</span>
+                            </button>
+                        `;
+                    }).join('')}
                 </div>
             `;
             showFullscreen("🔬 Мазок шинжилгээ", html);
         }
 
         function showLabMenu() {
-            const g = getCardsForBranch("polyclinic");
+            const urineCard = findCardById("polyclinic", "urine");
+            const bactCard = findCardById("polyclinic", "bact");
+            const urineRooms = (urineCard && urineCard.rooms || []).map(r => `${r.room ? r.room + ': ' : ''}${r.desc}`).join(' • ') || (urineCard && urineCard.desc) || '';
+            const bactRooms = (bactCard && bactCard.rooms || []).map(r => `${r.room ? r.room + ': ' : ''}${r.desc}`).join(' • ') || (bactCard && bactCard.desc) || '';
+
             let html = `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">
-                    <button onclick="trackAction('Шинжилгээ: Шээс'); openGuideCardByKey('urine');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
-                        <span class="text-3xl block mb-1">🧪</span>
-                        <span class="font-black text-xl text-yellow-300 block">${escapeHtml(g.urine.title)}</span>
-                        <span class="text-sm text-slate-200">${escapeHtml(g.urine.desc)}</span>
+                    <button onclick="trackAction('Шинжилгээ: Шээс'); openGuideCardById('urine', 'polyclinic');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                        <span class="text-3xl block mb-1">${escapeHtml((urineCard && urineCard.icon) || '🧪')}</span>
+                        <span class="font-black text-xl text-yellow-300 block">${escapeHtml((urineCard && urineCard.title) || 'Шээсний шинжилгээ')}</span>
+                        <span class="text-sm text-slate-200">${escapeHtml(urineRooms)}</span>
                     </button>
                     <button onclick="showBloodMenu()" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
                         <span class="text-3xl block mb-1">🩸</span>
                         <span class="font-black text-xl text-yellow-300 block">Цусны шинжилгээ</span>
                         <span class="text-sm text-slate-200">➔ Энгийн / Жирэмсэн сонгох</span>
                     </button>
-                    <button onclick="trackAction('Шинжилгээ: Бактериологи'); openGuideCardByKey('bact');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
-                        <span class="text-3xl block mb-1">🧫</span>
-                        <span class="font-black text-xl text-yellow-300 block">${escapeHtml(g.bact.title)}</span>
-                        <span class="text-sm text-slate-200">${escapeHtml(g.bact.desc)}</span>
+                    <button onclick="trackAction('Шинжилгээ: Бактериологи'); openGuideCardById('bact', 'polyclinic');" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
+                        <span class="text-3xl block mb-1">${escapeHtml((bactCard && bactCard.icon) || '🧫')}</span>
+                        <span class="font-black text-xl text-yellow-300 block">${escapeHtml((bactCard && bactCard.title) || 'Бактериологи')}</span>
+                        <span class="text-sm text-slate-200">${escapeHtml(bactRooms)}</span>
                     </button>
                     <button onclick="showMazokMenu()" class="bg-blue-900 p-5 rounded-2xl border-2 border-yellow-400 hover:bg-blue-800 transition">
                         <span class="text-3xl block mb-1">🔬</span>
@@ -1285,37 +1280,162 @@
             el.classList.remove('hidden');
         }
 
+        function collectCardsFromEditor() {
+            const current = getCardsForBranch(activeCardsBranchId);
+            return current.map((card, cIdx) => {
+                const iconEl = document.getElementById(`card-icon-${cIdx}`);
+                const titleEl = document.getElementById(`card-title-${cIdx}`);
+                const descEl = document.getElementById(`card-desc-${cIdx}`);
+                const rooms = (card.rooms || []).map((r, rIdx) => {
+                    const roomEl = document.getElementById(`card-room-num-${cIdx}-${rIdx}`);
+                    const roomDescEl = document.getElementById(`card-room-desc-${cIdx}-${rIdx}`);
+                    return {
+                        room: roomEl ? roomEl.value.trim() : (r.room || ""),
+                        desc: roomDescEl ? roomDescEl.value.trim() : (r.desc || "")
+                    };
+                });
+                return {
+                    ...card,
+                    icon: (iconEl ? iconEl.value.trim() : card.icon) || "📌",
+                    title: (titleEl ? titleEl.value.trim() : card.title) || "Картын заавар",
+                    desc: descEl ? descEl.value.trim() : (card.desc || ""),
+                    rooms
+                };
+            });
+        }
+
+        function syncEditorDraftToState() {
+            branchCardsMap[activeCardsBranchId] = collectCardsFromEditor();
+            saveBranchCardsMap();
+            if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
+        }
+
+        function addNewCardGuide() {
+            syncEditorDraftToState();
+            const list = getCardsForBranch(activeCardsBranchId);
+            list.push({
+                id: "custom_card_" + Date.now(),
+                icon: "📌",
+                mainKey: null,
+                labGroup: "root",
+                title: "Шинэ картын заавар",
+                desc: "",
+                rooms: [{ room: "101 тоот", desc: "Заавар тайлбар" }]
+            });
+            branchCardsMap[activeCardsBranchId] = list;
+            saveBranchCardsMap();
+            if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
+            renderCardsEditorForm();
+        }
+
+        function deleteCardGuide(cIdx) {
+            syncEditorDraftToState();
+            const list = getCardsForBranch(activeCardsBranchId);
+            const target = list[cIdx];
+            if (!target) return;
+            if (!confirm(`"${target.title}" картыг устгах уу?`)) return;
+            list.splice(cIdx, 1);
+            branchCardsMap[activeCardsBranchId] = list;
+            saveBranchCardsMap();
+            if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
+            renderCardsEditorForm();
+        }
+
+        function addRoomToCardGuide(cIdx) {
+            syncEditorDraftToState();
+            const list = getCardsForBranch(activeCardsBranchId);
+            if (!list[cIdx]) return;
+            if (!Array.isArray(list[cIdx].rooms)) list[cIdx].rooms = [];
+            list[cIdx].rooms.push({ room: "", desc: "" });
+            branchCardsMap[activeCardsBranchId] = list;
+            saveBranchCardsMap();
+            if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
+            renderCardsEditorForm();
+        }
+
+        function removeRoomFromCardGuide(cIdx, rIdx) {
+            syncEditorDraftToState();
+            const list = getCardsForBranch(activeCardsBranchId);
+            if (!list[cIdx] || !Array.isArray(list[cIdx].rooms)) return;
+            list[cIdx].rooms.splice(rIdx, 1);
+            branchCardsMap[activeCardsBranchId] = list;
+            saveBranchCardsMap();
+            if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
+            renderCardsEditorForm();
+        }
+
         function renderCardsEditorForm() {
             const cards = getCardsForBranch(activeCardsBranchId);
             const formEl = document.getElementById('adm-cards-form');
             if (!formEl) return;
-            formEl.innerHTML = cardFieldsMeta.map(m => `
-                <div class="border-2 border-gray-200 rounded-2xl p-3 bg-slate-50 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-                    <div>
-                        <label class="block text-xs font-black text-gray-700 mb-1">${escapeHtml(m.label)} (Гарчиг)</label>
-                        <input type="text" id="card-title-${m.key}" value="${escapeHtml(cards[m.key].title)}" class="w-full p-2 border rounded-xl text-sm font-bold bg-white">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-black text-gray-700 mb-1">Байршил / Өрөө / Заавар тайлбар</label>
-                        <input type="text" id="card-desc-${m.key}" value="${escapeHtml(cards[m.key].desc)}" class="w-full p-2 border rounded-xl text-sm bg-white">
-                    </div>
+
+            const topBar = `
+                <div class="flex justify-end">
+                    <button type="button" onclick="addNewCardGuide()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl font-black text-xs">+ Шинэ карт нэмэх</button>
                 </div>
-            `).join('');
+            `;
+
+            const cardsHtml = cards.map((card, cIdx) => {
+                const rooms = Array.isArray(card.rooms) ? card.rooms : [];
+                const roomsRowsHtml = rooms.map((r, rIdx) => `
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2 rounded-xl border">
+                        <div class="sm:col-span-4">
+                            <input type="text" id="card-room-num-${cIdx}-${rIdx}" value="${escapeHtml(r.room || '')}" placeholder="Өрөө / Тоот (ж: 116 тоот)" class="w-full p-2 border rounded-lg text-sm font-bold">
+                        </div>
+                        <div class="sm:col-span-7">
+                            <input type="text" id="card-room-desc-${cIdx}-${rIdx}" value="${escapeHtml(r.desc || '')}" placeholder="Тухайн өрөө/тоот дээр хийгдэх үйлчилгээ, тайлбар" class="w-full p-2 border rounded-lg text-sm">
+                        </div>
+                        <div class="sm:col-span-1 flex justify-end">
+                            <button type="button" onclick="removeRoomFromCardGuide(${cIdx}, ${rIdx})" title="Өрөө/тоот хасах" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1.5 rounded-lg text-xs font-black">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="border-2 border-gray-200 rounded-2xl p-3.5 bg-slate-50 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-black text-gray-700 mb-1">Дүрс (Icon)</label>
+                                <input type="text" id="card-icon-${cIdx}" value="${escapeHtml(card.icon || '📌')}" class="w-full p-2 border rounded-xl text-sm font-bold bg-white text-center">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-black text-gray-700 mb-1">Картын нэр</label>
+                                <input type="text" id="card-title-${cIdx}" value="${escapeHtml(card.title || '')}" class="w-full p-2 border rounded-xl text-sm font-bold bg-white">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-black text-gray-700 mb-1">Ерөнхий тайлбар</label>
+                                <input type="text" id="card-desc-${cIdx}" value="${escapeHtml(card.desc || '')}" class="w-full p-2 border rounded-xl text-sm bg-white">
+                            </div>
+                            <div class="sm:col-span-2 flex justify-end">
+                                <button type="button" onclick="deleteCardGuide(${cIdx})" class="bg-red-100 hover:bg-red-200 text-red-700 px-3 py-2 rounded-xl text-xs font-black">🗑️ Карт хасах</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-black text-blue-950">🚪 Карт доторх өрөө / тоотын жагсаалт</span>
+                                <button type="button" onclick="addRoomToCardGuide(${cIdx})" class="bg-blue-800 hover:bg-blue-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold">+ Өрөө/тоот нэмэх</button>
+                            </div>
+                            <div class="space-y-1.5">
+                                ${roomsRowsHtml || `<div class="text-xs text-gray-500 py-1">Өрөө / тоот оруулаагүй байна. "+ Өрөө/тоот нэмэх" дарна уу.</div>`}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            formEl.innerHTML = topBar + cardsHtml;
         }
 
         async function saveCurrentBranchCards() {
-            const updated = {};
-            cardFieldsMeta.forEach(m => {
-                const tEl = document.getElementById(`card-title-${m.key}`);
-                const dEl = document.getElementById(`card-desc-${m.key}`);
-                updated[m.key] = {
-                    title: (tEl ? tEl.value.trim() : '') || defaultCardGuide[m.key].title,
-                    desc: (dEl ? dEl.value.trim() : '') || defaultCardGuide[m.key].desc
-                };
-            });
+            const updated = collectCardsFromEditor().map(c => ({
+                ...c,
+                rooms: (c.rooms || []).filter(r => r.room || r.desc)
+            }));
             branchCardsMap[activeCardsBranchId] = updated;
             saveBranchCardsMap();
             if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
+            renderCardsEditorForm();
 
             const branch = getBranchById(activeCardsBranchId);
             const cfg = getGitHubConfig();
@@ -1709,21 +1829,16 @@
             return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
         }
         function renderSubCards() {
-            const g = cardsCfg || {};
+            const arr = Array.isArray(cardsCfg) ? cardsCfg : Object.values(cardsCfg || {});
             const box = document.getElementById('subCardsGrid');
-            const list = [
-                { key: 'cashier', icon: '💳', label: 'Касс / Төлбөр' },
-                { key: 'eservice', icon: '🌐', label: 'Цахим үйлчилгээ' },
-                { key: 'actlist', icon: '📋', label: 'Акт лист' }
-            ];
-            box.innerHTML = list.map((it, idx) => {
-                const c = g[it.key] || { title: it.label, desc: '' };
-                return '<button id="subcard-btn-'+idx+'" class="bg-white p-5 rounded-2xl shadow border-2 border-gray-200 hover:border-blue-600 text-left"><span class="text-3xl block mb-1">'+it.icon+'</span><span class="font-black text-xl block">'+esc(c.title)+'</span><span class="text-sm text-gray-600 block mt-1">'+esc(c.desc)+'</span></button>';
+            const mainList = arr.filter(c => c && (c.id === 'cashier' || c.id === 'eservice' || c.id === 'actlist' || (c.id && c.id.startsWith('custom_card_'))));
+            box.innerHTML = mainList.map((c, idx) => {
+                const rTags = (c.rooms || []).map(r => r.room).filter(Boolean).join(', ');
+                return '<button id="subcard-btn-'+idx+'" class="bg-white p-5 rounded-2xl shadow border-2 border-gray-200 hover:border-blue-600 text-left"><span class="text-3xl block mb-1">'+esc(c.icon || '📌')+'</span><span class="font-black text-xl block">'+esc(c.title)+'</span><span class="text-sm text-blue-700 font-bold block mt-1">'+esc(rTags || c.desc || '')+'</span></button>';
             }).join('') + '<button onclick="showLabSubModal()" class="bg-white p-5 rounded-2xl shadow border-2 border-blue-200 hover:border-blue-600 text-left sm:col-span-2 lg:col-span-3"><span class="text-3xl block mb-1">🧪</span><span class="font-black text-xl text-blue-950 block">Шинжилгээ өгөх</span><span class="text-sm text-blue-700 font-bold">➔ Шинжилгээний төрөл харах</span></button>';
-            list.forEach((it, idx) => {
-                const c = g[it.key] || { title: it.label, desc: '' };
+            mainList.forEach((c, idx) => {
                 const btn = document.getElementById('subcard-btn-'+idx);
-                if (btn) btn.onclick = () => showGuideModal(c.title, c.desc);
+                if (btn) btn.onclick = () => showGuideModal(c);
             });
         }
         async function loadData() {
@@ -1740,15 +1855,25 @@
             activeFloor = fs[0] || 1;
             renderBranchRooms();
         }
-        function showGuideModal(title, desc) {
-            document.getElementById('mTitle').innerText = title;
-            document.getElementById('mBody').innerHTML = '<p class="text-2xl font-bold">' + esc(desc) + '</p>';
+        function showGuideModal(card) {
+            document.getElementById('mTitle').innerText = (card.icon ? card.icon + ' ' : '') + (card.title || '');
+            let h = '<div onclick="event.stopPropagation()" class="space-y-3 max-w-2xl mx-auto text-left">';
+            if (card.desc) h += '<p class="text-xl font-bold text-slate-200">' + esc(card.desc) + '</p>';
+            (card.rooms || []).forEach(r => {
+                h += '<div class="bg-blue-950 p-4 rounded-2xl border border-yellow-400 flex flex-col sm:flex-row sm:justify-between gap-2"><span class="font-black text-yellow-300 text-lg">' + esc(r.room) + '</span><span class="text-slate-100 font-bold">' + esc(r.desc) + '</span></div>';
+            });
+            h += '</div>';
+            document.getElementById('mBody').innerHTML = h;
             document.getElementById('mediaModal').classList.remove('hidden');
         }
         function showLabSubModal() {
-            const items = [cardsCfg.urine, cardsCfg.bloodNormal, cardsCfg.bloodPreg, cardsCfg.bact, cardsCfg.mazokPreg, cardsCfg.mazokNormal].filter(Boolean);
+            const arr = Array.isArray(cardsCfg) ? cardsCfg : Object.values(cardsCfg || {});
+            const items = arr.filter(c => c && ['urine','bloodNormal','bloodPreg','bact','mazokPreg','mazokNormal'].includes(c.id));
             document.getElementById('mTitle').innerText = '🧪 Шинжилгээний заавар';
-            document.getElementById('mBody').innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">' + items.map(it => '<div class="bg-blue-950 p-4 rounded-2xl border border-yellow-400"><div class="font-black text-yellow-300 text-lg">' + esc(it.title) + '</div><div class="text-sm text-slate-200 mt-1">' + esc(it.desc) + '</div></div>').join('') + '</div>';
+            document.getElementById('mBody').innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">' + items.map(it => {
+                const rt = (it.rooms || []).map(r => (r.room ? r.room + ': ' : '') + r.desc).join(' • ') || it.desc || '';
+                return '<div class="bg-blue-950 p-4 rounded-2xl border border-yellow-400"><div class="font-black text-yellow-300 text-lg">' + esc(it.title) + '</div><div class="text-sm text-slate-200 mt-1">' + esc(rt) + '</div></div>';
+            }).join('') + '</div>';
             document.getElementById('mediaModal').classList.remove('hidden');
         }
         function renderBranchRooms() {

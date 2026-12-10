@@ -48,6 +48,38 @@
     ]
   },
   {
+    "id": "tb_dispensary",
+    "icon": "🫁",
+    "mainKey": "c7",
+    "labGroup": "root",
+    "title": "Сүрьеэ диспансер",
+    "desc": "Сүрьеэгийн диспансерийн байршил ба чиглүүлэг",
+    "rooms": [
+      {
+        "room": "Диспансер",
+        "desc": "Сүрьеэ диспансер",
+        "img": "svrie.jpg",
+        "video": ""
+      }
+    ]
+  },
+  {
+    "id": "psych_sti",
+    "icon": "🧠",
+    "mainKey": "c3",
+    "labGroup": "root",
+    "title": "Сэтгэц * Дох / БЗХӨ",
+    "desc": "Сэтгэц, Дох болон бэлгийн замын халдварт өвчний кабинет",
+    "rooms": [
+      {
+        "room": "Кабинет",
+        "desc": "Сэтгэц * Дох / БЗХӨ кабинет",
+        "img": "",
+        "video": "video_1.mp4"
+      }
+    ]
+  },
+  {
     "id": "urine",
     "icon": "🧪",
     "mainKey": null,

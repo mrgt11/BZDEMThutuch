@@ -393,6 +393,26 @@
                 ]
             },
             {
+                id: "psych_sti",
+                icon: "🧠",
+                mainKey: "c3",
+                title: "Сэтгэц * Дох / БЗХӨ",
+                desc: "Сэтгэц, Дох болон бэлгийн замын халдварт өвчний кабинет",
+                rooms: [
+                    { room: "Кабинет", desc: "Сэтгэц * Дох / БЗХӨ кабинет", img: "", video: "video_1.mp4" }
+                ]
+            },
+            {
+                id: "tb_dispensary",
+                icon: "🫁",
+                mainKey: "c7",
+                title: "Сүрьеэ диспансер",
+                desc: "Сүрьеэгийн диспансерийн байршил ба чиглүүлэг",
+                rooms: [
+                    { room: "Диспансер", desc: "Сүрьеэ диспансер", img: "tb_image.jpg", video: "tb_video.mp4" }
+                ]
+            },
+            {
                 id: "urine",
                 icon: "🧪",
                 mainKey: null,
@@ -506,10 +526,22 @@
             if (!custom) return defaults;
 
             if (Array.isArray(custom)) {
-                return custom.map(c => {
+                const normalized = custom.map(c => {
                     const matchedDef = defaults.find(d => d.id === c.id) || null;
                     return normalizeCardItem(c, matchedDef);
                 });
+                const requiredIds = ["psych_sti", "tb_dispensary"];
+                requiredIds.forEach(reqId => {
+                    if (!normalized.some(item => item.id === reqId)) {
+                        const defItem = defaults.find(d => d.id === reqId);
+                        if (defItem) {
+                            const actIdx = normalized.findIndex(item => item.id === "actlist");
+                            if (actIdx >= 0) normalized.splice(actIdx + 1, 0, defItem);
+                            else normalized.push(defItem);
+                        }
+                    }
+                });
+                return normalized;
             }
 
             return defaults.map(def => {
@@ -748,9 +780,9 @@
             const grid = document.getElementById('main-cards-grid');
             if (!grid) return;
 
-            const standardCards = cards.filter(c => c.id === "cashier" || c.id === "eservice" || c.id === "actlist");
+            const standardCards = cards.filter(c => ["cashier", "eservice", "actlist", "psych_sti", "tb_dispensary"].includes(c.id));
             const customExtraCards = cards.filter(c =>
-                !["cashier", "eservice", "actlist", "urine", "bloodNormal", "bloodPreg", "bact", "mazokPreg", "mazokNormal"].includes(c.id)
+                !["cashier", "eservice", "actlist", "psych_sti", "tb_dispensary", "urine", "bloodNormal", "bloodPreg", "bact", "mazokPreg", "mazokNormal"].includes(c.id)
             );
 
             let html = `
@@ -763,22 +795,15 @@
                     <span class="text-4xl md:text-5xl block mb-2">🧪</span>
                     <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c2">Шинжилгээ өгөх</span>
                 </button>
-                <button onclick="trackAction('Сэтгэц*Дох/Бзхө'); showRoomMedia('🧠 Сэтгэц * Дох / БЗХӨ', 'Сэтгэц, Дох болон бэлгийн замын халдварт өвчний кабинет', 'video_1.mp4', '');" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
-                    <span class="text-4xl md:text-5xl block mb-2">🧠</span>
-                    <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c3">Сэтгэц*Дох/Бзхө</span>
-                </button>
-                <button onclick="trackAction('Сүрьеэ диспансер'); showRoomMedia('🫁 Сүрьеэ диспансер', 'Сүрьеэгийн диспансерийн байршил ба чиглүүлэг', 'tb_video.mp4', 'tb_image.jpg');" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
-                    <span class="text-4xl md:text-5xl block mb-2">🫁</span>
-                    <span class="font-black text-xl md:text-2xl text-gray-900 block" data-translate="c7">Сүрьеэ диспансер</span>
-                </button>
             `;
 
             standardCards.forEach(c => {
                 const roomTags = (c.rooms || []).map(r => r.room).filter(Boolean).join(", ");
+                const translateAttr = c.mainKey ? `data-translate="${escapeHtml(c.mainKey)}"` : '';
                 html += `
                     <button onclick="trackAction('${escapeJs(c.title)}'); openGuideCardById('${escapeJs(c.id)}', 'polyclinic');" class="bg-white p-5 md:p-6 rounded-2xl shadow-md border-2 border-gray-200 text-left hover:border-blue-600 hover:shadow-lg transition active:scale-95">
                         <span class="text-4xl md:text-5xl block mb-2">${escapeHtml(c.icon || '📌')}</span>
-                        <span class="font-black text-xl md:text-2xl text-gray-900 block">${escapeHtml(c.title)}</span>
+                        <span class="font-black text-xl md:text-2xl text-gray-900 block" ${translateAttr}>${escapeHtml(c.title)}</span>
                         ${roomTags ? `<span class="block text-sm text-blue-700 font-bold mt-1">📍 ${escapeHtml(roomTags)}</span>` : ''}
                     </button>
                 `;
@@ -2142,7 +2167,7 @@
         function renderSubCards() {
             const arr = Array.isArray(cardsCfg) ? cardsCfg : Object.values(cardsCfg || {});
             const box = document.getElementById('subCardsGrid');
-            const mainList = arr.filter(c => c && (c.id === 'cashier' || c.id === 'eservice' || c.id === 'actlist' || (c.id && c.id.startsWith('custom_card_'))));
+            const mainList = arr.filter(c => c && (['cashier','eservice','actlist','psych_sti','tb_dispensary'].includes(c.id) || (c.id && c.id.startsWith('custom_card_'))));
             box.innerHTML = mainList.map((c, idx) => {
                 const rTags = (c.rooms || []).map(r => r.room).filter(Boolean).join(', ');
                 return '<button id="subcard-btn-'+idx+'" class="bg-white p-5 rounded-2xl shadow border-2 border-gray-200 hover:border-blue-600 text-left"><span class="text-3xl block mb-1">'+esc(c.icon || '📌')+'</span><span class="font-black text-xl block">'+esc(c.title)+'</span><span class="text-sm text-blue-700 font-bold block mt-1">'+esc(rTags || c.desc || '')+'</span></button>';

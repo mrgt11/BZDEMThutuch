@@ -624,39 +624,66 @@
             document.getElementById('branchSelectModal').classList.remove('hidden');
         }
 
+        // Автоматаар GitHub руу нийтлэх туслах функц (Token тохируулсан үед)
+        async function autoSyncBranchRooms(branchId, actionLabel) {
+            const cfg = getGitHubConfig();
+            const branch = getBranchById(branchId);
+            if (!cfg.token || !cfg.owner || !cfg.repo) {
+                showAdminNotice(`✓ "${actionLabel}" энэ төхөөрөмж дээр хадгалагдлаа. (Бүх утсанд харуулах бол GitHub таб дээр Token оруулна уу)`);
+                return;
+            }
+            const roomsObj = getRoomsForBranch(branchId);
+            const targetPath = getBranchRepoPrefix(branch) + "rooms.json";
+            try {
+                showAdminNotice(`⏳ "${actionLabel}" хадгалагдаж, GitHub руу автоматаар нийтэлж байна...`);
+                const jsonContent = JSON.stringify(roomsObj, null, 2);
+                await githubUpsertFile(targetPath, utf8ToBase64(jsonContent), `${branch.name}: ${actionLabel}`);
+                showAdminNotice(`✅ "${actionLabel}" амжилттай хадгалагдаж, GitHub руу нийтлэгдлээ!`);
+            } catch (err) {
+                showAdminNotice(`⚠️ Энэ төхөөрөмж дээр хадгалагдсан ч GitHub алдаа гарлаа: ${err.message}`, true);
+            }
+        }
+
         async function syncRemoteConfigs() {
             try {
-                const bRes = await fetch('branches.json?t=' + Date.now());
-                if (bRes.ok) {
-                    const remoteBranches = await bRes.json();
-                    if (Array.isArray(remoteBranches) && remoteBranches.length > 0) {
-                        branchesList = remoteBranches;
-                        saveBranches(branchesList);
-                        renderBranchSelectorCards();
+                if (!localStorage.getItem(STORAGE_BRANCHES_KEY)) {
+                    const bRes = await fetch('branches.json?t=' + Date.now());
+                    if (bRes.ok) {
+                        const remoteBranches = await bRes.json();
+                        if (Array.isArray(remoteBranches) && remoteBranches.length > 0) {
+                            branchesList = remoteBranches;
+                            saveBranches(branchesList);
+                            renderBranchSelectorCards();
+                        }
                     }
                 }
             } catch (e) {}
 
             try {
-                const rRes = await fetch('rooms.json?t=' + Date.now());
-                if (rRes.ok) {
-                    const remoteMainRooms = await rRes.json();
-                    if (remoteMainRooms && typeof remoteMainRooms === 'object') {
-                        branchRoomsMap["polyclinic"] = remoteMainRooms;
-                        saveBranchRoomsMap();
-                        renderRooms();
+                // Зөвхөн локал өөрчлөлт байхгүй үед серверээс татаж авна (локал өөрчлөлтийг дарж устгахгүй)
+                if (!localStorage.getItem(STORAGE_BRANCH_ROOMS_MAP_KEY)) {
+                    const rRes = await fetch('rooms.json?t=' + Date.now());
+                    if (rRes.ok) {
+                        const remoteMainRooms = await rRes.json();
+                        if (remoteMainRooms && typeof remoteMainRooms === 'object') {
+                            branchRoomsMap["polyclinic"] = remoteMainRooms;
+                            saveBranchRoomsMap();
+                            renderRooms();
+                        }
                     }
                 }
             } catch (e) {}
 
             try {
-                const cRes = await fetch('cards.json?t=' + Date.now());
-                if (cRes.ok) {
-                    const remoteMainCards = await cRes.json();
-                    if (remoteMainCards && typeof remoteMainCards === 'object') {
-                        branchCardsMap["polyclinic"] = remoteMainCards;
-                        saveBranchCardsMap();
-                        renderMainCardsGrid();
+                if (!localStorage.getItem(STORAGE_BRANCH_CARDS_MAP_KEY)) {
+                    const cRes = await fetch('cards.json?t=' + Date.now());
+                    if (cRes.ok) {
+                        const remoteMainCards = await cRes.json();
+                        if (remoteMainCards && typeof remoteMainCards === 'object') {
+                            branchCardsMap["polyclinic"] = remoteMainCards;
+                            saveBranchCardsMap();
+                            renderMainCardsGrid();
+                        }
                     }
                 }
             } catch (e) {}
@@ -1071,7 +1098,7 @@
             `).join('');
         }
 
-        function saveCurrentBranchCards() {
+        async function saveCurrentBranchCards() {
             const updated = {};
             cardFieldsMeta.forEach(m => {
                 const tEl = document.getElementById(`card-title-${m.key}`);
@@ -1084,20 +1111,25 @@
             branchCardsMap[activeCardsBranchId] = updated;
             saveBranchCardsMap();
             if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
-            setCardsMsg(`✓ "${getBranchById(activeCardsBranchId).name}" салбарын картын заавар хадгалагдлаа.`);
+
+            const branch = getBranchById(activeCardsBranchId);
+            const cfg = getGitHubConfig();
+            if (cfg.token && cfg.owner && cfg.repo) {
+                const targetPath = getBranchRepoPrefix(branch) + "cards.json";
+                try {
+                    setCardsMsg(`⏳ "${branch.name}" салбарын картын зааврыг хадгалж, GitHub руу нийтэлж байна...`);
+                    await githubUpsertFile(targetPath, utf8ToBase64(JSON.stringify(branchCardsMap[activeCardsBranchId], null, 2)), `${branch.name} картын заавар шинэчлэв`);
+                    setCardsMsg(`✅ "${branch.name}" салбарын картын заавар амжилттай хадгалагдаж, GitHub руу нийтлэгдлээ!`);
+                } catch (err) {
+                    setCardsMsg("⚠️ Энэ төхөөрөмж дээр хадгалагдсан ч GitHub алдаа гарлаа: " + err.message, true);
+                }
+            } else {
+                setCardsMsg(`✓ "${branch.name}" салбарын картын заавар хадгалагдлаа.`);
+            }
         }
 
         async function pushCurrentBranchCardsToGitHub() {
-            saveCurrentBranchCards();
-            const branch = getBranchById(activeCardsBranchId);
-            const targetPath = getBranchRepoPrefix(branch) + "cards.json";
-            try {
-                setCardsMsg(`⏳ "${branch.name}" салбарын (${targetPath}) картын тохиргоог GitHub руу нийтэлж байна...`);
-                await githubUpsertFile(targetPath, utf8ToBase64(JSON.stringify(branchCardsMap[activeCardsBranchId], null, 2)), `${branch.name} картын заавар шинэчлэв`);
-                setCardsMsg(`✅ "${targetPath}" амжилттай нийтлэгдлээ!`);
-            } catch (err) {
-                setCardsMsg("❌ Алдаа: " + err.message, true);
-            }
+            await saveCurrentBranchCards();
         }
 
         function renderStatsView() {
@@ -1147,7 +1179,7 @@
             renderAdminRoomsList(currentAdminFloor);
         }
 
-        function addNewFloorToCurrentBranch() {
+        async function addNewFloorToCurrentBranch() {
             const roomsObj = getRoomsForBranch(activeEditingBranchId);
             const floors = getFloorNumbers(roomsObj);
             const nextFloor = floors.length > 0 ? Math.max(...floors) + 1 : 1;
@@ -1158,10 +1190,10 @@
             if (activeEditingBranchId === "polyclinic") renderRooms();
             currentAdminFloor = nextFloor;
             renderAdminRoomsList(nextFloor);
-            showAdminNotice(`✓ ${nextFloor}-р давхар нэмэгдлээ.`);
+            await autoSyncBranchRooms(activeEditingBranchId, `${nextFloor}-р давхар нэмэх`);
         }
 
-        function deleteCurrentAdminFloor() {
+        async function deleteCurrentAdminFloor() {
             const roomsObj = getRoomsForBranch(activeEditingBranchId);
             const floors = getFloorNumbers(roomsObj);
             if (floors.length <= 1) {
@@ -1169,36 +1201,38 @@
                 return;
             }
             if (!confirm(`${currentAdminFloor}-р давхрыг болон доторх өрөөнүүдийг устгах уу?`)) return;
-            delete roomsObj[currentAdminFloor];
+            const deletedFloor = currentAdminFloor;
+            delete roomsObj[deletedFloor];
             saveBranchRoomsMap();
             if (activeEditingBranchId === "polyclinic") renderRooms();
             const remaining = getFloorNumbers(roomsObj);
             currentAdminFloor = remaining[0];
             renderAdminRoomsList(currentAdminFloor);
-            showAdminNotice(`✓ Давхар устгагдлаа.`);
+            await autoSyncBranchRooms(activeEditingBranchId, `${deletedFloor}-р давхар устгах`);
         }
 
-        function addNewRoomToCurrentFloor() {
+        async function addNewRoomToCurrentFloor() {
             const roomsObj = getRoomsForBranch(activeEditingBranchId);
             if (!roomsObj[currentAdminFloor]) roomsObj[currentAdminFloor] = [];
             roomsObj[currentAdminFloor].push({ room: "", title: "Шинэ кабинет", video: "", img: "" });
             saveBranchRoomsMap();
             if (activeEditingBranchId === "polyclinic") renderRooms();
             renderAdminRoomsList(currentAdminFloor);
-            showAdminNotice(`✓ ${currentAdminFloor}-р давхарт шинэ өрөө нэмэгдлээ.`);
+            await autoSyncBranchRooms(activeEditingBranchId, `${currentAdminFloor}-р давхарт шинэ өрөө нэмэх`);
         }
 
-        function deleteRoomItem(floor, idx) {
+        async function deleteRoomItem(floor, idx) {
             const roomsObj = getRoomsForBranch(activeEditingBranchId);
             const list = roomsObj[floor] || [];
             const target = list[idx];
             if (!target) return;
             if (!confirm(`"${target.room || 'Өрөө'} - ${target.title || ''}" өрөөг устгах уу?`)) return;
+            const deletedLabel = `${target.room || 'Өрөө'} устгах`;
             list.splice(idx, 1);
             saveBranchRoomsMap();
             if (activeEditingBranchId === "polyclinic") renderRooms();
             renderAdminRoomsList(floor);
-            showAdminNotice(`✓ Өрөө устгагдлаа.`);
+            await autoSyncBranchRooms(activeEditingBranchId, deletedLabel);
         }
 
         function renderAdminRoomsList(floor) {
@@ -1292,7 +1326,7 @@
                     }
                 }
             }
-            showAdminNotice(`✓ "${roomsObj[floor][idx].room}" өрөөний ${label.toLowerCase()} устгагдлаа. GitHub-д баталгаажуулахын тулд "GitHub руу нийтлэх" дарна уу.`);
+            await autoSyncBranchRooms(activeEditingBranchId, `${roomsObj[floor][idx].room} ${label.toLowerCase()} устгах`);
         }
 
         function triggerDirectRoomFile(floor, idx, kind) {
@@ -1340,8 +1374,7 @@
                     if (imgInput) imgInput.value = '';
                 }
 
-                saveRoomMedia(floor, idx);
-                showAdminNotice(`✅ "${cleanName}" хуулагдлаа! Бүх утсанд харагдахын тулд "GitHub руу нийтлэх" дарна уу.`);
+                await saveRoomMedia(floor, idx);
             } catch (err) {
                 showAdminNotice("❌ Файл хуулахад алдаа гарлаа: " + err.message, true);
             }
@@ -1356,7 +1389,7 @@
             notice.classList.remove('hidden');
         }
 
-        function saveRoomMedia(floor, idx) {
+        async function saveRoomMedia(floor, idx) {
             const roomsObj = getRoomsForBranch(activeEditingBranchId);
             const roomEl = document.getElementById(`adm-room-${floor}-${idx}`);
             const titleEl = document.getElementById(`adm-title-${floor}-${idx}`);
@@ -1370,10 +1403,12 @@
 
             saveBranchRoomsMap();
             if (activeEditingBranchId === "polyclinic") renderRooms();
-            showAdminNotice(`✓ "${roomsObj[floor][idx].room}" хадгалагдлаа.`);
+
+            const roomLabel = `${roomsObj[floor][idx].room || 'Өрөө'} - ${roomsObj[floor][idx].title || ''}`;
+            await autoSyncBranchRooms(activeEditingBranchId, roomLabel);
         }
 
-        function resetRoomsToDefault() {
+        async function resetRoomsToDefault() {
             if (activeEditingBranchId === "polyclinic") {
                 branchRoomsMap["polyclinic"] = JSON.parse(JSON.stringify(defaultPolyclinicRooms));
             } else if (activeEditingBranchId === "ambulatori-1") {
@@ -1386,7 +1421,7 @@
             const floors = getFloorNumbers(getRoomsForBranch(activeEditingBranchId));
             currentAdminFloor = floors[0] || 1;
             renderAdminRoomsList(currentAdminFloor);
-            showAdminNotice("✓ Анхны өгөгдөл рүү буцаалаа.");
+            await autoSyncBranchRooms(activeEditingBranchId, "Анхны утгад буцаах");
         }
 
         function setBranchMsg(msg, isError = false) {

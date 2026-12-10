@@ -262,7 +262,7 @@
                 <div id="adm-view-github" class="hidden space-y-4">
                     <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
                         <h4 class="font-black text-lg text-amber-950">🔐 Админ нууц үг солих</h4>
-                        <p class="text-xs text-amber-900">Нууц үг нь SHA-256 хэлбэрээр шифрлэгдэж GitHub дээрх <code>admin-config.json</code> файлд хадгалагдана. Ингэснээр <b>өөр утас, компьютерээс</b> нэвтрэхэд шинэ нууц үг автоматаар ажиллана. Анхны нууц үг: <b>1234</b>.</p>
+                        <p class="text-xs text-amber-900">Нууц үг нь SHA-256 хэлбэрээр шифрлэгдэж GitHub дээрх <code>admin-config.json</code> файлд хадгалагдана (<b>Token хэзээ ч GitHub файлд бичигдэхгүй</b>). Ингэснээр Public repository дээр ч аюулгүй бөгөөд өөр төхөөрөмжөөс шинэ нууц үгээр нэвтрэх боломжтой. Анхны нууц үг: <b>1234</b>.</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 mb-1">Шинэ нууц үг</label>
@@ -1066,24 +1066,11 @@
                     localStorage.setItem(STORAGE_ADMIN_HASH_KEY, remote.adminHash);
                 } catch (e) {}
             }
-
-            if (remote.token && typeof remote.token === 'string') {
-                const currentCfg = getGitHubConfig();
-                const mergedCfg = {
-                    owner: remote.owner || currentCfg.owner || "mrgt11",
-                    repo: remote.repo || currentCfg.repo || "BZDEMThutuch",
-                    branch: remote.branch || currentCfg.branch || "main",
-                    token: remote.token
-                };
-                try {
-                    localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(mergedCfg));
-                } catch (e) {}
-            }
         }
 
-        async function publishSharedAdminConfig(overrideHash = null, overrideToken = null) {
+        async function publishSharedAdminConfig(overrideHash = null) {
             const cfg = getGitHubConfig();
-            const tokenToUse = (overrideToken !== null ? overrideToken : cfg.token || "").trim();
+            const tokenToUse = (cfg.token || "").trim();
             const hashToUse = (overrideHash || getStoredAdminHash() || DEFAULT_ADMIN_HASH).trim();
 
             if (!tokenToUse || !cfg.owner || !cfg.repo) {
@@ -1091,25 +1078,21 @@
             }
 
             const payload = {
-                owner: cfg.owner.trim(),
-                repo: cfg.repo.trim(),
-                branch: (cfg.branch || "main").trim(),
                 adminHash: hashToUse,
-                token: tokenToUse,
                 updatedAt: new Date().toISOString()
             };
 
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(payload.owner)}/${encodeURIComponent(payload.repo)}/contents/${ADMIN_CONFIG_FILE}`;
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner.trim())}/${encodeURIComponent(cfg.repo.trim())}/contents/${ADMIN_CONFIG_FILE}`;
             const headers = {
                 "Authorization": `Bearer ${tokenToUse}`,
                 "Accept": "application/vnd.github+json",
                 "Content-Type": "application/json"
             };
-            const sha = await fetchLatestFileSha(apiUrl, payload.branch, headers);
+            const sha = await fetchLatestFileSha(apiUrl, (cfg.branch || "main").trim(), headers);
             const body = {
-                message: "Админ тохиргоо / нууц үг шинэчлэв",
+                message: "Админ нууц үг шинэчлэв",
                 content: utf8ToBase64(JSON.stringify(payload, null, 2)),
-                branch: payload.branch
+                branch: (cfg.branch || "main").trim()
             };
             if (sha) body.sha = sha;
 
@@ -1974,7 +1957,7 @@
             document.getElementById('gh-token').value = cfg.token || "";
         }
 
-        async function saveGitHubConfig() {
+        function saveGitHubConfig() {
             const cfg = {
                 owner: document.getElementById('gh-owner').value.trim(),
                 repo: document.getElementById('gh-repo').value.trim(),
@@ -1983,23 +1966,9 @@
             };
             localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(cfg));
             const status = document.getElementById('gh-status-msg');
+            status.innerText = "✓ GitHub тохиргоо энэ төхөөрөмж дээр найдвартай хадгалагдлаа.";
+            status.className = "text-sm font-bold text-emerald-700";
             status.classList.remove('hidden');
-
-            if (cfg.token && cfg.owner && cfg.repo) {
-                status.innerText = "⏳ Тохиргоо хадгалагдаж, бусад төхөөрөмжид синклэж байна...";
-                status.className = "text-sm font-bold text-blue-700";
-                try {
-                    await publishSharedAdminConfig(null, cfg.token);
-                    status.innerText = "✅ GitHub тохиргоо хадгалагдлаа! Өөр төхөөрөмжөөс админ нууц үгээр нэвтрэхэд Token дахин оруулах шаардлагагүй.";
-                    status.className = "text-sm font-bold text-emerald-700";
-                } catch (err) {
-                    status.innerText = "✓ Энэ төхөөрөмж дээр хадгалагдсан ч синк хийхэд алдаа: " + err.message;
-                    status.className = "text-sm font-bold text-amber-700";
-                }
-            } else {
-                status.innerText = "✓ GitHub тохиргоо хадгалагдлаа.";
-                status.className = "text-sm font-bold text-emerald-700";
-            }
         }
 
         function utf8ToBase64(str) {

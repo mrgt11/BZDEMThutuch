@@ -3,6 +3,7 @@
     "id": "cashier",
     "icon": "💳",
     "mainKey": "c5",
+    "labGroup": "root",
     "title": "Касс / Төлбөр тооцоо",
     "desc": "Төлбөр тооцооны мэдээлэл",
     "rooms": [
@@ -16,6 +17,7 @@
     "id": "eservice",
     "icon": "🌐",
     "mainKey": "c4",
+    "labGroup": "root",
     "title": "Цахим үйлчилгээ",
     "desc": "1-р давхрын хүлээлгийн танхим",
     "rooms": [
@@ -29,6 +31,7 @@
     "id": "actlist",
     "icon": "📋",
     "mainKey": "c6",
+    "labGroup": "root",
     "title": "Акт лист",
     "desc": "Дүн бүртгэл / Акт лист авах өрөө",
     "rooms": [

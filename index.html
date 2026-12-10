@@ -313,7 +313,7 @@
 
     <script>
         // SHA-256("bzd_salt_2026:1234")
-        const DEFAULT_ADMIN_HASH = "30e7741a31538520025a3e035e28735b7b6a7144d38cf734ef124f2fb6f5c928";
+        const DEFAULT_ADMIN_HASH = "8a9f64a4acc25ae799965f7194204ce1267bc0c113f9474e0df271cc143cfd8b";
         const PASS_SALT = "bzd_salt_2026:";
         const STORAGE_ADMIN_HASH_KEY = "bzd_emt_admin_hash_v1";
         const STORAGE_LOCKOUT_KEY = "bzd_emt_admin_lock_v1";
@@ -2104,6 +2104,12 @@
             }
         }
 
+        try {
+            if (localStorage.getItem(STORAGE_ADMIN_HASH_KEY) === "30e7741a31538520025a3e035e28735b7b6a7144d38cf734ef124f2fb6f5c928") {
+                localStorage.removeItem(STORAGE_ADMIN_HASH_KEY);
+            }
+            localStorage.removeItem(STORAGE_LOCKOUT_KEY);
+        } catch (e) {}
         recordPageVisit();
         syncSharedAdminConfig();
         renderBranchSelectorCards();

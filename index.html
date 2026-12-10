@@ -329,6 +329,25 @@
         const STORAGE_GH_KEY = "bzd_emt_github_cfg_v1";
         const STORAGE_BRANCH_KEY = "bzd_emt_selected_branch_v1";
 
+        const defaultBranches = [
+            {
+                id: "polyclinic",
+                name: "Зөвлөх поликлиник",
+                folder: "",
+                desc: "Үндсэн зөвлөх поликлиникийн өрөө, чиглүүлэг",
+                hidden: false,
+                isMain: true
+            },
+            {
+                id: "ambulatori-1",
+                name: "Салбар амбулатори-1",
+                folder: "ambulatori-1",
+                desc: "1-р салбар амбулаторийн өрөө, чиглүүлэг",
+                hidden: false,
+                isMain: false
+            }
+        ];
+
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -658,18 +677,6 @@
             } catch (e) {}
         }
 
-        function getCardsForBranch(branchId) {
-            const custom = branchCardsMap[branchId] || {};
-            const out = {};
-            Object.keys(defaultCardGuide).forEach(k => {
-                out[k] = {
-                    title: (custom[k] && custom[k].title) || defaultCardGuide[k].title,
-                    desc: (custom[k] && custom[k].desc) || defaultCardGuide[k].desc
-                };
-            });
-            return out;
-        }
-
         let branchesList = loadBranches();
         let branchRoomsMap = loadBranchRoomsMap();
         let branchCardsMap = loadBranchCardsMap();
@@ -698,7 +705,6 @@
             return nums.length > 0 ? nums : [1, 2];
         }
 
-        
         function openGuideCardById(cardId, branchId = "polyclinic") {
             const card = findCardById(branchId, cardId);
             if (!card) return;
@@ -813,7 +819,6 @@
             document.getElementById('branchSelectModal').classList.remove('hidden');
         }
 
-        // Автоматаар GitHub руу нийтлэх туслах функц (Token тохируулсан үед)
         async function autoSyncBranchRooms(branchId, actionLabel) {
             const cfg = getGitHubConfig();
             const branch = getBranchById(branchId);
@@ -849,7 +854,6 @@
             } catch (e) {}
 
             try {
-                // Зөвхөн локал өөрчлөлт байхгүй үед серверээс татаж авна (локал өөрчлөлтийг дарж устгахгүй)
                 if (!localStorage.getItem(STORAGE_BRANCH_ROOMS_MAP_KEY)) {
                     const rRes = await fetch('rooms.json?t=' + Date.now());
                     if (rRes.ok) {
@@ -2418,3 +2422,6 @@
     </script>
 </body>
 </html>
+```[cite: 9]
+
+Хуудсыг ажиллуулж шалгаад өөр ямар нэг хэсэгт алдаа эсвэл нэмэлт өөрчлөлт гарах эсэхийг хараарай — дахиад хамт засахад бэлэн байна.

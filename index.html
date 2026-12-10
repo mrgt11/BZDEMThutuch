@@ -93,7 +93,7 @@
 
     </main>
 
-    <!-- Hidden file input for direct per-room picking -->
+    <!-- Hidden file input for direct per-room / per-card picking -->
     <input type="file" id="roomDirectFileInput" class="hidden" onchange="handleDirectRoomFileSelected(event)">
 
     <!-- Modal Fullscreen -->
@@ -369,7 +369,7 @@
                 title: "Касс / Төлбөр тооцоо",
                 desc: "Төлбөр тооцооны мэдээлэл",
                 rooms: [
-                    { room: "1 тоот", desc: "Цахим ажилтан дээр төлбөр тооцоо хийнэ." }
+                    { room: "1 тоот", desc: "Цахим ажилтан дээр төлбөр тооцоо хийнэ.", img: "", video: "" }
                 ]
             },
             {
@@ -379,7 +379,7 @@
                 title: "Цахим үйлчилгээ",
                 desc: "1-р давхрын хүлээлгийн танхимд байрлана.",
                 rooms: [
-                    { room: "Танхим", desc: "1-р давхрын хүлээлгийн танхимд цахим үйлчилгээний цэг ажиллана." }
+                    { room: "Танхим", desc: "1-р давхрын хүлээлгийн танхимд цахим үйлчилгээний цэг ажиллана.", img: "", video: "" }
                 ]
             },
             {
@@ -389,7 +389,7 @@
                 title: "Акт лист",
                 desc: "Дүн бүртгэл / Акт лист авах өрөө",
                 rooms: [
-                    { room: "116 тоот", desc: "Дүн бүртгэл / Акт лист авах өрөө (1-р давхарт)" }
+                    { room: "116 тоот", desc: "Дүн бүртгэл / Акт лист авах өрөө (1-р давхарт)", img: "", video: "" }
                 ]
             },
             {
@@ -400,7 +400,7 @@
                 title: "Шээсний шинжилгээ",
                 desc: "1-р давхар, Сорьц цуглуулах өрөө",
                 rooms: [
-                    { room: "114 тоот", desc: "Шээсний сорьц цуглуулах өрөө (1-р давхар)" }
+                    { room: "114 тоот", desc: "Шээсний сорьц цуглуулах өрөө (1-р давхар)", img: "", video: "" }
                 ]
             },
             {
@@ -411,7 +411,7 @@
                 title: "Энгийн цус",
                 desc: "1-р давхар лаборатори",
                 rooms: [
-                    { room: "Лаборатори", desc: "1-р давхар цусны шинжилгээний өрөө" }
+                    { room: "Лаборатори", desc: "1-р давхар цусны шинжилгээний өрөө", img: "", video: "" }
                 ]
             },
             {
@@ -422,7 +422,7 @@
                 title: "Жирэмсэн цус",
                 desc: "2-р давхар",
                 rooms: [
-                    { room: "2-р давхар", desc: "Жирэмсэн эхийн цусны шинжилгээ" }
+                    { room: "2-р давхар", desc: "Жирэмсэн эхийн цусны шинжилгээ", img: "", video: "" }
                 ]
             },
             {
@@ -433,7 +433,7 @@
                 title: "Бактериологи",
                 desc: "Бактериологийн шинжилгээний кабинет",
                 rooms: [
-                    { room: "Кабинет", desc: "Бактериологийн шинжилгээний кабинет" }
+                    { room: "Кабинет", desc: "Бактериологийн шинжилгээний кабинет", img: "", video: "" }
                 ]
             },
             {
@@ -444,7 +444,7 @@
                 title: "Жирэмсэн мазок",
                 desc: "Жирэмсний мазок шинжилгээ",
                 rooms: [
-                    { room: "203 тоот", desc: "Жирэмсэн мазок шинжилгээний кабинет" }
+                    { room: "203 тоот", desc: "Жирэмсэн мазок шинжилгээний кабинет", img: "", video: "" }
                 ]
             },
             {
@@ -455,7 +455,7 @@
                 title: "Энгийн мазок",
                 desc: "Энгийн мазок шинжилгээ",
                 rooms: [
-                    { room: "201 тоот", desc: "Энгийн мазок шинжилгээний кабинет" }
+                    { room: "201 тоот", desc: "Энгийн мазок шинжилгээний кабинет", img: "", video: "" }
                 ]
             }
         ];
@@ -475,12 +475,19 @@
             if (Array.isArray(item.rooms)) {
                 rooms = item.rooms.map(r => ({
                     room: String((r && r.room) || "").trim(),
-                    desc: String((r && r.desc) || "").trim()
-                })).filter(r => r.room || r.desc);
+                    desc: String((r && r.desc) || "").trim(),
+                    img: String((r && r.img) || "").trim(),
+                    video: String((r && r.video) || "").trim()
+                })).filter(r => r.room || r.desc || r.img || r.video);
             } else if (item.desc) {
-                rooms = [{ room: "", desc: String(item.desc).trim() }];
+                rooms = [{ room: "", desc: String(item.desc).trim(), img: "", video: "" }];
             } else if (Array.isArray(base.rooms)) {
-                rooms = JSON.parse(JSON.stringify(base.rooms));
+                rooms = JSON.parse(JSON.stringify(base.rooms)).map(r => ({
+                    room: String((r && r.room) || "").trim(),
+                    desc: String((r && r.desc) || "").trim(),
+                    img: String((r && r.img) || "").trim(),
+                    video: String((r && r.video) || "").trim()
+                }));
             }
             return {
                 id: String(item.id || base.id),
@@ -505,7 +512,6 @@
                 });
             }
 
-            // Legacy object map migration
             return defaults.map(def => {
                 const legacy = custom[def.id];
                 if (!legacy) return def;
@@ -513,7 +519,7 @@
                     ...def,
                     title: legacy.title || def.title,
                     desc: legacy.desc !== undefined ? legacy.desc : def.desc,
-                    rooms: Array.isArray(legacy.rooms) ? legacy.rooms : (legacy.desc ? [{ room: "", desc: legacy.desc }] : def.rooms)
+                    rooms: Array.isArray(legacy.rooms) ? legacy.rooms : (legacy.desc ? [{ room: "", desc: legacy.desc, img: "", video: "" }] : def.rooms)
                 }, def);
             });
         }
@@ -523,6 +529,27 @@
             return list.find(c => c.id === cardId) || null;
         }
 
+        function renderRoomMediaBlockHtml(imgUrl, videoUrl, compact = false) {
+            let mediaHtml = '';
+            const maxClass = compact ? "max-h-[45vh]" : "max-h-[60vh]";
+            if (imgUrl) {
+                mediaHtml += `
+                    <div class="mt-3">
+                        <img src="${escapeHtml(imgUrl)}" alt="Байршлын зураг" onerror="this.style.display='none'" class="w-full max-w-2xl ${maxClass} mx-auto rounded-2xl border-4 border-yellow-400 shadow-2xl object-contain bg-black">
+                    </div>`;
+            }
+            if (videoUrl) {
+                mediaHtml += `
+                    <div class="mt-3">
+                        <video controls autoplay loop muted playsinline onerror="this.style.display='none'" class="w-full max-w-2xl ${maxClass} mx-auto rounded-2xl border-4 border-yellow-400 shadow-2xl object-contain bg-black">
+                            <source src="${escapeHtml(videoUrl)}" type="video/mp4">
+                            Таны хөтөч видеог дэмжихгүй байна.
+                        </video>
+                    </div>`;
+            }
+            return mediaHtml;
+        }
+
         function formatCardRoomsHtml(card, darkTheme = true) {
             const rooms = Array.isArray(card.rooms) ? card.rooms : [];
             let html = '';
@@ -530,12 +557,16 @@
                 html += `<p class="${darkTheme ? 'text-slate-200' : 'text-gray-700'} text-lg md:text-2xl font-bold mb-4">${escapeHtml(card.desc)}</p>`;
             }
             if (rooms.length > 0) {
-                html += `<div class="space-y-3 max-w-2xl mx-auto text-left">`;
+                html += `<div class="space-y-4 max-w-2xl mx-auto text-left">`;
                 rooms.forEach(r => {
+                    const hasMedia = !!(r.img || r.video);
                     html += `
-                        <div class="${darkTheme ? 'bg-blue-950 border-yellow-400 text-white' : 'bg-blue-50 border-blue-200 text-gray-900'} p-4 rounded-2xl border-2 shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            ${r.room ? `<span class="inline-block font-black text-lg md:text-xl px-3 py-1 rounded-xl ${darkTheme ? 'bg-yellow-400 text-blue-950' : 'bg-blue-800 text-white'} shrink-0">${escapeHtml(r.room)}</span>` : '<span></span>'}
-                            <span class="font-bold text-lg md:text-xl ${darkTheme ? 'text-slate-100' : 'text-gray-800'} sm:text-right">${escapeHtml(r.desc || '')}</span>
+                        <div class="${darkTheme ? 'bg-blue-950 border-yellow-400 text-white' : 'bg-blue-50 border-blue-200 text-gray-900'} p-4 rounded-2xl border-2 shadow space-y-2">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                ${r.room ? `<span class="inline-block font-black text-lg md:text-xl px-3 py-1 rounded-xl ${darkTheme ? 'bg-yellow-400 text-blue-950' : 'bg-blue-800 text-white'} shrink-0">${escapeHtml(r.room)}</span>` : '<span></span>'}
+                                <span class="font-bold text-lg md:text-xl ${darkTheme ? 'text-slate-100' : 'text-gray-800'} sm:text-right">${escapeHtml(r.desc || '')}</span>
+                            </div>
+                            ${hasMedia ? renderRoomMediaBlockHtml(r.img, r.video, rooms.length > 1) : ''}
                         </div>
                     `;
                 });
@@ -549,10 +580,10 @@
 
         const defaultPolyclinicRooms = {
             1: [
-                { room: "1 тоот", title: "Төлбөр тооцоо (Цахим ажилтан)", video: "", img: "tsahim1.jpg" },
-                { room: "Танхим", title: "Цахим үйлчилгээ (1-р давхрын хүлээлгийн танхим)", video: "", img: "tsahim.jpg" },
+                { room: "1 тоот", title: "Төлбөр тооцоо (Цахим ажилтан)", video: "", img: "" },
+                { room: "Танхим", title: "Цахим үйлчилгээ (1-р давхрын хүлээлгийн танхим)", video: "", img: "" },
                 { room: "Кабинет", title: "Сэтгэц * Дох / БЗХӨ", video: "video_1.mp4", img: "" },
-                { room: "Диспансер", title: "Сүрьеэ диспансер", video: "", img: "svrie.jpg" },
+                { room: "Диспансер", title: "Сүрьеэ диспансер", video: "tb_video.mp4", img: "tb_image.jpg" },
                 { room: "101", title: "Нүд судлал", video: "", img: "" },
                 { room: "103", title: "Ходоодны дуран", video: "", img: "" },
                 { room: "104", title: "Боолт - 1", video: "", img: "" },
@@ -1464,9 +1495,13 @@
                 const rooms = (card.rooms || []).map((r, rIdx) => {
                     const roomEl = document.getElementById(`card-room-num-${cIdx}-${rIdx}`);
                     const roomDescEl = document.getElementById(`card-room-desc-${cIdx}-${rIdx}`);
+                    const roomImgEl = document.getElementById(`card-room-img-${cIdx}-${rIdx}`);
+                    const roomVidEl = document.getElementById(`card-room-vid-${cIdx}-${rIdx}`);
                     return {
                         room: roomEl ? roomEl.value.trim() : (r.room || ""),
-                        desc: roomDescEl ? roomDescEl.value.trim() : (r.desc || "")
+                        desc: roomDescEl ? roomDescEl.value.trim() : (r.desc || ""),
+                        img: roomImgEl ? roomImgEl.value.trim() : (r.img || ""),
+                        video: roomVidEl ? roomVidEl.value.trim() : (r.video || "")
                     };
                 });
                 return {
@@ -1495,7 +1530,7 @@
                 labGroup: "root",
                 title: "Шинэ картын заавар",
                 desc: "",
-                rooms: [{ room: "101 тоот", desc: "Заавар тайлбар" }]
+                rooms: [{ room: "101 тоот", desc: "Заавар тайлбар", img: "", video: "" }]
             });
             branchCardsMap[activeCardsBranchId] = list;
             saveBranchCardsMap();
@@ -1521,7 +1556,7 @@
             const list = getCardsForBranch(activeCardsBranchId);
             if (!list[cIdx]) return;
             if (!Array.isArray(list[cIdx].rooms)) list[cIdx].rooms = [];
-            list[cIdx].rooms.push({ room: "", desc: "" });
+            list[cIdx].rooms.push({ room: "", desc: "", img: "", video: "" });
             branchCardsMap[activeCardsBranchId] = list;
             saveBranchCardsMap();
             if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
@@ -1539,6 +1574,51 @@
             renderCardsEditorForm();
         }
 
+        function triggerDirectCardRoomFile(cIdx, rIdx, kind) {
+            syncEditorDraftToState();
+            const input = document.getElementById('roomDirectFileInput');
+            input.accept = kind === 'img' ? 'image/*' : 'video/*';
+            input.value = '';
+            pendingFileTarget = { mode: 'card_room', cIdx, rIdx, kind, branchId: activeCardsBranchId };
+            input.click();
+        }
+
+        async function clearCardRoomMediaField(cIdx, rIdx, kind) {
+            syncEditorDraftToState();
+            const branch = getBranchById(activeCardsBranchId);
+            const list = getCardsForBranch(activeCardsBranchId);
+            const roomObj = list[cIdx] && Array.isArray(list[cIdx].rooms) ? list[cIdx].rooms[rIdx] : null;
+            if (!roomObj) return;
+
+            const oldFile = kind === 'img' ? (roomObj.img || '') : (roomObj.video || '');
+            if (kind === 'img') roomObj.img = '';
+            else roomObj.video = '';
+
+            branchCardsMap[activeCardsBranchId] = list;
+            saveBranchCardsMap();
+            if (activeCardsBranchId === "polyclinic") renderMainCardsGrid();
+            renderCardsEditorForm();
+
+            const label = kind === 'img' ? 'Зураг' : 'Бичлэг';
+            if (oldFile && !oldFile.startsWith('http')) {
+                const cfg = getGitHubConfig();
+                if (cfg.token && confirm(`"${oldFile}" файлыг GitHub repository-оос мөн бүрмөсөн устгах уу?`)) {
+                    try {
+                        setCardsMsg(`⏳ "${oldFile}" файлыг GitHub-аас устгаж байна...`);
+                        await githubDeleteFile(getBranchRepoPrefix(branch) + encodeURIComponent(oldFile), `Файл устгав: ${oldFile}`);
+                        await githubUpsertFile(getBranchRepoPrefix(branch) + "cards.json", utf8ToBase64(JSON.stringify(branchCardsMap[activeCardsBranchId], null, 2)), `${branch.name} картын файл устгав`);
+                        setCardsMsg(`✅ "${oldFile}" устгагдаж cards.json шинэчлэгдлээ.`);
+                        return;
+                    } catch (err) {
+                        setCardsMsg(`✓ Картаас цэвэрлэгдлээ (${err.message})`);
+                        return;
+                    }
+                }
+            }
+            await saveCurrentBranchCards();
+            setCardsMsg(`✓ ${label} устгагдлаа.`);
+        }
+
         function renderCardsEditorForm() {
             const cards = getCardsForBranch(activeCardsBranchId);
             const formEl = document.getElementById('adm-cards-form');
@@ -1553,15 +1633,35 @@
             const cardsHtml = cards.map((card, cIdx) => {
                 const rooms = Array.isArray(card.rooms) ? card.rooms : [];
                 const roomsRowsHtml = rooms.map((r, rIdx) => `
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2 rounded-xl border">
-                        <div class="sm:col-span-4">
-                            <input type="text" id="card-room-num-${cIdx}-${rIdx}" value="${escapeHtml(r.room || '')}" placeholder="Өрөө / Тоот (ж: 116 тоот)" class="w-full p-2 border rounded-lg text-sm font-bold">
+                    <div class="bg-white p-2.5 rounded-xl border space-y-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                            <div class="sm:col-span-4">
+                                <input type="text" id="card-room-num-${cIdx}-${rIdx}" value="${escapeHtml(r.room || '')}" placeholder="Өрөө / Тоот (ж: 116 тоот)" class="w-full p-2 border rounded-lg text-sm font-bold">
+                            </div>
+                            <div class="sm:col-span-7">
+                                <input type="text" id="card-room-desc-${cIdx}-${rIdx}" value="${escapeHtml(r.desc || '')}" placeholder="Тухайн өрөө/тоот дээр хийгдэх үйлчилгээ, тайлбар" class="w-full p-2 border rounded-lg text-sm">
+                            </div>
+                            <div class="sm:col-span-1 flex justify-end">
+                                <button type="button" onclick="removeRoomFromCardGuide(${cIdx}, ${rIdx})" title="Өрөө/тоот хасах" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1.5 rounded-lg text-xs font-black">✕</button>
+                            </div>
                         </div>
-                        <div class="sm:col-span-7">
-                            <input type="text" id="card-room-desc-${cIdx}-${rIdx}" value="${escapeHtml(r.desc || '')}" placeholder="Тухайн өрөө/тоот дээр хийгдэх үйлчилгээ, тайлбар" class="w-full p-2 border rounded-lg text-sm">
-                        </div>
-                        <div class="sm:col-span-1 flex justify-end">
-                            <button type="button" onclick="removeRoomFromCardGuide(${cIdx}, ${rIdx})" title="Өрөө/тоот хасах" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1.5 rounded-lg text-xs font-black">✕</button>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">Зураг</label>
+                                <div class="flex gap-1">
+                                    <input type="text" id="card-room-img-${cIdx}-${rIdx}" value="${escapeHtml(r.img || '')}" placeholder="жишээ: 101.jpg" class="flex-1 min-w-0 p-2 border rounded-xl text-xs bg-slate-50">
+                                    <button type="button" onclick="triggerDirectCardRoomFile(${cIdx}, ${rIdx}, 'img')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-2.5 py-1.5 rounded-xl text-xs font-black shrink-0">📁 Сонгох</button>
+                                    <button type="button" onclick="clearCardRoomMediaField(${cIdx}, ${rIdx}, 'img')" title="Зураг устгах" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1.5 rounded-xl text-xs font-black shrink-0">🗑️</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">Бичлэг</label>
+                                <div class="flex gap-1">
+                                    <input type="text" id="card-room-vid-${cIdx}-${rIdx}" value="${escapeHtml(r.video || '')}" placeholder="жишээ: video_1.mp4" class="flex-1 min-w-0 p-2 border rounded-xl text-xs bg-slate-50">
+                                    <button type="button" onclick="triggerDirectCardRoomFile(${cIdx}, ${rIdx}, 'video')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-2.5 py-1.5 rounded-xl text-xs font-black shrink-0">📁 Сонгох</button>
+                                    <button type="button" onclick="clearCardRoomMediaField(${cIdx}, ${rIdx}, 'video')" title="Бичлэг устгах" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1.5 rounded-xl text-xs font-black shrink-0">🗑️</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 `).join('');
@@ -1588,7 +1688,7 @@
 
                         <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5 space-y-2">
                             <div class="flex justify-between items-center">
-                                <span class="text-xs font-black text-blue-950">🚪 Карт доторх өрөө / тоотын жагсаалт</span>
+                                <span class="text-xs font-black text-blue-950">🚪 Карт доторх өрөө / тоот, зураг & бичлэг</span>
                                 <button type="button" onclick="addRoomToCardGuide(${cIdx})" class="bg-blue-800 hover:bg-blue-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold">+ Өрөө/тоот нэмэх</button>
                             </div>
                             <div class="space-y-1.5">
@@ -1605,7 +1705,7 @@
         async function saveCurrentBranchCards() {
             const updated = collectCardsFromEditor().map(c => ({
                 ...c,
-                rooms: (c.rooms || []).filter(r => r.room || r.desc)
+                rooms: (c.rooms || []).filter(r => r.room || r.desc || r.img || r.video)
             }));
             branchCardsMap[activeCardsBranchId] = updated;
             saveBranchCardsMap();
@@ -1833,7 +1933,7 @@
             const input = document.getElementById('roomDirectFileInput');
             input.accept = kind === 'img' ? 'image/*' : 'video/*';
             input.value = '';
-            pendingFileTarget = { floor, idx, kind };
+            pendingFileTarget = { mode: 'floor_room', floor, idx, kind, branchId: activeEditingBranchId };
             input.click();
         }
 
@@ -1847,12 +1947,17 @@
             pendingFileTarget = null;
             if (!file || !target) return;
 
-            const { floor, idx, kind } = target;
-            const branch = getBranchById(activeEditingBranchId);
+            const { mode = 'floor_room', kind } = target;
+            const targetBranchId = target.branchId || (mode === 'card_room' ? activeCardsBranchId : activeEditingBranchId);
+            const branch = getBranchById(targetBranchId);
             const cleanName = sanitizeFileName(file.name) || ((kind === 'img' ? 'img_' : 'vid_') + Date.now() + (kind === 'img' ? '.jpg' : '.mp4'));
 
             try {
-                showAdminNotice(`⏳ "${cleanName}" файлыг GitHub руу хуулж байна...`);
+                if (mode === 'card_room') {
+                    setCardsMsg(`⏳ "${cleanName}" файлыг GitHub руу хуулж байна...`);
+                } else {
+                    showAdminNotice(`⏳ "${cleanName}" файлыг GitHub руу хуулж байна...`);
+                }
 
                 const base64Data = await new Promise((resolve, reject) => {
                     const reader = new FileReader();
@@ -1863,6 +1968,27 @@
 
                 await githubUpsertFile(getBranchRepoPrefix(branch) + encodeURIComponent(cleanName), base64Data, `${branch.name} файл нэмэв: ${cleanName}`);
 
+                if (mode === 'card_room') {
+                    const { cIdx, rIdx } = target;
+                    const list = getCardsForBranch(targetBranchId);
+                    if (list[cIdx] && Array.isArray(list[cIdx].rooms) && list[cIdx].rooms[rIdx]) {
+                        if (kind === 'img') {
+                            list[cIdx].rooms[rIdx].img = cleanName;
+                            list[cIdx].rooms[rIdx].video = '';
+                        } else {
+                            list[cIdx].rooms[rIdx].video = cleanName;
+                            list[cIdx].rooms[rIdx].img = '';
+                        }
+                    }
+                    branchCardsMap[targetBranchId] = list;
+                    saveBranchCardsMap();
+                    if (targetBranchId === "polyclinic") renderMainCardsGrid();
+                    renderCardsEditorForm();
+                    await saveCurrentBranchCards();
+                    return;
+                }
+
+                const { floor, idx } = target;
                 const imgInput = document.getElementById(`adm-img-${floor}-${idx}`);
                 const vidInput = document.getElementById(`adm-vid-${floor}-${idx}`);
 
@@ -1876,7 +2002,11 @@
 
                 await saveRoomMedia(floor, idx);
             } catch (err) {
-                showAdminNotice("❌ Файл хуулахад алдаа гарлаа: " + err.message, true);
+                if (mode === 'card_room') {
+                    setCardsMsg("❌ Файл хуулахад алдаа гарлаа: " + err.message, true);
+                } else {
+                    showAdminNotice("❌ Файл хуулахад алдаа гарлаа: " + err.message, true);
+                }
             }
         }
 
@@ -2003,6 +2133,12 @@
         function esc(s) {
             return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
         }
+        function renderMediaTag(imgUrl, videoUrl) {
+            let mh = '';
+            if (imgUrl) mh += '<div class="mt-2"><img src="'+esc(imgUrl)+'" onerror="this.style.display=\\'none\\'" class="max-h-[50vh] mx-auto rounded-2xl border-4 border-yellow-400 object-contain"></div>';
+            if (videoUrl) mh += '<div class="mt-2"><video controls autoplay loop muted playsinline onerror="this.style.display=\\'none\\'" class="max-h-[50vh] mx-auto rounded-2xl border-4 border-yellow-400 object-contain"><source src="'+esc(videoUrl)+'" type="video/mp4"></video></div>';
+            return mh;
+        }
         function renderSubCards() {
             const arr = Array.isArray(cardsCfg) ? cardsCfg : Object.values(cardsCfg || {});
             const box = document.getElementById('subCardsGrid');
@@ -2035,7 +2171,7 @@
             let h = '<div onclick="event.stopPropagation()" class="space-y-3 max-w-2xl mx-auto text-left">';
             if (card.desc) h += '<p class="text-xl font-bold text-slate-200">' + esc(card.desc) + '</p>';
             (card.rooms || []).forEach(r => {
-                h += '<div class="bg-blue-950 p-4 rounded-2xl border border-yellow-400 flex flex-col sm:flex-row sm:justify-between gap-2"><span class="font-black text-yellow-300 text-lg">' + esc(r.room) + '</span><span class="text-slate-100 font-bold">' + esc(r.desc) + '</span></div>';
+                h += '<div class="bg-blue-950 p-4 rounded-2xl border border-yellow-400 space-y-2"><div class="flex flex-col sm:flex-row sm:justify-between gap-2"><span class="font-black text-yellow-300 text-lg">' + esc(r.room) + '</span><span class="text-slate-100 font-bold">' + esc(r.desc) + '</span></div>' + renderMediaTag(r.img, r.video) + '</div>';
             });
             h += '</div>';
             document.getElementById('mBody').innerHTML = h;
@@ -2047,7 +2183,8 @@
             document.getElementById('mTitle').innerText = '🧪 Шинжилгээний заавар';
             document.getElementById('mBody').innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-left" onclick="event.stopPropagation()">' + items.map(it => {
                 const rt = (it.rooms || []).map(r => (r.room ? r.room + ': ' : '') + r.desc).join(' • ') || it.desc || '';
-                return '<div class="bg-blue-950 p-4 rounded-2xl border border-yellow-400"><div class="font-black text-yellow-300 text-lg">' + esc(it.title) + '</div><div class="text-sm text-slate-200 mt-1">' + esc(rt) + '</div></div>';
+                const mediaAll = (it.rooms || []).map(r => renderMediaTag(r.img, r.video)).join('');
+                return '<div class="bg-blue-950 p-4 rounded-2xl border border-yellow-400"><div class="font-black text-yellow-300 text-lg">' + esc(it.title) + '</div><div class="text-sm text-slate-200 mt-1">' + esc(rt) + '</div>' + mediaAll + '</div>';
             }).join('') + '</div>';
             document.getElementById('mediaModal').classList.remove('hidden');
         }
@@ -2070,11 +2207,9 @@
         }
         function openMedia(r) {
             document.getElementById('mTitle').innerText = (r.room || '') + ' - ' + (r.title || '');
-            let h = '';
-            if (r.img) h += '<img onclick="event.stopPropagation()" src="'+esc(r.img)+'" class="max-h-[60vh] mx-auto rounded-2xl border-4 border-yellow-400">';
-            if (r.video) h += '<video onclick="event.stopPropagation()" controls autoplay loop muted playsinline class="max-h-[60vh] mx-auto rounded-2xl border-4 border-yellow-400"><source src="'+esc(r.video)+'" type="video/mp4"></video>';
+            let h = renderMediaTag(r.img, r.video);
             if (!r.img && !r.video) h += '<p class="text-xl text-gray-300">📍 Кабинетийн байршил</p>';
-            document.getElementById('mBody').innerHTML = h;
+            document.getElementById('mBody').innerHTML = '<div onclick="event.stopPropagation()">' + h + '</div>';
             document.getElementById('mediaModal').classList.remove('hidden');
         }
         function closeMedia() {

@@ -130,7 +130,7 @@
             <input type="password" id="adminPassInput" onkeyup="if(event.key==='Enter') verifyAdminPass()" placeholder="Нууц үг..." class="w-full p-3.5 border-2 border-gray-300 rounded-xl text-center text-lg font-bold focus:border-blue-600 focus:outline-none">
             <p id="adminPassError" class="text-red-600 text-sm font-bold hidden">Нууц үг буруу байна!</p>
             <div class="flex gap-2 pt-1">
-                <button onclick="verifyAdminPass()" class="flex-1 bg-blue-800 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-lg">Нэвтрэх</button>
+                <button id="adminLoginSubmitBtn" onclick="verifyAdminPass()" class="flex-1 bg-blue-800 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-lg">Нэвтрэх</button>
                 <button onclick="closeAdminLogin()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 rounded-xl font-bold text-lg">Болих</button>
             </div>
         </div>
@@ -260,6 +260,25 @@
 
                 <!-- GitHub Tab -->
                 <div id="adm-view-github" class="hidden space-y-4">
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-black text-lg text-amber-950">🔐 Админ нууц үг солих</h4>
+                        <p class="text-xs text-amber-900">Нууц үг нь SHA-256 хэлбэрээр шифрлэгдэж GitHub дээрх <code>admin-config.json</code> файлд хадгалагдана. Ингэснээр <b>өөр утас, компьютерээс</b> нэвтрэхэд шинэ нууц үг автоматаар ажиллана. Анхны нууц үг: <b>1234</b>.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Шинэ нууц үг</label>
+                                <input type="password" id="new-admin-pass" placeholder="Шинэ нууц үг..." class="w-full p-2.5 border rounded-xl text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Шинэ нууц үг давтах</label>
+                                <input type="password" id="confirm-admin-pass" placeholder="Дахин оруулах..." class="w-full p-2.5 border rounded-xl text-sm bg-white">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 items-center">
+                            <button type="button" onclick="changeAdminPassword()" class="bg-amber-700 hover:bg-amber-600 text-white px-4 py-2 rounded-xl font-bold text-sm">Нууц үг шинэчлэх</button>
+                            <span id="pass-change-msg" class="text-xs font-bold hidden"></span>
+                        </div>
+                    </div>
+
                     <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3">
                         <h4 class="font-black text-lg text-gray-900">GitHub холболтын тохиргоо</h4>
                         <p class="text-xs text-gray-600">Утас, компьютерээс сонгосон зураг/бичлэг, өрөөний жагсаалт, картын заавар болон шинэ салбарын хуудсыг таны GitHub repository руу хуулах тохиргоо.</p>
@@ -293,7 +312,15 @@
     </div>
 
     <script>
-        const ADMIN_PASS = "1234";
+        // SHA-256("bzd_salt_2026:1234")
+        const DEFAULT_ADMIN_HASH = "30e7741a31538520025a3e035e28735b7b6a7144d38cf734ef124f2fb6f5c928";
+        const PASS_SALT = "bzd_salt_2026:";
+        const STORAGE_ADMIN_HASH_KEY = "bzd_emt_admin_hash_v1";
+        const STORAGE_LOCKOUT_KEY = "bzd_emt_admin_lock_v1";
+        const ADMIN_CONFIG_FILE = "admin-config.json";
+        const MAX_LOGIN_ATTEMPTS = 5;
+        const LOCKOUT_DURATION_MS = 3 * 60 * 1000;
+        let isAdminAuthenticated = false;
         const STORAGE_ROOMS_KEY = "bzd_emt_rooms_v1";
         const STORAGE_BRANCH_ROOMS_MAP_KEY = "bzd_emt_branch_rooms_v1";
         const STORAGE_BRANCH_CARDS_MAP_KEY = "bzd_emt_branch_cards_v1";
@@ -992,28 +1019,222 @@
 
         function closeQrModal() { document.getElementById('qrModal').classList.add('hidden'); }
 
+        async function sha256Hex(text) {
+            const data = new TextEncoder().encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function getStoredAdminHash() {
+            try {
+                return localStorage.getItem(STORAGE_ADMIN_HASH_KEY) || DEFAULT_ADMIN_HASH;
+            } catch (e) {
+                return DEFAULT_ADMIN_HASH;
+            }
+        }
+
+        function getLockoutState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_LOCKOUT_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return { fails: 0, lockedUntil: 0 };
+        }
+
+        function saveLockoutState(state) {
+            try {
+                localStorage.setItem(STORAGE_LOCKOUT_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        async function fetchRemoteAdminConfig() {
+            try {
+                const res = await fetch(`${ADMIN_CONFIG_FILE}?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return null;
+                return await res.json();
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function syncSharedAdminConfig() {
+            const remote = await fetchRemoteAdminConfig();
+            if (!remote || typeof remote !== 'object') return;
+
+            if (remote.adminHash && typeof remote.adminHash === 'string') {
+                try {
+                    localStorage.setItem(STORAGE_ADMIN_HASH_KEY, remote.adminHash);
+                } catch (e) {}
+            }
+
+            if (remote.token && typeof remote.token === 'string') {
+                const currentCfg = getGitHubConfig();
+                const mergedCfg = {
+                    owner: remote.owner || currentCfg.owner || "mrgt11",
+                    repo: remote.repo || currentCfg.repo || "BZDEMThutuch",
+                    branch: remote.branch || currentCfg.branch || "main",
+                    token: remote.token
+                };
+                try {
+                    localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(mergedCfg));
+                } catch (e) {}
+            }
+        }
+
+        async function publishSharedAdminConfig(overrideHash = null, overrideToken = null) {
+            const cfg = getGitHubConfig();
+            const tokenToUse = (overrideToken !== null ? overrideToken : cfg.token || "").trim();
+            const hashToUse = (overrideHash || getStoredAdminHash() || DEFAULT_ADMIN_HASH).trim();
+
+            if (!tokenToUse || !cfg.owner || !cfg.repo) {
+                return { synced: false, reason: "GitHub Token тохируулаагүй байна." };
+            }
+
+            const payload = {
+                owner: cfg.owner.trim(),
+                repo: cfg.repo.trim(),
+                branch: (cfg.branch || "main").trim(),
+                adminHash: hashToUse,
+                token: tokenToUse,
+                updatedAt: new Date().toISOString()
+            };
+
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(payload.owner)}/${encodeURIComponent(payload.repo)}/contents/${ADMIN_CONFIG_FILE}`;
+            const headers = {
+                "Authorization": `Bearer ${tokenToUse}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+            };
+            const sha = await fetchLatestFileSha(apiUrl, payload.branch, headers);
+            const body = {
+                message: "Админ тохиргоо / нууц үг шинэчлэв",
+                content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+                branch: payload.branch
+            };
+            if (sha) body.sha = sha;
+
+            const res = await fetch(apiUrl, {
+                method: "PUT",
+                headers,
+                body: JSON.stringify(body)
+            });
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.message || `GitHub алдаа (${res.status})`);
+            }
+            return { synced: true };
+        }
+
+        async function changeAdminPassword() {
+            const p1 = (document.getElementById('new-admin-pass').value || '').trim();
+            const p2 = (document.getElementById('confirm-admin-pass').value || '').trim();
+            const msgEl = document.getElementById('pass-change-msg');
+            msgEl.classList.remove('hidden');
+
+            if (p1.length < 4) {
+                msgEl.innerText = "❌ Нууц үг хамгийн багадаа 4 тэмдэгт байх ёстой.";
+                msgEl.className = "text-xs font-bold text-red-600";
+                return;
+            }
+            if (p1 !== p2) {
+                msgEl.innerText = "❌ Хоёр нууц үг таарахгүй байна.";
+                msgEl.className = "text-xs font-bold text-red-600";
+                return;
+            }
+
+            const newHash = await sha256Hex(PASS_SALT + p1);
+            localStorage.setItem(STORAGE_ADMIN_HASH_KEY, newHash);
+            document.getElementById('new-admin-pass').value = '';
+            document.getElementById('confirm-admin-pass').value = '';
+
+            try {
+                msgEl.innerText = "⏳ Шинэ нууц үгийг GitHub руу синклэж байна...";
+                msgEl.className = "text-xs font-bold text-blue-700";
+                const syncRes = await publishSharedAdminConfig(newHash, null);
+                if (syncRes.synced) {
+                    msgEl.innerText = "✅ Нууц үг солигдлоо! Бүх төхөөрөмж дээр хүчинтэй боллоо.";
+                    msgEl.className = "text-xs font-bold text-emerald-700";
+                } else {
+                    msgEl.innerText = "⚠️ Энэ төхөөрөмж дээр солигдлоо. (Бусад төхөөрөмжид хүргэх бол GitHub Token хадгална уу)";
+                    msgEl.className = "text-xs font-bold text-amber-700";
+                }
+            } catch (err) {
+                msgEl.innerText = "⚠️ Энэ төхөөрөмж дээр солигдсон ч GitHub синк хийхэд алдаа: " + err.message;
+                msgEl.className = "text-xs font-bold text-red-600";
+            }
+        }
+
         function openAdminLogin() {
+            if (isAdminAuthenticated) {
+                openAdminPanel();
+                return;
+            }
             document.getElementById('adminPassInput').value = '';
-            document.getElementById('adminPassError').classList.add('hidden');
+            const errEl = document.getElementById('adminPassError');
+            const state = getLockoutState();
+            const now = Date.now();
+            if (state.lockedUntil > now) {
+                const secs = Math.ceil((state.lockedUntil - now) / 1000);
+                errEl.innerText = `Хэт олон буруу оролдлого! ${secs} секундийн дараа дахин оролдоно уу.`;
+                errEl.classList.remove('hidden');
+            } else {
+                errEl.classList.add('hidden');
+            }
             document.getElementById('adminLoginModal').classList.remove('hidden');
             setTimeout(() => document.getElementById('adminPassInput').focus(), 50);
+            syncSharedAdminConfig();
         }
 
         function closeAdminLogin() {
             document.getElementById('adminLoginModal').classList.add('hidden');
         }
 
-        function verifyAdminPass() {
-            const val = document.getElementById('adminPassInput').value;
-            if (val === ADMIN_PASS) {
-                closeAdminLogin();
-                openAdminPanel();
-            } else {
-                document.getElementById('adminPassError').classList.remove('hidden');
+        async function verifyAdminPass() {
+            const errEl = document.getElementById('adminPassError');
+            const submitBtn = document.getElementById('adminLoginSubmitBtn');
+            const state = getLockoutState();
+            const now = Date.now();
+
+            if (state.lockedUntil > now) {
+                const secs = Math.ceil((state.lockedUntil - now) / 1000);
+                errEl.innerText = `Түр түгжигдсэн байна. ${secs} секундийн дараа дахин оролдоно уу.`;
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            try {
+                await syncSharedAdminConfig();
+                const val = document.getElementById('adminPassInput').value;
+                const enteredHash = await sha256Hex(PASS_SALT + val);
+                const expectedHash = getStoredAdminHash();
+
+                if (enteredHash === expectedHash) {
+                    saveLockoutState({ fails: 0, lockedUntil: 0 });
+                    isAdminAuthenticated = true;
+                    closeAdminLogin();
+                    openAdminPanel();
+                } else {
+                    const fails = (state.fails || 0) + 1;
+                    if (fails >= MAX_LOGIN_ATTEMPTS) {
+                        saveLockoutState({ fails: 0, lockedUntil: now + LOCKOUT_DURATION_MS });
+                        errEl.innerText = `5 удаа буруу оруулсан тул 3 минут түр түгжигдлээ!`;
+                    } else {
+                        saveLockoutState({ fails, lockedUntil: 0 });
+                        errEl.innerText = `Нууц үг буруу байна! (Үлдсэн оролдлого: ${MAX_LOGIN_ATTEMPTS - fails})`;
+                    }
+                    errEl.classList.remove('hidden');
+                }
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
             }
         }
 
         function openAdminPanel() {
+            if (!isAdminAuthenticated) {
+                openAdminLogin();
+                return;
+            }
             document.getElementById('adminPanelModal').classList.remove('hidden');
             loadGitHubConfigToForm();
             populateAdminBranchSelect();
@@ -1023,6 +1244,7 @@
             renderStatsView();
             renderAdminRoomsList(currentAdminFloor);
             renderCardsEditorForm();
+            syncSharedAdminConfig().then(() => loadGitHubConfigToForm());
         }
 
         function closeAdminPanel() {
@@ -1752,7 +1974,7 @@
             document.getElementById('gh-token').value = cfg.token || "";
         }
 
-        function saveGitHubConfig() {
+        async function saveGitHubConfig() {
             const cfg = {
                 owner: document.getElementById('gh-owner').value.trim(),
                 repo: document.getElementById('gh-repo').value.trim(),
@@ -1761,9 +1983,23 @@
             };
             localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(cfg));
             const status = document.getElementById('gh-status-msg');
-            status.innerText = "✓ GitHub тохиргоо хадгалагдлаа.";
-            status.className = "text-sm font-bold text-emerald-700";
             status.classList.remove('hidden');
+
+            if (cfg.token && cfg.owner && cfg.repo) {
+                status.innerText = "⏳ Тохиргоо хадгалагдаж, бусад төхөөрөмжид синклэж байна...";
+                status.className = "text-sm font-bold text-blue-700";
+                try {
+                    await publishSharedAdminConfig(null, cfg.token);
+                    status.innerText = "✅ GitHub тохиргоо хадгалагдлаа! Өөр төхөөрөмжөөс админ нууц үгээр нэвтрэхэд Token дахин оруулах шаардлагагүй.";
+                    status.className = "text-sm font-bold text-emerald-700";
+                } catch (err) {
+                    status.innerText = "✓ Энэ төхөөрөмж дээр хадгалагдсан ч синк хийхэд алдаа: " + err.message;
+                    status.className = "text-sm font-bold text-amber-700";
+                }
+            } else {
+                status.innerText = "✓ GitHub тохиргоо хадгалагдлаа.";
+                status.className = "text-sm font-bold text-emerald-700";
+            }
         }
 
         function utf8ToBase64(str) {
@@ -1900,6 +2136,7 @@
         }
 
         recordPageVisit();
+        syncSharedAdminConfig();
         renderBranchSelectorCards();
         renderMainCardsGrid();
         renderRooms();

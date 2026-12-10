@@ -130,24 +130,21 @@
             <input type="password" id="adminPassInput" onkeyup="if(event.key==='Enter') verifyAdminPass()" placeholder="Нууц үг..." class="w-full p-3.5 border-2 border-gray-300 rounded-xl text-center text-lg font-bold focus:border-blue-600 focus:outline-none">
             <p id="adminPassError" class="text-red-600 text-sm font-bold hidden">Нууц үг буруу байна!</p>
             <div class="flex gap-2 pt-1">
-                <button id="adminLoginSubmitBtn" onclick="verifyAdminPass()" class="flex-1 bg-blue-800 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-lg">Нэвтрэх</button>
+                <button onclick="verifyAdminPass()" class="flex-1 bg-blue-800 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-lg">Нэвтрэх</button>
                 <button onclick="closeAdminLogin()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 rounded-xl font-bold text-lg">Болих</button>
             </div>
         </div>
     </div>
 
     <!-- Admin Panel Modal -->
-    <div id="adminPanelModal" onclick="resetAdminIdleTimer()" onkeyup="resetAdminIdleTimer()" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div id="adminPanelModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-3 sm:p-5">
         <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl">
             <div class="flex justify-between items-center border-b pb-3 mb-4 shrink-0">
                 <div>
                     <h3 class="font-black text-xl sm:text-2xl text-blue-950">⚙️ Админ самбар</h3>
                     <p class="text-xs sm:text-sm text-gray-500">Салбар, давхар, өрөө, картын заавар • Зураг бичлэг оруулах & устгах</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 font-black text-xs sm:text-sm">🚪 Гарах</button>
-                    <button onclick="closeAdminPanel()" class="text-2xl bg-gray-200 hover:bg-gray-300 w-10 h-10 rounded-full font-black">✕</button>
-                </div>
+                <button onclick="closeAdminPanel()" class="text-2xl bg-gray-200 hover:bg-gray-300 w-10 h-10 rounded-full font-black">✕</button>
             </div>
 
             <!-- Admin Tabs -->
@@ -263,25 +260,6 @@
 
                 <!-- GitHub Tab -->
                 <div id="adm-view-github" class="hidden space-y-4">
-                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
-                        <h4 class="font-black text-lg text-amber-950">🔐 Админ нууц үг солих</h4>
-                        <p class="text-xs text-amber-900">Нууц үг SHA-256 хэлбэрээр шифрлэгдэж хадгалагдана. Анхны нууц үг: <b>1234</b> (аюулгүй байдлын үүднээс шинэ нууц үг тохируулна уу).</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1">Шинэ нууц үг</label>
-                                <input type="password" id="new-admin-pass" placeholder="Шинэ нууц үг..." class="w-full p-2.5 border rounded-xl text-sm bg-white">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1">Шинэ нууц үг давтах</label>
-                                <input type="password" id="confirm-admin-pass" placeholder="Дахин оруулах..." class="w-full p-2.5 border rounded-xl text-sm bg-white">
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 items-center">
-                            <button type="button" onclick="changeAdminPassword()" class="bg-amber-700 hover:bg-amber-600 text-white px-4 py-2 rounded-xl font-bold text-sm">Нууц үг шинэчлэх</button>
-                            <span id="pass-change-msg" class="text-xs font-bold hidden"></span>
-                        </div>
-                    </div>
-
                     <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3">
                         <h4 class="font-black text-lg text-gray-900">GitHub холболтын тохиргоо</h4>
                         <p class="text-xs text-gray-600">Утас, компьютерээс сонгосон зураг/бичлэг, өрөөний жагсаалт, картын заавар болон шинэ салбарын хуудсыг таны GitHub repository руу хуулах тохиргоо.</p>
@@ -315,16 +293,7 @@
     </div>
 
     <script>
-        // SHA-256("bzd_salt_2026:1234")
-        const DEFAULT_ADMIN_HASH = "30e7741a31538520025a3e035e28735b7b6a7144d38cf734ef124f2fb6f5c928";
-        const PASS_SALT = "bzd_salt_2026:";
-        const STORAGE_ADMIN_HASH_KEY = "bzd_emt_admin_hash_v1";
-        const STORAGE_LOCKOUT_KEY = "bzd_emt_admin_lock_v1";
-        const MAX_LOGIN_ATTEMPTS = 5;
-        const LOCKOUT_DURATION_MS = 3 * 60 * 1000; // 3 минут
-        const ADMIN_IDLE_TIMEOUT_MS = 10 * 60 * 1000; // 10 минут идэвхгүй бол автоматаар гарна
-        let isAdminAuthenticated = false;
-        let adminIdleTimer = null;
+        const ADMIN_PASS = "1234";
         const STORAGE_ROOMS_KEY = "bzd_emt_rooms_v1";
         const STORAGE_BRANCH_ROOMS_MAP_KEY = "bzd_emt_branch_rooms_v1";
         const STORAGE_BRANCH_CARDS_MAP_KEY = "bzd_emt_branch_cards_v1";
@@ -1023,91 +992,9 @@
 
         function closeQrModal() { document.getElementById('qrModal').classList.add('hidden'); }
 
-        async function sha256Hex(text) {
-            const data = new TextEncoder().encode(text);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function getStoredAdminHash() {
-            try {
-                return localStorage.getItem(STORAGE_ADMIN_HASH_KEY) || DEFAULT_ADMIN_HASH;
-            } catch (e) {
-                return DEFAULT_ADMIN_HASH;
-            }
-        }
-
-        function getLockoutState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_LOCKOUT_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (e) {}
-            return { fails: 0, lockedUntil: 0 };
-        }
-
-        function saveLockoutState(state) {
-            try {
-                localStorage.setItem(STORAGE_LOCKOUT_KEY, JSON.stringify(state));
-            } catch (e) {}
-        }
-
-        function resetAdminIdleTimer() {
-            if (adminIdleTimer) clearTimeout(adminIdleTimer);
-            if (!isAdminAuthenticated) return;
-            adminIdleTimer = setTimeout(() => {
-                logoutAdmin(true);
-            }, ADMIN_IDLE_TIMEOUT_MS);
-        }
-
-        function logoutAdmin(isAuto = false) {
-            isAdminAuthenticated = false;
-            if (adminIdleTimer) clearTimeout(adminIdleTimer);
-            closeAdminPanel();
-            if (isAuto) {
-                alert("Удаан хугацаанд идэвхгүй байсан тул аюулгүй байдлын үүднээс админ эрхээс автоматаар гарлаа.");
-            }
-        }
-
-        async function changeAdminPassword() {
-            const p1 = (document.getElementById('new-admin-pass').value || '').trim();
-            const p2 = (document.getElementById('confirm-admin-pass').value || '').trim();
-            const msgEl = document.getElementById('pass-change-msg');
-            msgEl.classList.remove('hidden');
-
-            if (p1.length < 4) {
-                msgEl.innerText = "❌ Нууц үг хамгийн багадаа 4 тэмдэгт байх ёстой.";
-                msgEl.className = "text-xs font-bold text-red-600";
-                return;
-            }
-            if (p1 !== p2) {
-                msgEl.innerText = "❌ Хоёр нууц үг таарахгүй байна.";
-                msgEl.className = "text-xs font-bold text-red-600";
-                return;
-            }
-            const newHash = await sha256Hex(PASS_SALT + p1);
-            localStorage.setItem(STORAGE_ADMIN_HASH_KEY, newHash);
-            document.getElementById('new-admin-pass').value = '';
-            document.getElementById('confirm-admin-pass').value = '';
-            msgEl.innerText = "✅ Нууц үг амжилттай шинэчлэгдлээ!";
-            msgEl.className = "text-xs font-bold text-emerald-700";
-        }
-
         function openAdminLogin() {
-            if (isAdminAuthenticated) {
-                openAdminPanel();
-                return;
-            }
             document.getElementById('adminPassInput').value = '';
-            const errEl = document.getElementById('adminPassError');
-            const state = getLockoutState();
-            const now = Date.now();
-            if (state.lockedUntil > now) {
-                const secs = Math.ceil((state.lockedUntil - now) / 1000);
-                errEl.innerText = `Хэт олон буруу оролдлого! ${secs} секундийн дараа дахин оролдоно уу.`;
-                errEl.classList.remove('hidden');
-            } else {
-                errEl.classList.add('hidden');
-            }
+            document.getElementById('adminPassError').classList.add('hidden');
             document.getElementById('adminLoginModal').classList.remove('hidden');
             setTimeout(() => document.getElementById('adminPassInput').focus(), 50);
         }
@@ -1116,47 +1003,18 @@
             document.getElementById('adminLoginModal').classList.add('hidden');
         }
 
-        async function verifyAdminPass() {
-            const errEl = document.getElementById('adminPassError');
-            const state = getLockoutState();
-            const now = Date.now();
-
-            if (state.lockedUntil > now) {
-                const secs = Math.ceil((state.lockedUntil - now) / 1000);
-                errEl.innerText = `Түр түгжигдсэн байна. ${secs} секундийн дараа дахин оролдоно уу.`;
-                errEl.classList.remove('hidden');
-                return;
-            }
-
+        function verifyAdminPass() {
             const val = document.getElementById('adminPassInput').value;
-            const enteredHash = await sha256Hex(PASS_SALT + val);
-            const expectedHash = getStoredAdminHash();
-
-            if (enteredHash === expectedHash) {
-                saveLockoutState({ fails: 0, lockedUntil: 0 });
-                isAdminAuthenticated = true;
+            if (val === ADMIN_PASS) {
                 closeAdminLogin();
                 openAdminPanel();
             } else {
-                const fails = (state.fails || 0) + 1;
-                if (fails >= MAX_LOGIN_ATTEMPTS) {
-                    saveLockoutState({ fails: 0, lockedUntil: now + LOCKOUT_DURATION_MS });
-                    errEl.innerText = `5 удаа буруу оруулсан тул 3 минут түр түгжигдлээ!`;
-                } else {
-                    saveLockoutState({ fails, lockedUntil: 0 });
-                    errEl.innerText = `Нууц үг буруу байна! (Үлдсэн оролдлого: ${MAX_LOGIN_ATTEMPTS - fails})`;
-                }
-                errEl.classList.remove('hidden');
+                document.getElementById('adminPassError').classList.remove('hidden');
             }
         }
 
         function openAdminPanel() {
-            if (!isAdminAuthenticated) {
-                openAdminLogin();
-                return;
-            }
             document.getElementById('adminPanelModal').classList.remove('hidden');
-            resetAdminIdleTimer();
             loadGitHubConfigToForm();
             populateAdminBranchSelect();
             populateCardsBranchSelect();
@@ -1912,8 +1770,10 @@
             return btoa(unescape(encodeURIComponent(str)));
         }
 
+        let githubWriteQueue = Promise.resolve();
+
         async function fetchLatestFileSha(apiUrl, branch, headers) {
-            const cacheBust = `&_t=${Date.now()}`;
+            const cacheBust = `&_t=${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
             const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}${cacheBust}`, {
                 headers,
                 cache: "no-store"
@@ -1926,48 +1786,54 @@
         }
 
         async function githubUpsertFile(path, base64Content, commitMessage) {
-            const cfg = getGitHubConfig();
-            if (!cfg.owner || !cfg.repo || !cfg.token) {
-                throw new Error("GitHub Token оруулаагүй байна. 'GitHub' таб дээр Token-оо хадгална уу.");
-            }
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
-            const headers = {
-                "Authorization": `Bearer ${cfg.token}`,
-                "Accept": "application/vnd.github+json",
-                "Content-Type": "application/json"
+            const runTask = async () => {
+                const cfg = getGitHubConfig();
+                if (!cfg.owner || !cfg.repo || !cfg.token) {
+                    throw new Error("GitHub Token оруулаагүй байна. 'GitHub' таб дээр Token-оо хадгална уу.");
+                }
+                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+                const headers = {
+                    "Authorization": `Bearer ${cfg.token}`,
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json"
+                };
+
+                let sha = await fetchLatestFileSha(apiUrl, cfg.branch, headers);
+
+                for (let attempt = 0; attempt < 4; attempt++) {
+                    const body = {
+                        message: commitMessage,
+                        content: base64Content,
+                        branch: cfg.branch
+                    };
+                    if (sha) body.sha = sha;
+
+                    const putRes = await fetch(apiUrl, {
+                        method: "PUT",
+                        headers,
+                        body: JSON.stringify(body)
+                    });
+
+                    if (putRes.ok) {
+                        return await putRes.json();
+                    }
+
+                    const errData = await putRes.json().catch(() => ({}));
+                    const errMsg = errData.message || `GitHub алдаа (${putRes.status})`;
+
+                    if (attempt < 3 && /does not match/i.test(errMsg)) {
+                        const match = errMsg.match(/([0-9a-f]{40})/i);
+                        sha = match ? match[1] : await fetchLatestFileSha(apiUrl, cfg.branch, headers);
+                        await new Promise(r => setTimeout(r, 250));
+                        continue;
+                    }
+                    throw new Error(errMsg);
+                }
             };
 
-            let sha = await fetchLatestFileSha(apiUrl, cfg.branch, headers);
-
-            for (let attempt = 0; attempt < 2; attempt++) {
-                const body = {
-                    message: commitMessage,
-                    content: base64Content,
-                    branch: cfg.branch
-                };
-                if (sha) body.sha = sha;
-
-                const putRes = await fetch(apiUrl, {
-                    method: "PUT",
-                    headers,
-                    body: JSON.stringify(body)
-                });
-
-                if (putRes.ok) {
-                    return await putRes.json();
-                }
-
-                const errData = await putRes.json().catch(() => ({}));
-                const errMsg = errData.message || `GitHub алдаа (${putRes.status})`;
-
-                // Хэрэв файл GitHub дээр өөрчлөгдсөн тул SHA зөрсөн бол хамгийн сүүлийн SHA-г дахин авч 1 удаа оролдоно
-                if (attempt === 0 && /does not match/i.test(errMsg)) {
-                    const match = errMsg.match(/([0-9a-f]{40})/i);
-                    sha = match ? match[1] : await fetchLatestFileSha(apiUrl, cfg.branch, headers);
-                    continue;
-                }
-                throw new Error(errMsg);
-            }
+            const next = githubWriteQueue.then(runTask, runTask);
+            githubWriteQueue = next.catch(() => {});
+            return await next;
         }
 
         async function githubDeleteFile(path, commitMessage) {

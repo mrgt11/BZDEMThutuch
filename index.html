@@ -10,7 +10,7 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 12mm;
+                margin: 10mm;
             }
             body * {
                 visibility: hidden !important;
@@ -29,15 +29,28 @@
             }
             #qrPrintCard {
                 box-shadow: none !important;
-                border: 3px solid #1e3a8a !important;
+                border: 4px solid #1e3a8a !important;
                 max-width: 100% !important;
                 width: 100% !important;
                 height: 100% !important;
                 display: flex !important;
                 flex-direction: column !important;
-                justify-content: center !important;
+                justify-content: space-between !important;
                 align-items: center !important;
                 border-radius: 24px !important;
+                padding: 20px 24px !important;
+                background: #ffffff !important;
+            }
+            #qrLogoBox {
+                width: 132px !important;
+                height: 132px !important;
+                background: #ffffff !important;
+                border: 3px solid #1e3a8a !important;
+                padding: 6px !important;
+            }
+            #qrHospitalTitle {
+                font-size: 30px !important;
+                line-height: 1.15 !important;
             }
             #qrModal .no-print {
                 display: none !important;
@@ -146,16 +159,16 @@
         <p class="text-base md:text-lg text-gray-400 font-medium" data-translate="tap_to_close">Хаахын тулд дэлгэцийн хаана ч товшино уу</p>
     </div>
 
-    <!-- QR Modal (Салбарын нэргүй нэгдсэн QR + Лого + Уншуулах заавар) -->
+    <!-- QR Modal (Салбарын нэргүй нэгдсэн QR + Том лого + Том эмнэлгийн нэр + Уншуулах заавар) -->
     <div id="qrModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div id="qrPrintCard" class="bg-white rounded-3xl p-5 sm:p-8 max-w-lg w-full text-center space-y-4 shadow-2xl border-4 border-blue-900 my-auto">
             
-            <!-- 1. Эмнэлгийн лого ба нэр -->
-            <div class="flex flex-col items-center space-y-2 border-b-2 border-blue-100 pb-4 w-full">
-                <div class="w-20 h-20 sm:w-24 sm:h-24 bg-blue-50 rounded-full p-2 flex items-center justify-center border-2 border-blue-300 shadow-sm">
-                    <img src="logo.png" alt="БЗД ЭМТ" class="object-contain w-full h-full" onerror="this.src='https://via.placeholder.com/80?text=БЗД+ЭМТ'">
+            <!-- 1. Цагаан хүрээн доторх том лого ба том эмнэлгийн нэр -->
+            <div class="flex flex-col items-center space-y-2.5 border-b-2 border-blue-100 pb-4 w-full">
+                <div id="qrLogoBox" class="w-28 h-28 sm:w-32 sm:h-32 bg-white rounded-full p-1.5 flex items-center justify-center border-4 border-blue-900 shadow-md overflow-hidden">
+                    <img src="logo.png" alt="БЗД ЭМТ" class="object-contain w-full h-full" onerror="this.src='https://via.placeholder.com/120?text=БЗД+ЭМТ'">
                 </div>
-                <h3 class="font-black text-xl sm:text-2xl text-blue-950 leading-tight">
+                <h3 id="qrHospitalTitle" class="font-black text-2xl sm:text-3xl text-blue-950 leading-tight tracking-tight">
                     Баянзүрх Дүүргийн<br>Эрүүл Мэндийн Төв
                 </h3>
                 <span class="bg-blue-900 text-yellow-300 font-black text-xs sm:text-sm px-4 py-1 rounded-full tracking-wide">
@@ -2232,7 +2245,7 @@
     ${sQr}
     <style>
         @media print {
-            @page { size: A4 portrait; margin: 12mm; }
+            @page { size: A4 portrait; margin: 10mm; }
             body * { visibility: hidden !important; }
             #qrBoxModal, #qrBoxModal * { visibility: visible !important; }
             #qrBoxModal { position: fixed !important; inset: 0 !important; background: #fff !important; display: flex !important; align-items: center !important; justify-content: center !important; }
@@ -2280,10 +2293,10 @@
     <div id="qrBoxModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl p-6 max-w-md w-full text-center space-y-4 border-4 border-blue-900">
             <div class="flex flex-col items-center space-y-2 border-b-2 border-blue-100 pb-3">
-                <div class="w-20 h-20 bg-blue-50 rounded-full p-2 flex items-center justify-center border-2 border-blue-300">
+                <div class="w-28 h-28 bg-white rounded-full p-1.5 flex items-center justify-center border-4 border-blue-900 shadow-md overflow-hidden">
                     <img src="../logo.png" alt="БЗД ЭМТ" class="object-contain w-full h-full">
                 </div>
-                <h3 class="font-black text-xl text-blue-950">Баянзүрх Дүүргийн<br>Эрүүл Мэндийн Төв</h3>
+                <h3 class="font-black text-2xl text-blue-950 leading-tight">Баянзүрх Дүүргийн<br>Эрүүл Мэндийн Төв</h3>
                 <span class="bg-blue-900 text-yellow-300 font-black text-xs px-3.5 py-1 rounded-full">🤟 Дуугүй Хөтөч & Навигатор</span>
             </div>
             <p class="font-black text-lg text-blue-950">📱 УТСААРАА QR КОД УНШУУЛНА УУ</p>

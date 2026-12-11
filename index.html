@@ -6,6 +6,44 @@
     <title>Баянзүрх Дүүргийн Эрүүл Мэндийн Төв - Дуугүй Хөтөч</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body * {
+                visibility: hidden !important;
+            }
+            #qrModal, #qrModal * {
+                visibility: visible !important;
+            }
+            #qrModal {
+                position: fixed !important;
+                inset: 0 !important;
+                background: #ffffff !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                padding: 0 !important;
+            }
+            #qrPrintCard {
+                box-shadow: none !important;
+                border: 3px solid #1e3a8a !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                height: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+                border-radius: 24px !important;
+            }
+            #qrModal .no-print {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 <body class="bg-slate-100 font-sans min-h-screen flex flex-col text-gray-900">
 
@@ -108,15 +146,68 @@
         <p class="text-base md:text-lg text-gray-400 font-medium" data-translate="tap_to_close">Хаахын тулд дэлгэцийн хаана ч товшино уу</p>
     </div>
 
-    <!-- QR Modal -->
-    <div id="qrModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-5 shadow-2xl">
-            <h3 class="font-black text-2xl text-gray-900" data-translate="qr_modal_title">Үүдний QR Код</h3>
-            <p class="text-sm text-gray-600 font-medium" data-translate="qr_modal_desc">Үйлчлүүлэгчдэд уншуулах QR кодыг хэвлэж наана уу.</p>
-            <div id="qrcode" class="flex justify-center p-3 border-2 rounded-2xl bg-white"></div>
-            <div class="flex gap-2">
-                <button onclick="window.print()" class="flex-1 bg-blue-800 text-white py-3 rounded-xl font-bold text-lg" data-translate="btn_print">🖨️ Хэвлэх</button>
-                <button onclick="closeQrModal()" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-xl font-bold text-lg" data-translate="btn_close">Хаах</button>
+    <!-- QR Modal (Салбарын нэргүй нэгдсэн QR + Лого + Уншуулах заавар) -->
+    <div id="qrModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div id="qrPrintCard" class="bg-white rounded-3xl p-5 sm:p-8 max-w-lg w-full text-center space-y-4 shadow-2xl border-4 border-blue-900 my-auto">
+            
+            <!-- 1. Эмнэлгийн лого ба нэр -->
+            <div class="flex flex-col items-center space-y-2 border-b-2 border-blue-100 pb-4 w-full">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 bg-blue-50 rounded-full p-2 flex items-center justify-center border-2 border-blue-300 shadow-sm">
+                    <img src="logo.png" alt="БЗД ЭМТ" class="object-contain w-full h-full" onerror="this.src='https://via.placeholder.com/80?text=БЗД+ЭМТ'">
+                </div>
+                <h3 class="font-black text-xl sm:text-2xl text-blue-950 leading-tight">
+                    Баянзүрх Дүүргийн<br>Эрүүл Мэндийн Төв
+                </h3>
+                <span class="bg-blue-900 text-yellow-300 font-black text-xs sm:text-sm px-4 py-1 rounded-full tracking-wide">
+                    🤟 Дуугүй Хөтөч & Навигатор
+                </span>
+            </div>
+
+            <!-- 2. Нэгдсэн QR Код -->
+            <div class="space-y-2">
+                <p class="font-black text-lg sm:text-2xl text-blue-950">
+                    📱 УТСААРАА QR КОД УНШУУЛНА УУ
+                </p>
+                <div class="flex flex-col items-center justify-center">
+                    <div id="qrcode" class="p-3.5 border-4 border-yellow-400 rounded-2xl bg-white shadow-md"></div>
+                    <p id="qrUrlPreview" class="text-[11px] text-gray-500 break-all mt-1.5 font-mono"></p>
+                </div>
+            </div>
+
+            <!-- 3. Алхам алхмаар уншуулах заавар -->
+            <div class="bg-slate-50 border-2 border-blue-200 rounded-2xl p-3.5 sm:p-4 text-left space-y-2.5 w-full">
+                <div class="font-black text-sm sm:text-base text-blue-950 text-center border-b border-blue-200 pb-1.5">
+                    📋 Хэрхэн уншуулж ашиглах вэ?
+                </div>
+                <div class="space-y-2 text-xs sm:text-sm text-gray-800 font-semibold">
+                    <div class="flex items-start gap-2.5">
+                        <span class="bg-blue-900 text-yellow-300 font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs">1</span>
+                        <span>Гар утасныхаа <b>Камер (Camera)</b> эсвэл <b>QR уншигч</b> апп-ыг нээнэ үү.</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="bg-blue-900 text-yellow-300 font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs">2</span>
+                        <span>Камераа дээрх <b>дөрвөлжин QR код</b> руу чиглүүлж барина уу.</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="bg-blue-900 text-yellow-300 font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs">3</span>
+                        <span>Дэлгэц дээр гарч ирэх <b>холбоос (Link)</b> дээр дарж нэвтэрнэ үү.</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="bg-emerald-700 text-white font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs">4</span>
+                        <span>Нэвтэрсний дараа өөрийн <b>үйлчлүүлэх салбараа сонгож</b>, өрөө болон кабинетийн байршлыг харна уу.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Доод санамж -->
+            <p class="text-xs text-gray-500 font-bold">
+                🌐 Утасны дата (3G/4G/5G) эсвэл Wi-Fi асаалттай байх шаардлагатай.
+            </p>
+
+            <!-- Товчнууд (Хэвлэх үед нуугдана) -->
+            <div class="flex gap-2 w-full pt-1 no-print">
+                <button onclick="window.print()" class="flex-1 bg-blue-800 hover:bg-blue-700 text-white py-3 rounded-xl font-black text-base sm:text-lg shadow">🖨️ Хэвлэх</button>
+                <button onclick="closeQrModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 rounded-xl font-bold text-base sm:text-lg">Хаах</button>
             </div>
         </div>
     </div>
@@ -144,7 +235,10 @@
                     <h3 class="font-black text-xl sm:text-2xl text-blue-950">⚙️ Админ самбар</h3>
                     <p class="text-xs sm:text-sm text-gray-500">Салбар, давхар, өрөө, картын заавар • Зураг бичлэг оруулах & устгах</p>
                 </div>
-                <button onclick="closeAdminPanel()" class="text-2xl bg-gray-200 hover:bg-gray-300 w-10 h-10 rounded-full font-black">✕</button>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-2 rounded-xl font-bold">Гарах</button>
+                    <button onclick="closeAdminPanel()" class="text-2xl bg-gray-200 hover:bg-gray-300 w-10 h-10 rounded-full font-black">✕</button>
+                </div>
             </div>
 
             <!-- Admin Tabs -->
@@ -262,7 +356,7 @@
                 <div id="adm-view-github" class="hidden space-y-4">
                     <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
                         <h4 class="font-black text-lg text-amber-950">🔐 Админ нууц үг солих</h4>
-                        <p class="text-xs text-amber-900">Нууц үг нь SHA-256 хэлбэрээр шифрлэгдэж GitHub дээрх <code>admin-config.json</code> файлд хадгалагдана (<b>Token хэзээ ч GitHub файлд бичигдэхгүй</b>). Ингэснээр Public repository дээр ч аюулгүй бөгөөд өөр төхөөрөмжөөс шинэ нууц үгээр нэвтрэх боломжтой. Анхны нууц үг: <b>1234</b>.</p>
+                        <p class="text-xs text-amber-900">Нууц үг нь SHA-256 хэлбэрээр шифрлэгдэж GitHub дээрх <code>admin-config.json</code> файлд хадгалагдана (<b>Token хэзээ ч GitHub файлд бичигдэхгүй</b>). Анхны нууц үг: <b>1234</b>.</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 mb-1">Шинэ нууц үг</label>
@@ -358,7 +452,20 @@
         }
 
         function escapeJs(str) {
-            return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return String(str || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '\\"')
+                .replace(/\n/g, ' ');
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
         }
 
         const defaultCardGuide = [
@@ -896,43 +1003,37 @@
 
         async function syncRemoteConfigs() {
             try {
-                if (!localStorage.getItem(STORAGE_BRANCHES_KEY)) {
-                    const bRes = await fetch('branches.json?t=' + Date.now());
-                    if (bRes.ok) {
-                        const remoteBranches = await bRes.json();
-                        if (Array.isArray(remoteBranches) && remoteBranches.length > 0) {
-                            branchesList = remoteBranches;
-                            saveBranches(branchesList);
-                            renderBranchSelectorCards();
-                        }
+                const bRes = await fetch('branches.json?t=' + Date.now(), { cache: "no-store" });
+                if (bRes.ok) {
+                    const remoteBranches = await bRes.json();
+                    if (Array.isArray(remoteBranches) && remoteBranches.length > 0) {
+                        branchesList = remoteBranches;
+                        saveBranches(branchesList);
+                        renderBranchSelectorCards();
                     }
                 }
             } catch (e) {}
 
             try {
-                if (!localStorage.getItem(STORAGE_BRANCH_ROOMS_MAP_KEY)) {
-                    const rRes = await fetch('rooms.json?t=' + Date.now());
-                    if (rRes.ok) {
-                        const remoteMainRooms = await rRes.json();
-                        if (remoteMainRooms && typeof remoteMainRooms === 'object') {
-                            branchRoomsMap["polyclinic"] = remoteMainRooms;
-                            saveBranchRoomsMap();
-                            renderRooms();
-                        }
+                const rRes = await fetch('rooms.json?t=' + Date.now(), { cache: "no-store" });
+                if (rRes.ok) {
+                    const remoteMainRooms = await rRes.json();
+                    if (remoteMainRooms && typeof remoteMainRooms === 'object') {
+                        branchRoomsMap["polyclinic"] = remoteMainRooms;
+                        saveBranchRoomsMap();
+                        renderRooms();
                     }
                 }
             } catch (e) {}
 
             try {
-                if (!localStorage.getItem(STORAGE_BRANCH_CARDS_MAP_KEY)) {
-                    const cRes = await fetch('cards.json?t=' + Date.now());
-                    if (cRes.ok) {
-                        const remoteMainCards = await cRes.json();
-                        if (remoteMainCards && typeof remoteMainCards === 'object') {
-                            branchCardsMap["polyclinic"] = remoteMainCards;
-                            saveBranchCardsMap();
-                            renderMainCardsGrid();
-                        }
+                const cRes = await fetch('cards.json?t=' + Date.now(), { cache: "no-store" });
+                if (cRes.ok) {
+                    const remoteMainCards = await cRes.json();
+                    if (remoteMainCards && typeof remoteMainCards === 'object') {
+                        branchCardsMap["polyclinic"] = remoteMainCards;
+                        saveBranchCardsMap();
+                        renderMainCardsGrid();
                     }
                 }
             } catch (e) {}
@@ -1237,10 +1338,31 @@
             applyTranslationsToElements();
         }
 
+        // Нэгдсэн үндсэн хаяг үүсгэх (бүх салбар руу нэвтрэх цонхтой)
+        function getCleanQrTargetUrl() {
+            const cfg = getGitHubConfig();
+            if (window.location.hostname.endsWith('github.io') && cfg.repo) {
+                return `${window.location.origin}/${cfg.repo}/`;
+            }
+            const url = new URL(window.location.href);
+            url.search = '';
+            url.hash = '';
+            return url.toString();
+        }
+
         function openQrModal() {
+            const targetUrl = getCleanQrTargetUrl();
             document.getElementById('qrModal').classList.remove('hidden');
             document.getElementById('qrcode').innerHTML = "";
-            new QRCode(document.getElementById("qrcode"), { text: window.location.href, width: 200, height: 200 });
+            document.getElementById('qrUrlPreview').innerText = targetUrl;
+            new QRCode(document.getElementById("qrcode"), {
+                text: targetUrl,
+                width: 230,
+                height: 230,
+                colorDark: "#0f172a",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
         }
 
         function closeQrModal() { document.getElementById('qrModal').classList.add('hidden'); }
@@ -1359,7 +1481,7 @@
             try {
                 msgEl.innerText = "⏳ Шинэ нууц үгийг GitHub руу синклэж байна...";
                 msgEl.className = "text-xs font-bold text-blue-700";
-                const syncRes = await publishSharedAdminConfig(newHash, null);
+                const syncRes = await publishSharedAdminConfig(newHash);
                 if (syncRes.synced) {
                     msgEl.innerText = "✅ Нууц үг солигдлоо! Бүх төхөөрөмж дээр хүчинтэй боллоо.";
                     msgEl.className = "text-xs font-bold text-emerald-700";
@@ -1371,6 +1493,11 @@
                 msgEl.innerText = "⚠️ Энэ төхөөрөмж дээр солигдсон ч GitHub синк хийхэд алдаа: " + err.message;
                 msgEl.className = "text-xs font-bold text-red-600";
             }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            closeAdminPanel();
         }
 
         function openAdminLogin() {
@@ -2103,6 +2230,15 @@
     <title>БЗД ЭМТ - ${escapeHtml(branch.name)}</title>
     ${sTw}
     ${sQr}
+    <style>
+        @media print {
+            @page { size: A4 portrait; margin: 12mm; }
+            body * { visibility: hidden !important; }
+            #qrBoxModal, #qrBoxModal * { visibility: visible !important; }
+            #qrBoxModal { position: fixed !important; inset: 0 !important; background: #fff !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+            #qrBoxModal .no-print { display: none !important; }
+        }
+    </style>
 </head>
 <body class="bg-slate-100 font-sans min-h-screen flex flex-col text-gray-900">
     <header class="bg-blue-900 text-white shadow-xl sticky top-0 z-40 border-b-4 border-yellow-500">
@@ -2141,11 +2277,24 @@
         </div>
         <p class="text-sm text-gray-400">Хаахын тулд дэлгэцийн хаана ч товшино уу</p>
     </div>
-    <div id="qrBoxModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4">
-            <h3 class="font-black text-xl">Үүдний QR Код</h3>
-            <div id="qrCanvas" class="flex justify-center"></div>
-            <div class="flex gap-2">
+    <div id="qrBoxModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full text-center space-y-4 border-4 border-blue-900">
+            <div class="flex flex-col items-center space-y-2 border-b-2 border-blue-100 pb-3">
+                <div class="w-20 h-20 bg-blue-50 rounded-full p-2 flex items-center justify-center border-2 border-blue-300">
+                    <img src="../logo.png" alt="БЗД ЭМТ" class="object-contain w-full h-full">
+                </div>
+                <h3 class="font-black text-xl text-blue-950">Баянзүрх Дүүргийн<br>Эрүүл Мэндийн Төв</h3>
+                <span class="bg-blue-900 text-yellow-300 font-black text-xs px-3.5 py-1 rounded-full">🤟 Дуугүй Хөтөч & Навигатор</span>
+            </div>
+            <p class="font-black text-lg text-blue-950">📱 УТСААРАА QR КОД УНШУУЛНА УУ</p>
+            <div id="qrCanvas" class="flex justify-center p-3 border-4 border-yellow-400 rounded-2xl bg-white"></div>
+            <div class="bg-slate-50 border-2 border-blue-200 rounded-2xl p-3 text-left space-y-1.5 text-xs text-gray-800 font-semibold">
+                <div><b>1.</b> Утасны <b>Камер</b> эсвэл <b>QR уншигч</b> нээнэ үү.</div>
+                <div><b>2.</b> Камераа <b>QR код</b> руу чиглүүлнэ үү.</div>
+                <div><b>3.</b> Гарч ирэх <b>холбоос (Link)</b> дээр дарж нэвтэрнэ үү.</div>
+                <div><b>4.</b> Өөрийн <b>үйлчлүүлэх салбараа сонгож</b> ашиглана уу.</div>
+            </div>
+            <div class="flex gap-2 no-print">
                 <button onclick="window.print()" class="flex-1 bg-blue-800 text-white py-2.5 rounded-xl font-bold">🖨️ Хэвлэх</button>
                 <button onclick="document.getElementById('qrBoxModal').classList.add('hidden')" class="flex-1 bg-gray-200 py-2.5 rounded-xl font-bold">Хаах</button>
             </div>
@@ -2179,11 +2328,11 @@
         }
         async function loadData() {
             try {
-                const res = await fetch('rooms.json?t=' + Date.now());
+                const res = await fetch('rooms.json?t=' + Date.now(), { cache: "no-store" });
                 if (res.ok) data = await res.json();
             } catch (e) {}
             try {
-                const cRes = await fetch('cards.json?t=' + Date.now());
+                const cRes = await fetch('cards.json?t=' + Date.now(), { cache: "no-store" });
                 if (cRes.ok) cardsCfg = await cRes.json();
             } catch (e) {}
             renderSubCards();
@@ -2243,9 +2392,10 @@
             if (v) v.pause();
         }
         function openQr() {
+            const mainUrl = new URL('../', window.location.href).toString();
             document.getElementById('qrBoxModal').classList.remove('hidden');
             document.getElementById('qrCanvas').innerHTML = '';
-            new QRCode(document.getElementById('qrCanvas'), { text: window.location.href, width: 200, height: 200 });
+            new QRCode(document.getElementById('qrCanvas'), { text: mainUrl, width: 220, height: 220 });
         }
         loadData();
     ${sClose}
@@ -2431,10 +2581,6 @@
             status.classList.remove('hidden');
         }
 
-        function utf8ToBase64(str) {
-            return btoa(unescape(encodeURIComponent(str)));
-        }
-
         let githubWriteQueue = Promise.resolve();
 
         async function fetchLatestFileSha(apiUrl, branch, headers) {
@@ -2513,7 +2659,7 @@
                 "Content-Type": "application/json"
             };
 
-            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: "no-store" });
             if (!getRes.ok) throw new Error("Файл GitHub дээр олдсонгүй.");
             const existing = await getRes.json();
 
